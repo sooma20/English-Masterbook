@@ -4,7 +4,7 @@ export type StudyEvent={id:number;at:number};
 export type Goals={daily:number;weekly:number};
 const active=new Set(units.flatMap(u=>u.lessons.flatMap(l=>l.entryIds)));
 export function validStudy(raw:unknown):StudyEvent[]{return Array.isArray(raw)?raw.filter((v):v is StudyEvent=>!!v&&active.has(v.id)&&Number.isFinite(v.at)&&v.at>=0&&v.at<=Date.now()+86400000):[]}
-export function validGoals(raw:unknown):Goals{const v=raw as Partial<Goals>|null;return {daily:Number.isInteger(v?.daily)&&v!.daily!>=1&&v!.daily!<=100?v!.daily!:10,weekly:Number.isInteger(v?.weekly)&&v!.weekly!>=1&&v!.weekly!<=370?v!.weekly!:50}}
+export function validGoals(raw:unknown):Goals{const v=raw as Partial<Goals>|null;return {daily:Number.isInteger(v?.daily)&&v!.daily!>=1&&v!.daily!<=100?v!.daily!:10,weekly:Number.isInteger(v?.weekly)&&v!.weekly!>=1&&v!.weekly!<=active.size?v!.weekly!:50}}
 export function accuracy(a:readonly Attempt[]){return a.length?Math.round(100*a.filter(x=>x.correct).length/a.length):null}
 export function lessonStats(ids:number[],studied:ReadonlySet<number>,stable:ReadonlySet<number>,attempts:Attempt[]){
  const a=attempts.filter(x=>ids.includes(x.id)),seen=new Set(a.map(x=>x.id)),right=new Set(a.filter(x=>x.correct).map(x=>x.id));
