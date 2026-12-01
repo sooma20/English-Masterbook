@@ -3,7 +3,7 @@ import {studyEntry} from '../curriculum/examples.ts';
 import {units,levels,type CEFR} from '../curriculum/catalog.ts';
 import {grammarTopics} from '../grammar/content.ts';
 import {conversations} from '../conversations/content.ts';
-import {skillNames} from '../placement/content.ts';
+import {skillNames,skills} from '../placement/content.ts';
 import {practiceQuestions,practiceById} from './practice.ts';
 import {placementResult} from '../placement/engine.ts';
 import {profile,type Evidence,type Preferences} from '../learning-plan/engine.ts';
@@ -54,7 +54,7 @@ export function errorSummary(e:Evidence,now:number){
  const recent=e.attempts.filter(a=>a.at<=now&&a.at>=now-7*86400000);
  const counts=new Map<number,number>();for(const a of recent)if(!a.correct&&lessonByEntry.has(a.id))counts.set(a.id,(counts.get(a.id)??0)+1);
  const words=[...counts].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,5);
- const grammar=grammarTopics.flatMap(g=>{const answers=e.grammar[g.id]?.answers??[];const wrong=answers.filter((a,i)=>a!==g.questions[i]?.answer).length;return wrong?[{id:g.id,wrong}]:[];}).sort((a,b)=>b.wrong-a.wrong).slice(0,3);
+ const grammar=grammarTopics.flatMap(g=>{const record=e.grammar[g.id];const answers=record&&record.updatedAt<=now?record.answers:[];const wrong=answers.filter((a,i)=>a!==g.questions[i]?.answer).length;return wrong?[{id:g.id,wrong}]:[];}).sort((a,b)=>b.wrong-a.wrong).slice(0,3);
  const latest=e.placement.history.filter(r=>r.finishedAt<=now).at(-1);return {attempts:recent.length,wrong:recent.filter(a=>!a.correct).length,words,grammar,placement:latest?placementResult(latest):null};
 }
 export function answerAssistant(mode:AssistantMode,input:string,e:Evidence,p:Preferences,now:number):Reply{
@@ -65,14 +65,19 @@ export function answerAssistant(mode:AssistantMode,input:string,e:Evidence,p:Pre
  if(mode==='conversation'){const c=findText(conversations,input,x=>[x.en,x.ar,x.id.replace(/-/g,' ')])[0];if(!c)return reply(pair('اختر محادثة','Choose a conversation'),pair('يمكنك اختيار سيناريو من المحادثات الموجودة.','Select an existing dialogue scenario.'),[],[link('conversations',pair('المحادثات','Conversations'))]);return reply(pair(c.ar,c.en),pair('استمع إلى نموذج الحوار ثم جرّب أحد الأدوار في الدرس.','Listen to the model dialogue, then practice either role in the lesson.'),c.lines.map(l=>({en:l.en,ar:l.ar})),[link('conversations',pair(c.ar,c.en),'',c.id)]);}
  const stats=errorSummary(e,now),pr=profile(p,e,now);
  if(mode==='analysis'){const examples=stats.words.flatMap(([id,n])=>{const w=studyEntry(id);return w?[{en:w.english+' ('+n+')',ar:w.arabic+' — إجابات خاطئة / wrong answers'}]:[];});const links=stats.grammar.flatMap(x=>{const g=grammarTopics.find(t=>t.id===x.id);return g?[link('grammar',pair(g.ar+' ('+x.wrong+')',g.en+' ('+x.wrong+')'),'',g.id)]:[];}).map(x=>({...x,scope:''}));return reply(pair('تحليل أخطائك','Your error analysis'),pair('آخر 7 أيام: '+stats.attempts+' محاولة مفردات، '+stats.wrong+' خاطئة. أخطاء القواعد أدناه من المحاولات الحالية فقط. لا يكفي غياب الأخطاء لإثبات الإتقان.','Last 7 days: '+stats.attempts+' vocabulary attempts, '+stats.wrong+' incorrect. Grammar links reflect mistakes in current attempts only. No errors does not prove mastery.'),examples,[...links,link('progress',pair('لوحة التقدم','Progress'))]);}
- const priority=pr.weak?skillNames[pr.weak]:pair('تعلم متوازن','Balanced learning');
+ const priority:readonly [string,string]=pr.weak?skillNames[pr.weak]:['تعلم متوازن','Balanced learning'];
  return reply(pair('توصياتك الشخصية','Your learning recommendations'),pair('المستوى المقترح: '+pr.level+' · الأولوية: '+priority[0]+' · المراجعات المستحقة: '+e.due.length+'. '+(pr.source==='starter'?'ابدأ باختبار المستوى أو المستوى A1.':'تابع خطتك اليومية.'),'Suggested level: '+pr.level+' · Priority: '+priority[1]+' · Due reviews: '+e.due.length+'. '+(pr.source==='starter'?'Take the placement test or start at A1.':'Continue your daily plan.')),[],[link('learning-plan',pair('خطتي التعليمية','My learning plan')),link('review',pair('المراجعة الذكية','Smart review')),link('placement',pair('اختبار المستوى','Placement test'))]);
 }
 export function makeAssistantQuiz(e:Evidence,p:Preferences,now:number,previous:readonly Quiz[]=[]):Quiz{
  const pr=profile(p,e,now),errors=errorSummary(e,now),wrongWords=new Set(errors.words.map(w=>w[0])),wrongGrammar=new Set(errors.grammar.map(g=>g.id)),seen=new Set(previous.slice(-2).flatMap(q=>q.ids));
  const wrong=(q:typeof practiceQuestions[number])=>Number(q.entryId!==undefined&&wrongWords.has(q.entryId)||q.topicId!==undefined&&wrongGrammar.has(q.topicId));
  const ordered=practiceQuestions.slice().sort((a,b)=>wrong(b)-wrong(a)||Number(b.skill===pr.weak)-Number(a.skill===pr.weak)||Number(seen.has(a.id))-Number(seen.has(b.id))||Math.abs(levels.indexOf(a.level)-levels.indexOf(pr.skillLevel(a.skill)))-Math.abs(levels.indexOf(b.level)-levels.indexOf(pr.skillLevel(b.skill)))||a.id.localeCompare(b.id));
- const chosen=ordered.slice(0,quizSize);
+ const chosen:typeof practiceQuestions=[];
+ const add=(q:typeof practiceQuestions[number]|undefined)=>{if(q&&chosen.length<quizSize&&!chosen.some(x=>x.id===q.id))chosen.push(q);};
+ if(pr.weak){ordered.filter(q=>q.skill===pr.weak).slice(0,2).forEach(add);}
+ ordered.filter(q=>wrong(q)>0).slice(0,2).forEach(add);
+ for(const skill of skills){if(!chosen.some(q=>q.skill===skill))add(ordered.find(q=>q.skill===skill));}
+ ordered.forEach(add);
  return {ids:chosen.map(q=>q.id),answers:[],at:now};
 }
 export function quizScore(q:Quiz){return q.answers.filter((a,i)=>a===practiceById.get(q.ids[i])?.answer).length;}
