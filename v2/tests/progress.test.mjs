@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {analytics,lessonStats,validStudy,validGoals} from '../src/curriculum/progress.ts';
+const at=new Date(2026,11,1,12).getTime();
+const attempt=(id,correct=true)=>({id,correct,at,mode:'choice',lessonId:''});
+test('completion requires study and correct coverage of every entry',()=>{assert.equal(lessonStats([0,1],new Set([0,1]),new Set(),[attempt(0)]).complete,false);assert.equal(lessonStats([0,1],new Set([0,1]),new Set(),[attempt(0),attempt(1)]).complete,true);assert.equal(lessonStats([0,1],new Set([0]),new Set(),[attempt(0),attempt(1)]).complete,false);});
+test('accuracy below 80 prevents completion',()=>{assert.equal(lessonStats([0],new Set([0]),new Set([0]),[attempt(0),attempt(0,false)]).complete,false);});
+test('legacy XP preserved and repeated correct attempts earn one daily bonus',()=>{const a=analytics([],[attempt(0),attempt(0)],new Set(),new Set(),[],120,new Date(at));assert.equal(a.xp,125);assert.equal(a.today,1);assert.equal(a.week,1);assert.equal(a.level,2);assert.equal(a.days.length,28);});
+test('empty history has no false accuracy or completion',()=>{const a=analytics([],[],new Set(),new Set(),[],0,new Date(at));assert.equal(a.accuracy,null);assert.equal(a.completed,0);assert.equal(a.achievements.some(x=>x.earned),false);});
+test('goals and study events validate persisted data',()=>{assert.deepEqual(validGoals({daily:-1,weekly:70}),{daily:10,weekly:70});assert.deepEqual(validStudy([{id:0,at},{id:100,at},{id:0,at:-1},null]),[{id:0,at}]);});
