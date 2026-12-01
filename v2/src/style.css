@@ -107,7 +107,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .page-intro,.path-card,.app-nav,.curriculum-unit,.back-path{background:var(--surface);border-color:var(--line)}
 .search-field,.lesson-examples article,.exercise-order,.exercise-result,.backup-preview,.learning-goal,.option{background:var(--surface-raised);border-color:var(--line);color:var(--ink)}
 .search-field{color:var(--brand)}.search-field input{background:transparent;border:0;color:var(--ink)}
-progress,progress::-webkit-progress-bar{background:var(--track)}
+progress{background:var(--track)}progress::-webkit-progress-bar{background:var(--track)}
 progress::-webkit-progress-value{background:var(--brand)}
 progress::-moz-progress-bar{background:var(--brand)}
 .brand-home,.shell-icon,.setting-trigger,.app-nav button{background:transparent;border-color:transparent}
@@ -115,7 +115,7 @@ progress::-moz-progress-bar{background:var(--brand)}
 .brand-mark,.hero,.primary{background:var(--brand-dark);color:var(--on-brand)}
 .hero .eyebrow,.hero p{color:#f2efff}
 .hero button{background:#ffffff;color:#4936ae}
-.home-resume progress,.home-resume progress::-webkit-progress-bar{background:#ffffff40}
+.home-resume progress{background:#ffffff40}.home-resume progress::-webkit-progress-bar{background:#ffffff40}
 .home-resume progress::-webkit-progress-value{background:#ffffff}
 .home-resume progress::-moz-progress-bar{background:#ffffff}
 .audio,.bookmark,.chip,button[aria-pressed=true],.app-nav button[aria-current=page],.shell-icon[aria-current=page]{background:var(--brand-soft);color:var(--brand)}
@@ -146,3 +146,10 @@ progress::-moz-progress-bar{background:var(--brand)}
 [data-theme=dark] .header-summary>span:first-child svg,[data-theme=dark] .streak svg{color:#fdba74}
 [data-theme=dark] .header-summary>span:nth-child(2) svg,[data-theme=dark] .xp svg{color:#fcd34d}
 [data-theme=dark] .empty-state svg,[data-theme=dark] .accuracy svg{color:#86efac}
+
+/* Preserve raised surfaces and secondary text on nested components. */
+[data-theme=dark] .study .lesson-examples article{background:var(--surface-raised);border-color:var(--line)}
+[data-theme=dark] .hero small{color:#f2efff}
+[data-theme=dark] .exercise-input{border-color:var(--line)}
+[data-theme=dark] .library-tabs button[aria-pressed=true] small{color:var(--brand)}
+[data-theme=dark] .learning-goal.goal-achieved .learning-goal-count b{color:var(--success-ink)}
