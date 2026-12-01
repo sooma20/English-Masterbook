@@ -39,7 +39,7 @@ function App(){
  const [attempts,Attempts]=useState(()=>validAttempts(read('em-exercises-v1',[])));
  const [saved,S]=useState<Record<number,boolean>>(()=>{const v=read<Record<number,boolean>>('masterbook-known',{});return validValue('masterbook-known',v)?v:{}});
  const [legacy,EL]=useState(oldEvents),[reviews,ER]=useState(()=>validReviews(read('em-reviews-v1',[])).filter(e=>byId.has(e.id)));
- const [now,N]=useState(Date.now),[error,E]=useState(''),[accent,A]=useState(()=>read('em-accent','en-US')==='en-GB'?'en-GB':'en-US'),[rate,R]=useState(()=>read<number>('em-rate',1)===0.7?0.7:1);
+ const [now,N]=useState(Date.now),[error,E]=useState(''),[accent,A]=useState(()=>read<unknown>('em-accent','en-US')==='en-GB'?'en-GB':'en-US'),[rate,R]=useState(()=>read<number>('em-rate',1)===0.7?0.7:1);
  const [active,Active]=useState<number|null>(null),[reveal,Reveal]=useState(false),[session,Session]=useState(0);
  const [round,Round]=useState(()=>question()),[answer,Answer]=useState<number|null>(null);
  const lock=useRef(false);
