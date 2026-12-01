@@ -1,14 +1,14 @@
 name: Build and deploy English Masterbook
 on:
   push:
+    branches: [main, 'release/**']
+  pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -18,18 +18,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Bootstrap dependency lock (release preparation only)
+        working-directory: v2
+        run: |
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+            echo 'LOCKFILE_BEGIN'
+            cat package-lock.json
+            echo 'LOCKFILE_END'
+          fi
       - name: Regression tests, typecheck and build
         working-directory: v2
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npm test
           npm run build
           test -s dist/index.html
+      - name: Dependency audit (report)
+        working-directory: v2
+        continue-on-error: true
+        run: npm audit --audit-level=high
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: v2/dist
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
