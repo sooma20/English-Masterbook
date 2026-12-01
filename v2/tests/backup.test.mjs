@@ -8,3 +8,5 @@ test('reject unknown schema, keys and invalid records',()=>{for(const v of [{...
 test('invalid restore does not mutate storage',()=>{const a=store({'em-language':'"ar"'});assert.throws(()=>restoreBackup(a,wrap({'em-language':'bad'})));assert.equal(a.getItem('em-language'),'"ar"');});
 test('write failure rolls back previous data',()=>{const a=store({'em-language':'"ar"','masterbook-known':'{"0":true}'});const set=a.setItem;let fail=true;a.setItem=(k,v)=>{if(k==='em-language'&&fail){fail=false;throw Error('quota');}set(k,v)};assert.throws(()=>restoreBackup(a,wrap({'em-language':'en','masterbook-known':{'1':true}})));assert.equal(a.getItem('masterbook-known'),'{"0":true}');assert.equal(a.getItem('em-language'),'"ar"');});
 test('archived vocabulary favorites remain portable',()=>{assert.doesNotThrow(()=>parseBackup(wrap({'masterbook-known':{'100':true}})));});
+
+test('theme preference is validated and portable',()=>{const a=store({'em-theme-v1':'"dark"'});const b=store();restoreBackup(b,exportBackup(a));assert.equal(b.getItem('em-theme-v1'),'"dark"');assert.throws(()=>parseBackup(wrap({'em-theme-v1':'invalid'})));});
