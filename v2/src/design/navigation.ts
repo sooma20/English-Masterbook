@@ -1,15 +1,17 @@
+import {grammarById} from '../grammar/content.ts';
 import {units} from '../curriculum/catalog.ts';
-export type Tab='search'|'favorites'|'settings'|'backup'|'exercise'|'lesson'|'path'|'home'|'library'|'review'|'quiz'|'progress';
+export type Tab='grammar'|'search'|'favorites'|'settings'|'backup'|'exercise'|'lesson'|'path'|'home'|'library'|'review'|'quiz'|'progress';
 export const navigation=[['home','الرئيسية','Home'],['library','المكتبة','Library'],['review','مراجعة','Review'],['quiz','اختبار','Quiz'],['progress','التقدم','Progress']] as const;
-export function activeNav(tab:Tab):typeof navigation[number][0]|undefined{switch(tab){case 'search':case 'favorites':return 'library';case 'path':case 'lesson':return 'home';case 'exercise':return 'quiz';case 'backup':case 'settings':return undefined;default:return tab;}}
-export const titles:Record<Tab,readonly [string,string]>={search:['البحث الشامل','Search'],favorites:['المفضلة','Favorites'],settings:['الإعدادات','Settings'],home:['رحلتك مع الإنجليزية','Your English journey'],library:['المكتبة','Library'],review:['المراجعة الذكية','Smart review'],quiz:['اختبار المعنى','Meaning quiz'],progress:['التقدم','Progress'],path:['مسار التعلم','Learning path'],lesson:['دراسة الدرس','Study lesson'],exercise:['التمارين التفاعلية','Interactive exercises'],backup:['حماية البيانات','Data protection']};
+export function activeNav(tab:Tab):typeof navigation[number][0]|undefined{switch(tab){case 'search':case 'favorites':return 'library';case 'grammar':case 'path':case 'lesson':return 'home';case 'exercise':return 'quiz';case 'backup':case 'settings':return undefined;default:return tab;}}
+export const titles:Record<Tab,readonly [string,string]>={grammar:['قواعد اللغة الإنجليزية','English grammar'],search:['البحث الشامل','Search'],favorites:['المفضلة','Favorites'],settings:['الإعدادات','Settings'],home:['رحلتك مع الإنجليزية','Your English journey'],library:['المكتبة','Library'],review:['المراجعة الذكية','Smart review'],quiz:['اختبار المعنى','Meaning quiz'],progress:['التقدم','Progress'],path:['مسار التعلم','Learning path'],lesson:['دراسة الدرس','Study lesson'],exercise:['التمارين التفاعلية','Interactive exercises'],backup:['حماية البيانات','Data protection']};
 
 export type Route={tab:Tab;scope:string;lessonId:string};
 const home:Route={tab:'home',scope:'',lessonId:''};
 const scopes=new Set(units.map(u=>u.category));
 export function normalizeRoute(tab:unknown,scope:unknown='',lessonId:unknown=''):Route{
  if(typeof tab!=='string'||!Object.prototype.hasOwnProperty.call(titles,tab))return {...home};
- const dest=tab as Tab,category=typeof scope==='string'&&scopes.has(scope)?scope:'';
+ const dest=tab as Tab;if(dest==='grammar')return {tab:dest,scope:'',lessonId:typeof lessonId==='string'&&grammarById.has(lessonId)?lessonId:''};
+ const category=typeof scope==='string'&&scopes.has(scope)?scope:'';
  if(scope&& !category && ['path','lesson','review','exercise','quiz'].includes(dest))return {...home};
  const unit=typeof lessonId==='string'?units.find(u=>u.lessons.some(l=>l.id===lessonId)):undefined;
  if(dest==='lesson')return unit&&(!category||category===unit.category)?{tab:dest,scope:unit.category,lessonId:lessonId as string}:{...home};
