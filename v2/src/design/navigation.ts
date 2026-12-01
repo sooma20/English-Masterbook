@@ -10,6 +10,7 @@ const scopes=new Set(units.map(u=>u.category));
 export function normalizeRoute(tab:unknown,scope:unknown='',lessonId:unknown=''):Route{
  if(typeof tab!=='string'||!Object.prototype.hasOwnProperty.call(titles,tab))return {...home};
  const dest=tab as Tab,category=typeof scope==='string'&&scopes.has(scope)?scope:'';
+ if(scope&& !category && ['path','lesson','review','exercise','quiz'].includes(dest))return {...home};
  const unit=typeof lessonId==='string'?units.find(u=>u.lessons.some(l=>l.id===lessonId)):undefined;
  if(dest==='lesson')return unit&&(!category||category===unit.category)?{tab:dest,scope:unit.category,lessonId:lessonId as string}:{...home};
  if(dest==='path')return category?{tab:dest,scope:category,lessonId:''}:{...home};
