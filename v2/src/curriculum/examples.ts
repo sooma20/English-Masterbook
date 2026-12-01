@@ -1,3 +1,5 @@
+import {expansion} from './expansion.ts';
+const newTypes=new Map(expansion.map(e=>[e.id,e.wordType]));
 import {entries} from '../data.ts';
 export type Example={en:string;ar:string};
 // Curated bilingual examples for all active curriculum entries.
@@ -3517,7 +3519,10 @@ Object.assign(examples,{
     }
   ]
 });
+for(const e of expansion)examples[e.id]=e.examples;
+const entryIndex=new Map(entries.map(e=>[e.id,e]));
 export function wordType(id:number):string {
+ if(newTypes.has(id))return newTypes.get(id)!;
  if(id>=400&&id<=449)return 'Sentence';
  if(id>=0&&id<=49)return 'Verb';
  if([78,79,80,81,82,83,84,85,86,88,89,90,91,225,227,228,238,253,258,259,260,261,274,275,276,389,390,391,394,395,398,399].includes(id))return 'Adjective';
@@ -3531,5 +3536,5 @@ export function wordType(id:number):string {
  if(id===384)return 'Adjective / adverb';
  return 'Noun';
 }
-export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,wordType:wordType(id),examples:examples[id]??[]}:undefined;}
+export function studyEntry(id:number){const entry=entryIndex.get(id);return entry?{...entry,wordType:wordType(id),examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
