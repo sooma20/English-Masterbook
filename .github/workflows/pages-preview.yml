@@ -1,0 +1,55 @@
+name: Build and deploy production with preview
+on:
+  push:
+    branches: [main, feature/v2-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/v2-foundation
+          path: development
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install and build preview
+        working-directory: development/v2
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test -s dist/index.html
+      - name: Assemble site without changing production
+        run: |
+          mkdir -p site/preview
+          cp production/index.html site/index.html
+          cp -a development/v2/dist/. site/preview/
+          test -s site/index.html
+          test -s site/preview/index.html
+          cmp production/index.html site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
