@@ -9,7 +9,7 @@ export function validReviews(raw:unknown):ReviewEvent[]{
 }
 export function cardsFrom(log:ReviewEvent[]):Map<number,Card>{
  const cards=new Map<number,Card>();
- for(const e of log){const now=new Date(e.at);const card=cards.get(e.id)??createEmptyCard(now);cards.set(e.id,scheduler.next(card,now,e.grade).card)}
+ for(const e of log){const now=new Date(e.at);const card=cards.get(e.id)??createEmptyCard(now);if(!card)throw new Error('FSRS failed to initialize a review card');cards.set(e.id,scheduler.next(card,now,e.grade).card)}
  return cards;
 }
 export function queue(ids:number[],cards:Map<number,Card>,now:number,newLimit=10){
