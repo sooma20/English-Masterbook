@@ -14,7 +14,7 @@ export const frequencies=[3,5,7] as const;
 export const focuses=['balanced','daily','work'] as const;
 export type Preferences={minutes:number;days:number;focus:typeof focuses[number];level:CEFR|'auto'};
 export type Kind='review'|'vocabulary'|'grammar'|'conversation'|'practice';
-export type Task={kind:Kind;id:string;target:number;minutes:number;ids:number[]};
+export type Task={kind:Kind;id:string;target:number;minutes:number;ids:number[];mode?:'listening'|'situation'|'blank'|'choice'};
 export type DailyPlan={day:string;from:number;until:number;preferences:Preferences;level:CEFR;weak:Skill|null;tasks:Task[]};
 export type LearningPlanState={preferences:Preferences;enabled:boolean;days:DailyPlan[]};
 export type Evidence={study:StudyEvent[];reviews:ReviewEvent[];attempts:Attempt[];grammar:GrammarProgress;conversations:ConversationProgress;placement:PlacementState;due:number[]};
@@ -31,6 +31,7 @@ export function validPreferences(x:unknown):x is Preferences{
 function validDay(x:unknown):x is string{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x;}
 function validTask(x:unknown):x is Task{
  if(!object(x)||typeof x.id!=='string'||!int(x.minutes,5,45)||!int(x.target,1,20)||!Array.isArray(x.ids)||!x.ids.every(id=>active.has(id))||new Set(x.ids).size!==x.ids.length)return false;
+ if(x.mode!==undefined&&(x.kind!=='practice'||!['listening','situation','blank','choice'].some(m=>m===x.mode)))return false;
  if(x.kind==='review')return x.id==='review'&&x.ids.length===x.target;
  if(x.kind==='grammar')return grammarById.has(x.id)&&x.target===1&&!x.ids.length;
  if(x.kind==='conversation')return conversationById.has(x.id)&&x.target===1&&!x.ids.length;
@@ -53,7 +54,7 @@ export function profile(p:Preferences,e:Evidence,now:number){
  const recent=e.attempts.filter(a=>a.at<=now&&a.at>=now-7*86400000);
  const buckets=[{skill:'listening' as const,rows:recent.filter(a=>a.mode==='listening'||a.mode==='dictation')},{skill:'vocabulary' as const,rows:recent.filter(a=>a.mode==='choice'||a.mode==='translation')},{skill:'communication' as const,rows:recent.filter(a=>a.mode==='situation')},{skill:'grammar' as const,rows:recent.filter(a=>a.mode==='blank'||a.mode==='order')}];
  const weakness=buckets.filter(b=>b.rows.length>=4&&b.rows.filter(a=>a.correct).length/b.rows.length<.6).sort((a,b)=>a.rows.filter(x=>x.correct).length/a.rows.length-b.rows.filter(x=>x.correct).length/b.rows.length)[0]?.skill;
- return {level:base,weak:weakness??estimates[0]?.skill??null,skillLevel:(skill:Skill):CEFR=>p.level==='auto'?(result?.rows.find(r=>r.skill===skill)?.level??base):base,source:p.level!=='auto'?'manual':result?.level?'placement':'starter'};
+ return {level:base,weak:weakness??estimates.find(r=>levels.indexOf(r.level!)<levels.indexOf(base)||(r.accuracy??100)<80)?.skill??null,skillLevel:(skill:Skill):CEFR=>p.level==='auto'?(result?.rows.find(r=>r.skill===skill)?.level??base):base,source:p.level!=='auto'?'manual':result?.level?'placement':'starter'};
 }
 const task=(kind:Kind,id:string,target:number,ids:number[]=[]):Task=>({kind,id,target,ids,minutes:5});
 export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
@@ -69,15 +70,18 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  const g=grammarTopics.filter(x=>!grammarDone.has(x.id)).sort((a,b)=>distance(a.level,pr.skillLevel('grammar'))-distance(b.level,pr.skillLevel('grammar')))[0];
  const wanted=pr.weak==='listening'?'listening':'communication';
  const c=conversations.filter(x=>!convDone.has(x.id)).sort((a,b)=>distance(a.level,pr.skillLevel(wanted))-distance(b.level,pr.skillLevel(wanted))||Number(b.category===p.focus)-Number(a.category===p.focus))[0];
- const practice=incomplete[0]??pool[0];
+ const practiceSkill=pr.weak==='listening'?'listening':pr.weak==='communication'?'communication':pr.weak==='grammar'?'grammar':'vocabulary';
+ const practicePool=pool.slice().sort((a,b)=>distance(a.unit.level,pr.skillLevel(practiceSkill))-distance(b.unit.level,pr.skillLevel(practiceSkill))||Number(desired.includes(b.unit.category))-Number(desired.includes(a.unit.category)));
+ const practice=practicePool.find(x=>x.lesson.entryIds.length>=2)??practicePool[0];
  const candidates:Task[]=[task('vocabulary',v.lesson.id,targetWords.length,targetWords)];
  if(reviewIds.length)candidates.unshift(task('review','review',reviewIds.length,reviewIds));
  if(g)candidates.push(task('grammar',g.id,1));
  if(c)candidates.push(task('conversation',c.id,1));
- candidates.push(task('practice',practice.lesson.id,1,practice.lesson.entryIds));
+ const exercise=task('practice',practice.lesson.id,1,practice.lesson.entryIds);exercise.mode=pr.weak==='listening'?'listening':pr.weak==='communication'?'situation':pr.weak==='grammar'?'blank':'choice';candidates.push(exercise);
  const priorities:Record<Kind,number>={review:0,vocabulary:3,grammar:4,conversation:5,practice:6};
  if(pr.weak==='grammar')priorities.grammar=1;
- if(pr.weak==='listening'||pr.weak==='communication')priorities.conversation=1;
+ if(pr.weak==='listening'){priorities.practice=1;priorities.conversation=2;}
+ if(pr.weak==='communication')priorities.conversation=1;
  if(pr.weak==='vocabulary'||pr.weak==='reading')priorities.vocabulary=1;
  const tasks=candidates.sort((a,b)=>priorities[a.kind]-priorities[b.kind]).slice(0,Math.min(5,Math.floor(p.minutes/5)));
  const base=Math.floor(p.minutes/tasks.length/5)*5;tasks.forEach(t=>t.minutes=base);tasks[0].minutes+=p.minutes-base*tasks.length;
@@ -95,7 +99,7 @@ export function taskProgress(t:Task,d:DailyPlan,e:Evidence,now:number){
  let count=0;
  if(t.kind==='review')count=new Set(e.reviews.filter(x=>inside(x.at)&&t.ids.includes(x.id)).map(x=>x.id)).size;
  if(t.kind==='vocabulary')count=new Set(e.study.filter(x=>inside(x.at)&&t.ids.includes(x.id)).map(x=>x.id)).size;
- if(t.kind==='practice')count=Number(e.attempts.some(x=>inside(x.at)&&x.correct&&x.lessonId===t.id&&t.ids.includes(x.id)));
+ if(t.kind==='practice')count=Number(e.attempts.some(x=>inside(x.at)&&x.correct&&x.lessonId===t.id&&t.ids.includes(x.id)&&(!t.mode||x.mode===t.mode)));
  if(t.kind==='grammar'){const at=e.grammar[t.id]?.completedAt;count=Number(at!==undefined&&inside(at));}
  if(t.kind==='conversation'){const at=e.conversations[t.id]?.completedAt;count=Number(at!==undefined&&inside(at));}
  return {count:Math.min(t.target,count),complete:count>=t.target};
