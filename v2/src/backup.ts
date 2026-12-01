@@ -39,6 +39,6 @@ export function exportBackup(store:Store):Backup{
 }
 export function restoreBackup(store:Store,raw:unknown){
  const backup=parseBackup(raw),previous=new Map(keys.map(k=>[k,store.getItem(k)]));
- try{for(const k of keys){if(Object.hasOwn(backup.data,k))store.setItem(k,JSON.stringify(backup.data[k]));else store.removeItem(k);}}
+ try{for(const k of keys){if(Object.prototype.hasOwnProperty.call(backup.data,k))store.setItem(k,JSON.stringify(backup.data[k]));else store.removeItem(k);}}
  catch(e){let failed=false;for(const [k,v] of previous){try{if(v===null)store.removeItem(k);else store.setItem(k,v);}catch{failed=true;}}if(failed)throw Error('Restore and rollback failed');throw e;}
 }
