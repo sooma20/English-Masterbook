@@ -2093,5 +2093,667 @@ Object.assign(examples,{
     }
   ]
 });
+Object.assign(examples,{
+  "301": [
+    {
+      "en": "We stopped because of the rain.",
+      "ar": "توقفنا بسبب المطر."
+    },
+    {
+      "en": "The test failed because of a missing file.",
+      "ar": "فشل الاختبار بسبب ملف مفقود."
+    }
+  ],
+  "302": [
+    {
+      "en": "The delay was due to traffic.",
+      "ar": "كان التأخير بسبب الازدحام."
+    },
+    {
+      "en": "The service stopped due to an error.",
+      "ar": "توقفت الخدمة بسبب خطأ."
+    }
+  ],
+  "304": [
+    {
+      "en": "Although it was late, we continued.",
+      "ar": "رغم تأخر الوقت، واصلنا العمل."
+    },
+    {
+      "en": "Although the test passed, we checked again.",
+      "ar": "رغم نجاح الاختبار، تحققنا مجدداً."
+    }
+  ],
+  "305": [
+    {
+      "en": "The server is offline; therefore, we cannot connect.",
+      "ar": "الخادم غير متصل، ولذلك لا نستطيع الاتصال."
+    },
+    {
+      "en": "Access is required; therefore, we must wait.",
+      "ar": "الوصول مطلوب، ولذلك يجب أن ننتظر."
+    }
+  ],
+  "306": [
+    {
+      "en": "Hurry up; otherwise, we will be late.",
+      "ar": "أسرع وإلا سنتأخر."
+    },
+    {
+      "en": "Save the file; otherwise, changes may be lost.",
+      "ar": "احفظ الملف وإلا فقد تضيع التغييرات."
+    }
+  ],
+  "307": [
+    {
+      "en": "Use this cable instead.",
+      "ar": "استخدم هذا الكابل بدلاً منه."
+    },
+    {
+      "en": "We stayed home instead of travelling.",
+      "ar": "بقينا في المنزل بدلاً من السفر."
+    }
+  ],
+  "308": [
+    {
+      "en": "I also checked the logs.",
+      "ar": "فحصت السجلات أيضاً."
+    },
+    {
+      "en": "The system also supports this feature.",
+      "ar": "يدعم النظام هذه الميزة أيضاً."
+    }
+  ],
+  "309": [
+    {
+      "en": "In addition, we need approval.",
+      "ar": "بالإضافة إلى ذلك، نحتاج إلى الموافقة."
+    },
+    {
+      "en": "In addition to testing, we prepared a report.",
+      "ar": "بالإضافة إلى الاختبار، أعددنا تقريراً."
+    }
+  ],
+  "310": [
+    {
+      "en": "Check the file before sending it.",
+      "ar": "افحص الملف قبل إرساله."
+    },
+    {
+      "en": "Call me before the meeting.",
+      "ar": "اتصل بي قبل الاجتماع."
+    }
+  ],
+  "311": [
+    {
+      "en": "Restart the device after installation.",
+      "ar": "أعد تشغيل الجهاز بعد التثبيت."
+    },
+    {
+      "en": "We met after lunch.",
+      "ar": "التقينا بعد الغداء."
+    }
+  ],
+  "312": [
+    {
+      "en": "The error occurred during testing.",
+      "ar": "حدث الخطأ أثناء الاختبار."
+    },
+    {
+      "en": "Do not interrupt me during the call.",
+      "ar": "لا تقاطعني أثناء المكالمة."
+    }
+  ],
+  "313": [
+    {
+      "en": "I checked the logs while you waited.",
+      "ar": "فحصت السجلات بينما كنت تنتظر."
+    },
+    {
+      "en": "The error appeared while I was working.",
+      "ar": "ظهر الخطأ بينما كنت أعمل."
+    }
+  ],
+  "314": [
+    {
+      "en": "Wait until the test finishes.",
+      "ar": "انتظر حتى ينتهي الاختبار."
+    },
+    {
+      "en": "The office is open until five.",
+      "ar": "المكتب مفتوح حتى الخامسة."
+    }
+  ],
+  "315": [
+    {
+      "en": "I have worked here since Monday.",
+      "ar": "أعمل هنا منذ الاثنين."
+    },
+    {
+      "en": "Since you are ready, we can start.",
+      "ar": "بما أنك جاهز، يمكننا البدء."
+    }
+  ],
+  "316": [
+    {
+      "en": "I have already sent the email.",
+      "ar": "أرسلت البريد بالفعل."
+    },
+    {
+      "en": "The file is already available.",
+      "ar": "الملف متاح بالفعل."
+    }
+  ],
+  "317": [
+    {
+      "en": "The issue still exists.",
+      "ar": "لا تزال المشكلة موجودة."
+    },
+    {
+      "en": "We are still waiting.",
+      "ar": "ما زلنا ننتظر."
+    }
+  ],
+  "318": [
+    {
+      "en": "We have not received approval yet.",
+      "ar": "لم نتلق الموافقة بعد."
+    },
+    {
+      "en": "Is the report ready yet?",
+      "ar": "هل أصبح التقرير جاهزاً؟"
+    }
+  ],
+  "319": [
+    {
+      "en": "Please try again.",
+      "ar": "يرجى المحاولة مجدداً."
+    },
+    {
+      "en": "The error appeared again.",
+      "ar": "ظهر الخطأ مجدداً."
+    }
+  ],
+  "320": [
+    {
+      "en": "The work is almost finished.",
+      "ar": "أوشك العمل على الانتهاء."
+    },
+    {
+      "en": "I almost missed the flight.",
+      "ar": "كدت أفوّت الرحلة."
+    }
+  ],
+  "321": [
+    {
+      "en": "That is exactly what I need.",
+      "ar": "هذا بالضبط ما أحتاجه."
+    },
+    {
+      "en": "Follow the instructions exactly.",
+      "ar": "اتبع التعليمات بدقة."
+    }
+  ],
+  "322": [
+    {
+      "en": "I enjoy travelling, especially by train.",
+      "ar": "أستمتع بالسفر، خاصة بالقطار."
+    },
+    {
+      "en": "Be careful, especially during testing.",
+      "ar": "كن حذراً، خصوصاً أثناء الاختبار."
+    }
+  ],
+  "323": [
+    {
+      "en": "Actually, the file is missing.",
+      "ar": "في الواقع، الملف مفقود."
+    },
+    {
+      "en": "I actually prefer this option.",
+      "ar": "في الحقيقة، أفضل هذا الخيار."
+    }
+  ],
+  "324": [
+    {
+      "en": "It will probably work.",
+      "ar": "من المحتمل أن يعمل."
+    },
+    {
+      "en": "We will probably finish tomorrow.",
+      "ar": "سننتهي غداً على الأرجح."
+    }
+  ],
+  "325": [
+    {
+      "en": "Could you possibly help us?",
+      "ar": "هل يمكنك مساعدتنا إن أمكن؟"
+    },
+    {
+      "en": "The delay is possibly related to access.",
+      "ar": "قد يكون التأخير مرتبطاً بالوصول."
+    }
+  ],
+  "326": [
+    {
+      "en": "The device normally starts quickly.",
+      "ar": "يبدأ الجهاز عادةً بسرعة."
+    },
+    {
+      "en": "I normally work in the morning.",
+      "ar": "أعمل عادةً في الصباح."
+    }
+  ],
+  "327": [
+    {
+      "en": "I usually arrive early.",
+      "ar": "أصل مبكراً عادةً."
+    },
+    {
+      "en": "The test usually takes ten minutes.",
+      "ar": "يستغرق الاختبار عادة عشر دقائق."
+    }
+  ],
+  "328": [
+    {
+      "en": "The connection sometimes fails.",
+      "ar": "يفشل الاتصال أحياناً."
+    },
+    {
+      "en": "I sometimes work remotely.",
+      "ar": "أعمل عن بُعد أحياناً."
+    }
+  ],
+  "329": [
+    {
+      "en": "Report the issue immediately.",
+      "ar": "أبلغ عن المشكلة فوراً."
+    },
+    {
+      "en": "We responded immediately.",
+      "ar": "استجبنا فوراً."
+    }
+  ],
+  "331": [
+    {
+      "en": "This function validates the input.",
+      "ar": "تتحقق هذه الدالة من المدخلات."
+    },
+    {
+      "en": "Call the function again.",
+      "ar": "استدع الدالة مجدداً."
+    }
+  ],
+  "333": [
+    {
+      "en": "Clone the repository.",
+      "ar": "استنسخ المستودع."
+    },
+    {
+      "en": "The repository contains the source code.",
+      "ar": "يحتوي المستودع على الشفرة المصدرية."
+    }
+  ],
+  "334": [
+    {
+      "en": "Create a new branch.",
+      "ar": "أنشئ فرعاً جديداً."
+    },
+    {
+      "en": "Switch to the develop branch.",
+      "ar": "انتقل إلى فرع التطوير."
+    }
+  ],
+  "335": [
+    {
+      "en": "Review the latest commit.",
+      "ar": "راجع آخر تسجيل للتغييرات."
+    },
+    {
+      "en": "Each commit has a message.",
+      "ar": "لكل تسجيل تغييرات رسالة."
+    }
+  ],
+  "336": [
+    {
+      "en": "Merge the changes into main.",
+      "ar": "ادمج التغييرات في الفرع الرئيسي."
+    },
+    {
+      "en": "We resolved the merge conflict.",
+      "ar": "حللنا تعارض الدمج."
+    }
+  ],
+  "337": [
+    {
+      "en": "The next release includes fixes.",
+      "ar": "يتضمن الإصدار القادم إصلاحات."
+    },
+    {
+      "en": "Test the release before deployment.",
+      "ar": "اختبر الإصدار قبل النشر."
+    }
+  ],
+  "338": [
+    {
+      "en": "Check the current version.",
+      "ar": "تحقق من الإصدار الحالي."
+    },
+    {
+      "en": "Install the latest version.",
+      "ar": "ثبّت أحدث إصدار."
+    }
+  ],
+  "339": [
+    {
+      "en": "We prepared a rollback plan.",
+      "ar": "أعددنا خطة للتراجع عن التحديث."
+    },
+    {
+      "en": "The rollback restored the previous version.",
+      "ar": "أعاد التراجع الإصدار السابق."
+    }
+  ],
+  "340": [
+    {
+      "en": "Test the database migration.",
+      "ar": "اختبر ترحيل قاعدة البيانات."
+    },
+    {
+      "en": "The migration added a new table.",
+      "ar": "أضاف الترحيل جدولاً جديداً."
+    }
+  ],
+  "341": [
+    {
+      "en": "Update the database schema.",
+      "ar": "حدّث مخطط قاعدة البيانات."
+    },
+    {
+      "en": "The schema defines the tables.",
+      "ar": "يحدد المخطط الجداول."
+    }
+  ],
+  "342": [
+    {
+      "en": "Run the query again.",
+      "ar": "نفّذ الاستعلام مجدداً."
+    },
+    {
+      "en": "The query returned ten records.",
+      "ar": "أعاد الاستعلام عشرة سجلات."
+    }
+  ],
+  "343": [
+    {
+      "en": "Save the record.",
+      "ar": "احفظ السجل."
+    },
+    {
+      "en": "Each record has a unique ID.",
+      "ar": "لكل سجل معرف فريد."
+    }
+  ],
+  "344": [
+    {
+      "en": "Remove the duplicate record.",
+      "ar": "أزل السجل المكرر."
+    },
+    {
+      "en": "The system detected a duplicate.",
+      "ar": "اكتشف النظام عنصراً مكرراً."
+    }
+  ],
+  "345": [
+    {
+      "en": "Text extraction was successful.",
+      "ar": "نجح استخراج النص."
+    },
+    {
+      "en": "Review the extraction results.",
+      "ar": "راجع نتائج الاستخراج."
+    }
+  ],
+  "346": [
+    {
+      "en": "Parsing converts text into structured data.",
+      "ar": "يحول التحليل النص إلى بيانات منظمة."
+    },
+    {
+      "en": "The error occurred during parsing.",
+      "ar": "حدث الخطأ أثناء التحليل."
+    }
+  ],
+  "347": [
+    {
+      "en": "We measured OCR accuracy.",
+      "ar": "قسنا دقة التعرف الضوئي على الحروف."
+    },
+    {
+      "en": "The update improved accuracy.",
+      "ar": "حسّن التحديث الدقة."
+    }
+  ],
+  "348": [
+    {
+      "en": "Save the manual correction.",
+      "ar": "احفظ التصحيح اليدوي."
+    },
+    {
+      "en": "The correction fixed the wrong value.",
+      "ar": "أصلح التصحيح القيمة الخاطئة."
+    }
+  ],
+  "349": [
+    {
+      "en": "Automation reduces manual work.",
+      "ar": "تقلل الأتمتة العمل اليدوي."
+    },
+    {
+      "en": "We added automation to the process.",
+      "ar": "أضفنا الأتمتة إلى العملية."
+    }
+  ],
+  "350": [
+    {
+      "en": "Review the current workflow.",
+      "ar": "راجع سير العمل الحالي."
+    },
+    {
+      "en": "The new workflow saves time.",
+      "ar": "يوفر سير العمل الجديد الوقت."
+    }
+  ],
+  "351": [
+    {
+      "en": "The interface is easy to use.",
+      "ar": "الواجهة سهلة الاستخدام."
+    },
+    {
+      "en": "We redesigned the mobile interface.",
+      "ar": "أعدنا تصميم واجهة الجوال."
+    }
+  ],
+  "352": [
+    {
+      "en": "The dashboard displays key metrics.",
+      "ar": "تعرض لوحة المعلومات المؤشرات الرئيسية."
+    },
+    {
+      "en": "Open the dashboard.",
+      "ar": "افتح لوحة المعلومات."
+    }
+  ],
+  "353": [
+    {
+      "en": "Apply a date filter.",
+      "ar": "طبّق عامل تصفية التاريخ."
+    },
+    {
+      "en": "The filter hides closed tickets.",
+      "ar": "يخفي عامل التصفية التذاكر المغلقة."
+    }
+  ],
+  "354": [
+    {
+      "en": "Use the search field.",
+      "ar": "استخدم حقل البحث."
+    },
+    {
+      "en": "Search for the ticket number.",
+      "ar": "ابحث عن رقم التذكرة."
+    }
+  ],
+  "355": [
+    {
+      "en": "Assign a role to each user.",
+      "ar": "عيّن دوراً لكل مستخدم."
+    },
+    {
+      "en": "The role controls permissions.",
+      "ar": "يتحكم الدور في الصلاحيات."
+    }
+  ],
+  "356": [
+    {
+      "en": "Test the API endpoint.",
+      "ar": "اختبر نقطة نهاية واجهة البرمجة."
+    },
+    {
+      "en": "The endpoint returns JSON.",
+      "ar": "تعيد نقطة النهاية بيانات JSON."
+    }
+  ],
+  "357": [
+    {
+      "en": "Start the Docker container.",
+      "ar": "شغّل حاوية Docker."
+    },
+    {
+      "en": "The container runs the backend.",
+      "ar": "تشغّل الحاوية النظام الخلفي."
+    }
+  ],
+  "358": [
+    {
+      "en": "Configure the test environment.",
+      "ar": "اضبط بيئة الاختبار."
+    },
+    {
+      "en": "The environment is ready.",
+      "ar": "البيئة جاهزة."
+    }
+  ],
+  "359": [
+    {
+      "en": "Review the system architecture.",
+      "ar": "راجع معمارية النظام."
+    },
+    {
+      "en": "The architecture separates the frontend and backend.",
+      "ar": "تفصل المعمارية الواجهة الأمامية عن النظام الخلفي."
+    }
+  ],
+  "360": [
+    {
+      "en": "Measure application performance.",
+      "ar": "قس أداء التطبيق."
+    },
+    {
+      "en": "The update improved performance.",
+      "ar": "حسّن التحديث الأداء."
+    }
+  ],
+  "361": [
+    {
+      "en": "Scalability is important for growth.",
+      "ar": "قابلية التوسع مهمة للنمو."
+    },
+    {
+      "en": "We tested database scalability.",
+      "ar": "اختبرنا قابلية توسع قاعدة البيانات."
+    }
+  ],
+  "362": [
+    {
+      "en": "The changes improve reliability.",
+      "ar": "تحسن التغييرات الموثوقية."
+    },
+    {
+      "en": "We monitor system reliability.",
+      "ar": "نراقب موثوقية النظام."
+    }
+  ],
+  "363": [
+    {
+      "en": "Update the dependency.",
+      "ar": "حدّث الحزمة البرمجية المعتمَد عليها."
+    },
+    {
+      "en": "The dependency is missing.",
+      "ar": "الحزمة البرمجية المطلوبة مفقودة."
+    }
+  ],
+  "364": [
+    {
+      "en": "Define the acceptance criteria.",
+      "ar": "حدد معايير القبول."
+    },
+    {
+      "en": "The feature meets the acceptance criteria.",
+      "ar": "تستوفي الميزة معايير القبول."
+    }
+  ],
+  "365": [
+    {
+      "en": "Write a test case for login.",
+      "ar": "اكتب حالة اختبار لتسجيل الدخول."
+    },
+    {
+      "en": "The test case passed.",
+      "ar": "نجحت حالة الاختبار."
+    }
+  ],
+  "366": [
+    {
+      "en": "Review the source code.",
+      "ar": "راجع الشفرة المصدرية."
+    },
+    {
+      "en": "The source code is in GitHub.",
+      "ar": "الشفرة المصدرية موجودة في GitHub."
+    }
+  ],
+  "367": [
+    {
+      "en": "Back up the production server.",
+      "ar": "أنشئ نسخة احتياطية من خادم الإنتاج."
+    },
+    {
+      "en": "The production server is online.",
+      "ar": "خادم الإنتاج متصل."
+    }
+  ],
+  "368": [
+    {
+      "en": "Test the update in the staging environment.",
+      "ar": "اختبر التحديث في بيئة ما قبل الإنتاج."
+    },
+    {
+      "en": "The staging environment mirrors production.",
+      "ar": "تحاكي بيئة ما قبل الإنتاج بيئة الإنتاج."
+    }
+  ],
+  "369": [
+    {
+      "en": "We improved the user experience.",
+      "ar": "حسّنا تجربة المستخدم."
+    },
+    {
+      "en": "User experience is a design priority.",
+      "ar": "تجربة المستخدم أولوية تصميمية."
+    }
+  ]
+});
 export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
