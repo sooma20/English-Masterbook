@@ -1,4 +1,4 @@
-import {entries} from '../data';
+import {entries} from '../data.ts';
 export type Example={en:string;ar:string};
 // Curated examples; remaining entries use the original bilingual study card.
 export const examples:Partial<Record<number,Example[]>>={
