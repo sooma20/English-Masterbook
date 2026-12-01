@@ -3,7 +3,6 @@ import {createRoot} from 'react-dom/client';
 import {entries} from './data';
 import {Rating,cardsFrom,validReviews,queue,localDay,metrics,level,type ReviewEvent,type LegacyEvent} from './review';
 import './style.css';
-type Entry=typeof entries[number];
 type Tab='home'|'library'|'review'|'quiz'|'progress';
 const ids=entries.map(e=>e.id),byId=new Map(entries.map(e=>[e.id,e]));
 const categories=['الأفعال','الدعم الفني','الطابعات','البوابات','الشبكات','المشاريع','المراسلات','الروابط اللغوية','البرمجة','السفر والحياة','الجمل العملية'];
@@ -13,7 +12,7 @@ function oldEvents():LegacyEvent[]{const a=read<unknown>('em-events-v2',[]);retu
 function shuffle<T,>(items:T[]){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function question(){const item=shuffle(entries)[0],options=[item];for(const e of shuffle(entries)){if(options.length===4)break;if(e.english!==item.english&&!options.some(o=>o.arabic===e.arabic))options.push(e)}return {item,options:shuffle(options)}}
 function App(){
- const [lang,L]=useState(()=>read('em-language','ar')==='en'?'en':'ar');
+ const [lang,L]=useState(()=>read<string>('em-language','ar')==='en'?'en':'ar');
  const [tab,T]=useState<Tab>('home'),[q,Q]=useState(''),[category,C]=useState(''),[onlySaved,OS]=useState(false);
  const [saved,S]=useState<Record<number,boolean>>(()=>read('masterbook-known',{}));
  const [legacy,EL]=useState(oldEvents),[reviews,ER]=useState(()=>validReviews(read('em-reviews-v1',[])).filter(e=>byId.has(e.id)));
@@ -23,6 +22,7 @@ function App(){
  const lock=useRef(false);
  const ar=lang==='ar',t=(a:string,e:string)=>ar?a:e,cat=(s:string)=>ar?s:names[categories.indexOf(s)]??s;
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr'},[lang,ar]);
+ useEffect(()=>{lock.current=false},[active,reveal,answer]);
  useEffect(()=>{const timer=window.setInterval(()=>N(Date.now()),15000);return()=>window.clearInterval(timer)},[]);
  const cards=useMemo(()=>cardsFrom(reviews),[reviews]);
  const firsts=useMemo(()=>{const m=new Map<number,number>();for(const e of reviews)if(!m.has(e.id))m.set(e.id,e.at);return m},[reviews]);
@@ -35,7 +35,7 @@ function App(){
  function toggle(id:number){const n={...saved,[id]:!saved[id]};if(persist('masterbook-known',n))S(n)}
  function speak(s:string){E('');if(!('speechSynthesis'in window)){E(t('الصوت غير مدعوم','Speech unsupported'));return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=accent;u.rate=rate;u.onerror=()=>E(t('تعذر تشغيل الصوت','Speech failed'));speechSynthesis.speak(u)}
  function go(dest:Tab){T(dest);E('');lock.current=false;if(dest==='review'){Active(plan.all[0]??null);Reveal(false);Session(0)}if(dest==='quiz'){Round(question());Answer(null)}window.scrollTo(0,0)}
- function grade(g:ReviewEvent['grade']){if(!current||!reveal||lock.current)return;lock.current=true;const at=Date.now(),next=[...reviews,{id:current.id,at,grade:g}];if(!persist('em-reviews-v1',next)){lock.current=false;return}ER(next);N(at);Session(session+1);const nextCards=cardsFrom(next),used=new Set(next.filter(e=>!firsts.has(e.id)&&localDay(new Date(e.at))===localDay(new Date(at))).map(e=>e.id)).size;const p=queue(ids,nextCards,at,10-newToday-used);Active(p.all[0]??null);Reveal(false);lock.current=false}
+ function grade(g:ReviewEvent['grade']){if(!current||!reveal||lock.current)return;lock.current=true;const at=Date.now(),next=[...reviews,{id:current.id,at,grade:g}];if(!persist('em-reviews-v1',next)){lock.current=false;return}ER(next);N(at);Session(session+1);const nextCards=cardsFrom(next),used=new Set(next.filter(e=>!firsts.has(e.id)&&localDay(new Date(e.at))===localDay(new Date(at))).map(e=>e.id)).size;const p=queue(ids,nextCards,at,10-newToday-used);Active(p.all[0]??null);Reveal(false);}
  function pick(id:number){if(answer!==null||lock.current)return;lock.current=true;const n:LegacyEvent[]=[...legacy,{id:round.item.id,day:localDay(),kind:'quiz',correct:id===round.item.id}];if(persist('em-events-v2',n)){EL(n);Answer(id);N(Date.now())}lock.current=false}
  const filtered=entries.filter(e=>(!onlySaved||saved[e.id])&&(!category||category===e.category)&&(e.english+' '+e.arabic).toLowerCase().includes(q.trim().toLowerCase()));
  const weak=ids.map(id=>({id,forgot:reviews.filter(e=>e.id===id&&e.grade===Rating.Again).length+legacy.filter(e=>e.id===id&&!e.correct).length})).filter(e=>e.forgot>0).sort((a,b)=>b.forgot-a.forgot).slice(0,8);
