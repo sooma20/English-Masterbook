@@ -1,9 +1,10 @@
+import {validLastLesson} from './design/home.ts';
 import {entries} from './data.ts';
 import {units} from './curriculum/catalog.ts';
 import {validReviews,cardsFrom} from './review.ts';
 import {validAttempts} from './exercises/engine.ts';
 import {validStudy,validGoals} from './curriculum/progress.ts';
-export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1'] as const;
+export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1'] as const;
 type Key=typeof keys[number];
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export type Backup={format:'english-masterbook';schema:1;createdAt:string;data:Partial<Record<Key,unknown>>};
@@ -22,6 +23,7 @@ export function validValue(k:Key,v:unknown):boolean{
  case 'em-lesson-positions-v1':return object(v)&&Object.entries(v).every(([id,n])=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<(lessons.get(id)?.length??0));
  case 'em-language':return v==='ar'||v==='en';
  case 'em-accent':return v==='en-US'||v==='en-GB';
+ case 'em-last-lesson-v1':return validLastLesson(v);
  case 'em-theme-v1':return v==='system'||v==='light'||v==='dark';
  case 'em-rate':return v===0.7||v===1;
  }
