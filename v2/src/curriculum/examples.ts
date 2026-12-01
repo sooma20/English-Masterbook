@@ -25,5 +25,457 @@ export const examples:Partial<Record<number,Example[]>>={
 400:[{en:'We are facing an issue with the connection.',ar:'نواجه مشكلة في الاتصال.'},{en:'We are facing an issue with the application.',ar:'نواجه مشكلة في التطبيق.'}],
 421:[{en:'We need your urgent support with this error.',ar:'نحتاج إلى دعمك العاجل بشأن هذا الخطأ.'},{en:'We need your urgent support today.',ar:'نحتاج إلى دعمك العاجل اليوم.'}]
 };
+Object.assign(examples,{
+  "5": [
+    {
+      "en": "We face this problem every day.",
+      "ar": "نواجه هذه المشكلة يومياً."
+    },
+    {
+      "en": "They face several challenges.",
+      "ar": "يواجهون عدة تحديات."
+    }
+  ],
+  "6": [
+    {
+      "en": "Try restarting the device.",
+      "ar": "حاول إعادة تشغيل الجهاز."
+    },
+    {
+      "en": "I will try again tomorrow.",
+      "ar": "سأحاول مجدداً غداً."
+    }
+  ],
+  "7": [
+    {
+      "en": "We need more time.",
+      "ar": "نحتاج إلى مزيد من الوقت."
+    },
+    {
+      "en": "I need your help.",
+      "ar": "أحتاج إلى مساعدتك."
+    }
+  ],
+  "8": [
+    {
+      "en": "Please change the password.",
+      "ar": "يرجى تغيير كلمة المرور."
+    },
+    {
+      "en": "We changed the settings.",
+      "ar": "غيرنا الإعدادات."
+    }
+  ],
+  "9": [
+    {
+      "en": "Update the application first.",
+      "ar": "حدّث التطبيق أولاً."
+    },
+    {
+      "en": "I will update the report.",
+      "ar": "سأحدّث التقرير."
+    }
+  ],
+  "10": [
+    {
+      "en": "Install the new driver.",
+      "ar": "ثبّت برنامج التشغيل الجديد."
+    },
+    {
+      "en": "We need to install the software.",
+      "ar": "نحتاج إلى تثبيت البرنامج."
+    }
+  ],
+  "11": [
+    {
+      "en": "Remove the old file.",
+      "ar": "أزل الملف القديم."
+    },
+    {
+      "en": "Please remove the cover.",
+      "ar": "يرجى إزالة الغطاء."
+    }
+  ],
+  "12": [
+    {
+      "en": "Replace the damaged cable.",
+      "ar": "استبدل الكابل التالف."
+    },
+    {
+      "en": "We will replace the component.",
+      "ar": "سنستبدل المكون."
+    }
+  ],
+  "13": [
+    {
+      "en": "Connect the cable to the server.",
+      "ar": "صل الكابل بالخادم."
+    },
+    {
+      "en": "I cannot connect to the network.",
+      "ar": "لا أستطيع الاتصال بالشبكة."
+    }
+  ],
+  "14": [
+    {
+      "en": "Disconnect the network cable.",
+      "ar": "افصل كابل الشبكة."
+    },
+    {
+      "en": "Please disconnect the device.",
+      "ar": "يرجى فصل الجهاز."
+    }
+  ],
+  "15": [
+    {
+      "en": "Restart the workstation.",
+      "ar": "أعد تشغيل محطة العمل."
+    },
+    {
+      "en": "The application may restart automatically.",
+      "ar": "قد يعيد التطبيق التشغيل تلقائياً."
+    }
+  ],
+  "16": [
+    {
+      "en": "Start the service manually.",
+      "ar": "شغّل الخدمة يدوياً."
+    },
+    {
+      "en": "We can start the meeting now.",
+      "ar": "يمكننا بدء الاجتماع الآن."
+    }
+  ],
+  "17": [
+    {
+      "en": "Stop the service first.",
+      "ar": "أوقف الخدمة أولاً."
+    },
+    {
+      "en": "The device may stop working.",
+      "ar": "قد يتوقف الجهاز عن العمل."
+    }
+  ],
+  "18": [
+    {
+      "en": "Run the command as administrator.",
+      "ar": "نفّذ الأمر بصلاحيات المسؤول."
+    },
+    {
+      "en": "We need to run another test.",
+      "ar": "نحتاج إلى إجراء اختبار آخر."
+    }
+  ],
+  "19": [
+    {
+      "en": "Complete the remaining tasks.",
+      "ar": "أكمل المهام المتبقية."
+    },
+    {
+      "en": "I will complete the report today.",
+      "ar": "سأكمل التقرير اليوم."
+    }
+  ],
+  "20": [
+    {
+      "en": "Please confirm the date.",
+      "ar": "يرجى تأكيد التاريخ."
+    },
+    {
+      "en": "Can you confirm that it works?",
+      "ar": "هل يمكنك تأكيد أنه يعمل؟"
+    }
+  ],
+  "21": [
+    {
+      "en": "Please provide the logs.",
+      "ar": "يرجى توفير السجلات."
+    },
+    {
+      "en": "We can provide technical support.",
+      "ar": "يمكننا تقديم الدعم الفني."
+    }
+  ],
+  "22": [
+    {
+      "en": "Did you receive my email?",
+      "ar": "هل استلمت بريدي الإلكتروني؟"
+    },
+    {
+      "en": "We expect to receive the files today.",
+      "ar": "نتوقع استلام الملفات اليوم."
+    }
+  ],
+  "23": [
+    {
+      "en": "Send me the screenshot.",
+      "ar": "أرسل لي لقطة الشاشة."
+    },
+    {
+      "en": "I will send the report tomorrow.",
+      "ar": "سأرسل التقرير غداً."
+    }
+  ],
+  "24": [
+    {
+      "en": "Please share the link.",
+      "ar": "يرجى مشاركة الرابط."
+    },
+    {
+      "en": "We can share the results with the team.",
+      "ar": "يمكننا مشاركة النتائج مع الفريق."
+    }
+  ],
+  "25": [
+    {
+      "en": "Could you explain the error?",
+      "ar": "هل يمكنك شرح الخطأ؟"
+    },
+    {
+      "en": "Let me explain what happened.",
+      "ar": "دعني أشرح ما حدث."
+    }
+  ],
+  "26": [
+    {
+      "en": "I understand your concern.",
+      "ar": "أتفهم قلقك."
+    },
+    {
+      "en": "Do you understand the instructions?",
+      "ar": "هل تفهم التعليمات؟"
+    }
+  ],
+  "27": [
+    {
+      "en": "I know the answer.",
+      "ar": "أعرف الإجابة."
+    },
+    {
+      "en": "Do you know the cause?",
+      "ar": "هل تعرف السبب؟"
+    }
+  ],
+  "28": [
+    {
+      "en": "We expect a response today.",
+      "ar": "نتوقع رداً اليوم."
+    },
+    {
+      "en": "I expect the test to succeed.",
+      "ar": "أتوقع نجاح الاختبار."
+    }
+  ],
+  "29": [
+    {
+      "en": "Please wait a few minutes.",
+      "ar": "يرجى الانتظار بضع دقائق."
+    },
+    {
+      "en": "We must wait for approval.",
+      "ar": "يجب أن ننتظر الموافقة."
+    }
+  ],
+  "30": [
+    {
+      "en": "We can continue working.",
+      "ar": "يمكننا مواصلة العمل."
+    },
+    {
+      "en": "Please continue with the test.",
+      "ar": "يرجى متابعة الاختبار."
+    }
+  ],
+  "31": [
+    {
+      "en": "We are ready to proceed.",
+      "ar": "نحن جاهزون للمتابعة."
+    },
+    {
+      "en": "Can we proceed with the installation?",
+      "ar": "هل يمكننا مباشرة التثبيت؟"
+    }
+  ],
+  "32": [
+    {
+      "en": "Errors may occur during startup.",
+      "ar": "قد تحدث أخطاء أثناء بدء التشغيل."
+    },
+    {
+      "en": "When did the issue occur?",
+      "ar": "متى حدثت المشكلة؟"
+    }
+  ],
+  "33": [
+    {
+      "en": "The message may appear again.",
+      "ar": "قد تظهر الرسالة مجدداً."
+    },
+    {
+      "en": "An error will appear on the screen.",
+      "ar": "سيظهر خطأ على الشاشة."
+    }
+  ],
+  "34": [
+    {
+      "en": "The error may disappear after a restart.",
+      "ar": "قد يختفي الخطأ بعد إعادة التشغيل."
+    },
+    {
+      "en": "The files should not disappear.",
+      "ar": "ينبغي ألا تختفي الملفات."
+    }
+  ],
+  "35": [
+    {
+      "en": "Allow access to the folder.",
+      "ar": "اسمح بالوصول إلى المجلد."
+    },
+    {
+      "en": "This setting will allow remote access.",
+      "ar": "سيسمح هذا الإعداد بالوصول عن بُعد."
+    }
+  ],
+  "36": [
+    {
+      "en": "We need to prevent data loss.",
+      "ar": "نحتاج إلى منع فقدان البيانات."
+    },
+    {
+      "en": "Regular maintenance can prevent failures.",
+      "ar": "يمكن للصيانة الدورية منع الأعطال."
+    }
+  ],
+  "37": [
+    {
+      "en": "Ensure that the cable is connected.",
+      "ar": "تأكد من توصيل الكابل."
+    },
+    {
+      "en": "We must ensure data security.",
+      "ar": "يجب أن نضمن أمن البيانات."
+    }
+  ],
+  "38": [
+    {
+      "en": "Some tasks require approval.",
+      "ar": "تتطلب بعض المهام موافقة."
+    },
+    {
+      "en": "This installation may require a restart.",
+      "ar": "قد يتطلب هذا التثبيت إعادة تشغيل."
+    }
+  ],
+  "39": [
+    {
+      "en": "Follow the instructions carefully.",
+      "ar": "اتبع التعليمات بعناية."
+    },
+    {
+      "en": "Please follow the procedure.",
+      "ar": "يرجى اتباع الإجراء."
+    }
+  ],
+  "40": [
+    {
+      "en": "Perform a connectivity test.",
+      "ar": "أجرِ اختبار اتصال."
+    },
+    {
+      "en": "We will perform regular maintenance.",
+      "ar": "سنجري صيانة دورية."
+    }
+  ],
+  "41": [
+    {
+      "en": "Identify the affected device.",
+      "ar": "حدد الجهاز المتأثر."
+    },
+    {
+      "en": "We need to identify the cause.",
+      "ar": "نحتاج إلى تحديد السبب."
+    }
+  ],
+  "42": [
+    {
+      "en": "Investigate the reported issue.",
+      "ar": "تحرَّ عن المشكلة المبلغ عنها."
+    },
+    {
+      "en": "The team will investigate the failure.",
+      "ar": "سيتحرى الفريق عن سبب العطل."
+    }
+  ],
+  "43": [
+    {
+      "en": "Verify the connection.",
+      "ar": "تحقق من الاتصال."
+    },
+    {
+      "en": "Please verify the account details.",
+      "ar": "يرجى التحقق من بيانات الحساب."
+    }
+  ],
+  "44": [
+    {
+      "en": "Review the attached document.",
+      "ar": "راجع المستند المرفق."
+    },
+    {
+      "en": "We will review the results.",
+      "ar": "سنراجع النتائج."
+    }
+  ],
+  "45": [
+    {
+      "en": "Test the application again.",
+      "ar": "اختبر التطبيق مجدداً."
+    },
+    {
+      "en": "We need to test the connection.",
+      "ar": "نحتاج إلى اختبار الاتصال."
+    }
+  ],
+  "46": [
+    {
+      "en": "Enable the service.",
+      "ar": "فعّل الخدمة."
+    },
+    {
+      "en": "Please enable this option.",
+      "ar": "يرجى تفعيل هذا الخيار."
+    }
+  ],
+  "47": [
+    {
+      "en": "Disable the unused feature.",
+      "ar": "عطّل الميزة غير المستخدمة."
+    },
+    {
+      "en": "Do not disable the firewall.",
+      "ar": "لا تعطّل جدار الحماية."
+    }
+  ],
+  "48": [
+    {
+      "en": "Restore the backup.",
+      "ar": "استعد النسخة الاحتياطية."
+    },
+    {
+      "en": "We need to restore the system.",
+      "ar": "نحتاج إلى استعادة النظام."
+    }
+  ],
+  "49": [
+    {
+      "en": "Request administrator access.",
+      "ar": "اطلب صلاحيات المسؤول."
+    },
+    {
+      "en": "I will request approval.",
+      "ar": "سأطلب الموافقة."
+    }
+  ]
+});
 export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
