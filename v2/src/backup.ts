@@ -38,7 +38,8 @@ export function parseBackup(raw:unknown):Backup{
 }
 export function exportBackup(store:Store):Backup{
  const data:Backup['data']={};for(const k of keys){const raw=store.getItem(k);if(raw!==null)data[k]=JSON.parse(raw);}
- return {format:'english-masterbook',schema:1,createdAt:new Date().toISOString(),data};
+ if(!Object.keys(data).length)data['em-language']='ar';
+ return parseBackup({format:'english-masterbook',schema:1,createdAt:new Date().toISOString(),data});
 }
 export function restoreBackup(store:Store,raw:unknown){
  const backup=parseBackup(raw),previous=new Map(keys.map(k=>[k,store.getItem(k)]));
