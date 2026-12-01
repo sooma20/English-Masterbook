@@ -1,6 +1,6 @@
 import {entries} from '../data.ts';
 export type Example={en:string;ar:string};
-// Curated examples; remaining entries use the original bilingual study card.
+// Curated bilingual examples for all active curriculum entries.
 export const examples:Partial<Record<number,Example[]>>={
 0:[{en:'Please check the connection.',ar:'يرجى فحص الاتصال.'},{en:'I will check the settings.',ar:'سأفحص الإعدادات.'}],
 1:[{en:'Can you find the file?',ar:'هل يمكنك العثور على الملف؟'},{en:'We need to find the cause.',ar:'نحتاج إلى إيجاد السبب.'}],
@@ -3517,5 +3517,19 @@ Object.assign(examples,{
     }
   ]
 });
-export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,examples:examples[id]??[]}:undefined;}
+export function wordType(id:number):string {
+ if(id>=400&&id<=449)return 'Sentence';
+ if(id>=0&&id<=49)return 'Verb';
+ if([78,79,80,81,82,83,84,85,86,88,89,90,91,225,227,228,238,253,258,259,260,261,274,275,276,389,390,391,394,395,398,399].includes(id))return 'Adjective';
+ if([255,277,279,280,281,282,283,284,285,286,287,288,396,397].includes(id))return 'Verb';
+ if([250,273,297,298,299,308,316,317,318,319,320,321,322,323,324,325,326,327,328,329].includes(id))return 'Adverb';
+ if([300,304,313].includes(id))return 'Conjunction';
+ if([251,252,290,295,301,302].includes(id))return 'Preposition / phrase';
+ if([303,305,306,307,309,310,311,312,314,315].includes(id))return 'Connector';
+ if([87,218,219,226,289,291,292,293,294,296].includes(id))return 'Phrase';
+ if([336,354,379,380].includes(id))return 'Noun / verb';
+ if(id===384)return 'Adjective / adverb';
+ return 'Noun';
+}
+export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,wordType:wordType(id),examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
