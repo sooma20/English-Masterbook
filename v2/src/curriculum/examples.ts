@@ -477,5 +477,477 @@ Object.assign(examples,{
     }
   ]
 });
+Object.assign(examples,{
+  "51": [
+    {
+      "en": "We found a problem with the device.",
+      "ar": "وجدنا مشكلة في الجهاز."
+    },
+    {
+      "en": "The problem has been solved.",
+      "ar": "تم حل المشكلة."
+    }
+  ],
+  "52": [
+    {
+      "en": "An error appeared on the screen.",
+      "ar": "ظهر خطأ على الشاشة."
+    },
+    {
+      "en": "Please report the error.",
+      "ar": "يرجى الإبلاغ عن الخطأ."
+    }
+  ],
+  "53": [
+    {
+      "en": "The technician detected a fault.",
+      "ar": "اكتشف الفني عطلاً."
+    },
+    {
+      "en": "The fault affects the connection.",
+      "ar": "يؤثر العطل على الاتصال."
+    }
+  ],
+  "54": [
+    {
+      "en": "The system failure interrupted operations.",
+      "ar": "أدى فشل النظام إلى توقف العمليات."
+    },
+    {
+      "en": "We investigated the failure.",
+      "ar": "تحرينا عن سبب الفشل."
+    }
+  ],
+  "55": [
+    {
+      "en": "The malfunction affects the display.",
+      "ar": "يؤثر الخلل على الشاشة."
+    },
+    {
+      "en": "Report any malfunction immediately.",
+      "ar": "أبلغ عن أي خلل فوراً."
+    }
+  ],
+  "56": [
+    {
+      "en": "We logged the incident.",
+      "ar": "سجلنا الحادثة."
+    },
+    {
+      "en": "The incident requires investigation.",
+      "ar": "تتطلب الحادثة التحقيق."
+    }
+  ],
+  "58": [
+    {
+      "en": "We found a solution.",
+      "ar": "وجدنا حلاً."
+    },
+    {
+      "en": "This solution works well.",
+      "ar": "يعمل هذا الحل جيداً."
+    }
+  ],
+  "59": [
+    {
+      "en": "The ticket includes the resolution.",
+      "ar": "تتضمن التذكرة الإجراء المتخذ لحل المشكلة."
+    },
+    {
+      "en": "Please document the resolution.",
+      "ar": "يرجى توثيق الحل."
+    }
+  ],
+  "61": [
+    {
+      "en": "Troubleshooting takes time.",
+      "ar": "يستغرق استكشاف الأعطال وقتاً."
+    },
+    {
+      "en": "We started troubleshooting the connection.",
+      "ar": "بدأنا استكشاف مشكلة الاتصال."
+    }
+  ],
+  "62": [
+    {
+      "en": "Regular maintenance reduces failures.",
+      "ar": "تقلل الصيانة الدورية الأعطال."
+    },
+    {
+      "en": "The device requires maintenance.",
+      "ar": "يتطلب الجهاز صيانة."
+    }
+  ],
+  "63": [
+    {
+      "en": "The inspection revealed damage.",
+      "ar": "كشف الفحص عن تلف."
+    },
+    {
+      "en": "We completed the inspection.",
+      "ar": "أكملنا الفحص."
+    }
+  ],
+  "64": [
+    {
+      "en": "The diagnosis was correct.",
+      "ar": "كان التشخيص صحيحاً."
+    },
+    {
+      "en": "Further tests are needed for diagnosis.",
+      "ar": "يلزم إجراء اختبارات إضافية للتشخيص."
+    }
+  ],
+  "65": [
+    {
+      "en": "A blank screen is a common symptom.",
+      "ar": "الشاشة الفارغة عرض شائع."
+    },
+    {
+      "en": "Describe each symptom clearly.",
+      "ar": "صف كل عرض بوضوح."
+    }
+  ],
+  "66": [
+    {
+      "en": "We found damage to the cable.",
+      "ar": "وجدنا تلفاً في الكابل."
+    },
+    {
+      "en": "Check the equipment for damage.",
+      "ar": "افحص المعدات بحثاً عن التلف."
+    }
+  ],
+  "67": [
+    {
+      "en": "The component has a manufacturing defect.",
+      "ar": "يوجد عيب تصنيعي في المكون."
+    },
+    {
+      "en": "We reported the defect.",
+      "ar": "أبلغنا عن العيب."
+    }
+  ],
+  "68": [
+    {
+      "en": "The sensor needs a minor adjustment.",
+      "ar": "يحتاج المستشعر إلى ضبط بسيط."
+    },
+    {
+      "en": "The adjustment improved performance.",
+      "ar": "حسّن الضبط الأداء."
+    }
+  ],
+  "69": [
+    {
+      "en": "The sensor requires calibration.",
+      "ar": "يتطلب المستشعر معايرة."
+    },
+    {
+      "en": "We completed the calibration.",
+      "ar": "أكملنا المعايرة."
+    }
+  ],
+  "70": [
+    {
+      "en": "Check the alignment of the components.",
+      "ar": "تحقق من محاذاة المكونات."
+    },
+    {
+      "en": "Incorrect alignment can cause errors.",
+      "ar": "قد تسبب المحاذاة غير الصحيحة أخطاء."
+    }
+  ],
+  "71": [
+    {
+      "en": "The replacement arrived today.",
+      "ar": "وصل البديل اليوم."
+    },
+    {
+      "en": "The cable requires replacement.",
+      "ar": "يتطلب الكابل الاستبدال."
+    }
+  ],
+  "72": [
+    {
+      "en": "Check each component separately.",
+      "ar": "افحص كل مكون على حدة."
+    },
+    {
+      "en": "The damaged component was replaced.",
+      "ar": "تم استبدال المكون التالف."
+    }
+  ],
+  "73": [
+    {
+      "en": "We ordered a spare part.",
+      "ar": "طلبنا قطعة غيار."
+    },
+    {
+      "en": "The spare part is available.",
+      "ar": "قطعة الغيار متوفرة."
+    }
+  ],
+  "74": [
+    {
+      "en": "The equipment is ready for testing.",
+      "ar": "المعدات جاهزة للاختبار."
+    },
+    {
+      "en": "Inspect the equipment regularly.",
+      "ar": "افحص المعدات بانتظام."
+    }
+  ],
+  "75": [
+    {
+      "en": "The device is not responding.",
+      "ar": "الجهاز لا يستجيب."
+    },
+    {
+      "en": "Restart the device.",
+      "ar": "أعد تشغيل الجهاز."
+    }
+  ],
+  "76": [
+    {
+      "en": "The connection is stable.",
+      "ar": "الاتصال مستقر."
+    },
+    {
+      "en": "Check the connection again.",
+      "ar": "تحقق من الاتصال مجدداً."
+    }
+  ],
+  "77": [
+    {
+      "en": "The outage caused a service disruption.",
+      "ar": "تسبب الانقطاع في اضطراب الخدمة."
+    },
+    {
+      "en": "We reported the disruption.",
+      "ar": "أبلغنا عن اضطراب الخدمة."
+    }
+  ],
+  "78": [
+    {
+      "en": "The connection is intermittent.",
+      "ar": "الاتصال متقطع."
+    },
+    {
+      "en": "We detected an intermittent fault.",
+      "ar": "اكتشفنا عطلاً متقطعاً."
+    }
+  ],
+  "79": [
+    {
+      "en": "The error is persistent.",
+      "ar": "الخطأ مستمر."
+    },
+    {
+      "en": "We investigated the persistent problem.",
+      "ar": "تحرينا عن المشكلة المستمرة."
+    }
+  ],
+  "80": [
+    {
+      "en": "This is a recurring issue.",
+      "ar": "هذه مشكلة متكررة."
+    },
+    {
+      "en": "We need to prevent recurring failures.",
+      "ar": "نحتاج إلى منع الأعطال المتكررة."
+    }
+  ],
+  "81": [
+    {
+      "en": "This is a temporary solution.",
+      "ar": "هذا حل مؤقت."
+    },
+    {
+      "en": "We arranged temporary access.",
+      "ar": "رتبنا وصولاً مؤقتاً."
+    }
+  ],
+  "82": [
+    {
+      "en": "We need a permanent solution.",
+      "ar": "نحتاج إلى حل دائم."
+    },
+    {
+      "en": "The change is permanent.",
+      "ar": "التغيير دائم."
+    }
+  ],
+  "83": [
+    {
+      "en": "An unexpected error occurred.",
+      "ar": "حدث خطأ غير متوقع."
+    },
+    {
+      "en": "The restart was unexpected.",
+      "ar": "كانت إعادة التشغيل غير متوقعة."
+    }
+  ],
+  "84": [
+    {
+      "en": "The application is unresponsive.",
+      "ar": "التطبيق لا يستجيب."
+    },
+    {
+      "en": "The touchscreen became unresponsive.",
+      "ar": "أصبحت شاشة اللمس لا تستجيب."
+    }
+  ],
+  "85": [
+    {
+      "en": "The system is operational again.",
+      "ar": "عاد النظام إلى العمل."
+    },
+    {
+      "en": "All devices are operational.",
+      "ar": "جميع الأجهزة قيد التشغيل."
+    }
+  ],
+  "86": [
+    {
+      "en": "The sensor is fully functional.",
+      "ar": "المستشعر يعمل بشكل كامل."
+    },
+    {
+      "en": "We verified that the device is functional.",
+      "ar": "تحققنا من أن الجهاز يعمل."
+    }
+  ],
+  "87": [
+    {
+      "en": "The device is out of service.",
+      "ar": "الجهاز خارج الخدمة."
+    },
+    {
+      "en": "The terminal remains out of service.",
+      "ar": "لا تزال المحطة خارج الخدمة."
+    }
+  ],
+  "88": [
+    {
+      "en": "The button is stuck.",
+      "ar": "الزر عالق."
+    },
+    {
+      "en": "The application is stuck on this screen.",
+      "ar": "التطبيق عالق على هذه الشاشة."
+    }
+  ],
+  "89": [
+    {
+      "en": "The mechanism is jammed.",
+      "ar": "الآلية منحشرة."
+    },
+    {
+      "en": "The paper is jammed inside the printer.",
+      "ar": "الورق منحشر داخل الطابعة."
+    }
+  ],
+  "90": [
+    {
+      "en": "The connector is loose.",
+      "ar": "الموصل غير محكم."
+    },
+    {
+      "en": "We found a loose cable.",
+      "ar": "وجدنا كابلاً غير مثبت بإحكام."
+    }
+  ],
+  "91": [
+    {
+      "en": "The screw is too tight.",
+      "ar": "البرغي مشدود أكثر من اللازم."
+    },
+    {
+      "en": "Make sure the connection is tight.",
+      "ar": "تأكد من إحكام التوصيل."
+    }
+  ],
+  "92": [
+    {
+      "en": "Overheating can damage components.",
+      "ar": "قد يؤدي ارتفاع الحرارة إلى تلف المكونات."
+    },
+    {
+      "en": "The device shut down due to overheating.",
+      "ar": "توقف الجهاز بسبب ارتفاع الحرارة."
+    }
+  ],
+  "93": [
+    {
+      "en": "A short circuit damaged the board.",
+      "ar": "أدى قصر كهربائي إلى تلف اللوحة."
+    },
+    {
+      "en": "The technician checked for a short circuit.",
+      "ar": "فحص الفني احتمال وجود قصر كهربائي."
+    }
+  ],
+  "94": [
+    {
+      "en": "The power supply is faulty.",
+      "ar": "وحدة إمداد الطاقة معطلة."
+    },
+    {
+      "en": "Check the power supply.",
+      "ar": "افحص وحدة إمداد الطاقة."
+    }
+  ],
+  "95": [
+    {
+      "en": "A power outage affected the server.",
+      "ar": "أثر انقطاع الكهرباء على الخادم."
+    },
+    {
+      "en": "The system recovered after the power outage.",
+      "ar": "استعاد النظام عمله بعد انقطاع الكهرباء."
+    }
+  ],
+  "96": [
+    {
+      "en": "The sensor detects movement.",
+      "ar": "يكتشف المستشعر الحركة."
+    },
+    {
+      "en": "We replaced the faulty sensor.",
+      "ar": "استبدلنا المستشعر المعطل."
+    }
+  ],
+  "97": [
+    {
+      "en": "The connector is damaged.",
+      "ar": "الموصل تالف."
+    },
+    {
+      "en": "Inspect the connector carefully.",
+      "ar": "افحص الموصل بعناية."
+    }
+  ],
+  "98": [
+    {
+      "en": "The wiring needs inspection.",
+      "ar": "تحتاج الأسلاك إلى الفحص."
+    },
+    {
+      "en": "Incorrect wiring can cause faults.",
+      "ar": "قد يتسبب التوصيل الخاطئ للأسلاك في أعطال."
+    }
+  ],
+  "99": [
+    {
+      "en": "We reduced system downtime.",
+      "ar": "قللنا مدة توقف النظام."
+    },
+    {
+      "en": "Record the total downtime.",
+      "ar": "سجل إجمالي مدة التوقف."
+    }
+  ]
+});
 export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
