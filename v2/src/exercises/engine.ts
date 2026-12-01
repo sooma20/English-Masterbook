@@ -1,3 +1,5 @@
+import {units} from '../curriculum/catalog.ts';
+const lessonEntries=new Map(units.flatMap(u=>u.lessons.map(l=>[l.id,new Set(l.entryIds)] as const)));
 import {studyEntry} from '../curriculum/examples.ts';
 export const modes=['choice','blank','order','translation','listening','dictation','situation'] as const;
 export type Mode=typeof modes[number];
@@ -20,4 +22,4 @@ export function makeExercise(ids:number[],mode:Mode,rng=Math.random):Exercise|un
  const words=ex.en.split(/\s+/), candidates=words.map((w,i)=>({w,i})).filter(v=>/[a-z]{3}/i.test(v.w));if(!candidates.length)return;
  const target=candidates[Math.floor(rng()*candidates.length)];return {...base,prompt:words.map((w,i)=>i===target.i?'____':w).join(' '),answer:target.w,hint:ex.ar};
 }
-export function validAttempts(raw:unknown):Attempt[]{return Array.isArray(raw)?raw.filter((v):v is Attempt=>!!v&&Number.isInteger(v.id)&&!!studyEntry(v.id)?.examples.length&&modes.includes(v.mode)&&Number.isFinite(v.at)&&v.at>=0&&typeof v.correct==='boolean'&&typeof v.lessonId==='string'):[];}
+export function validAttempts(raw:unknown):Attempt[]{return Array.isArray(raw)?raw.filter((v):v is Attempt=>!!v&&Number.isInteger(v.id)&&!!studyEntry(v.id)?.examples.length&&modes.includes(v.mode)&&Number.isFinite(v.at)&&v.at>=0&&v.at<=Date.now()+86400000&&typeof v.correct==='boolean'&&typeof v.lessonId==='string'&&(v.lessonId===''||lessonEntries.get(v.lessonId)?.has(v.id)===true)):[];}
