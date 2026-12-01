@@ -2755,5 +2755,767 @@ Object.assign(examples,{
     }
   ]
 });
+Object.assign(examples,{
+  "370": [
+    {
+      "en": "We booked accommodation near the airport.",
+      "ar": "حجزنا مكان إقامة قرب المطار."
+    },
+    {
+      "en": "Is accommodation included in the price?",
+      "ar": "هل الإقامة مشمولة في السعر؟"
+    }
+  ],
+  "372": [
+    {
+      "en": "What is your destination?",
+      "ar": "ما وجهتك؟"
+    },
+    {
+      "en": "We arrived at our destination.",
+      "ar": "وصلنا إلى وجهتنا."
+    }
+  ],
+  "373": [
+    {
+      "en": "Where can I collect my luggage?",
+      "ar": "أين يمكنني استلام أمتعتي؟"
+    },
+    {
+      "en": "My luggage is missing.",
+      "ar": "أمتعتي مفقودة."
+    }
+  ],
+  "374": [
+    {
+      "en": "Show your boarding pass.",
+      "ar": "أبرز بطاقة الصعود إلى الطائرة."
+    },
+    {
+      "en": "I printed my boarding pass.",
+      "ar": "طبعت بطاقة الصعود إلى الطائرة."
+    }
+  ],
+  "375": [
+    {
+      "en": "Can I have a receipt?",
+      "ar": "هل يمكنني الحصول على إيصال؟"
+    },
+    {
+      "en": "Keep the receipt.",
+      "ar": "احتفظ بالإيصال."
+    }
+  ],
+  "376": [
+    {
+      "en": "Please send me the invoice.",
+      "ar": "يرجى إرسال الفاتورة."
+    },
+    {
+      "en": "The invoice includes tax.",
+      "ar": "تتضمن الفاتورة الضريبة."
+    }
+  ],
+  "377": [
+    {
+      "en": "Can I make a card payment?",
+      "ar": "هل يمكنني الدفع بالبطاقة؟"
+    },
+    {
+      "en": "The payment was successful.",
+      "ar": "نجح الدفع."
+    }
+  ],
+  "379": [
+    {
+      "en": "Can I exchange this item?",
+      "ar": "هل يمكنني استبدال هذا المنتج؟"
+    },
+    {
+      "en": "Where can I exchange currency?",
+      "ar": "أين يمكنني صرف العملات؟"
+    }
+  ],
+  "380": [
+    {
+      "en": "I want to purchase a ticket.",
+      "ar": "أريد شراء تذكرة."
+    },
+    {
+      "en": "Keep proof of purchase.",
+      "ar": "احتفظ بإثبات الشراء."
+    }
+  ],
+  "381": [
+    {
+      "en": "When is the delivery expected?",
+      "ar": "متى يتوقع التسليم؟"
+    },
+    {
+      "en": "Is delivery free?",
+      "ar": "هل التوصيل مجاني؟"
+    }
+  ],
+  "382": [
+    {
+      "en": "What is the hotel address?",
+      "ar": "ما عنوان الفندق؟"
+    },
+    {
+      "en": "Please confirm your address.",
+      "ar": "يرجى تأكيد عنوانك."
+    }
+  ],
+  "383": [
+    {
+      "en": "Which direction should I go?",
+      "ar": "في أي اتجاه ينبغي أن أذهب؟"
+    },
+    {
+      "en": "We walked in the wrong direction.",
+      "ar": "سرنا في الاتجاه الخاطئ."
+    }
+  ],
+  "384": [
+    {
+      "en": "Is there a pharmacy nearby?",
+      "ar": "هل توجد صيدلية قريبة؟"
+    },
+    {
+      "en": "We stayed at a nearby hotel.",
+      "ar": "أقمنا في فندق قريب."
+    }
+  ],
+  "385": [
+    {
+      "en": "What is the distance to the airport?",
+      "ar": "كم تبلغ المسافة إلى المطار؟"
+    },
+    {
+      "en": "The hotel is within walking distance.",
+      "ar": "الفندق على مسافة يمكن قطعها مشياً."
+    }
+  ],
+  "386": [
+    {
+      "en": "Where is the entrance?",
+      "ar": "أين المدخل؟"
+    },
+    {
+      "en": "Wait near the main entrance.",
+      "ar": "انتظر قرب المدخل الرئيسي."
+    }
+  ],
+  "387": [
+    {
+      "en": "Where is the nearest exit?",
+      "ar": "أين أقرب مخرج؟"
+    },
+    {
+      "en": "Follow the signs to the exit.",
+      "ar": "اتبع اللوحات إلى المخرج."
+    }
+  ],
+  "388": [
+    {
+      "en": "I have an appointment tomorrow.",
+      "ar": "لدي موعد غداً."
+    },
+    {
+      "en": "Can I change my appointment?",
+      "ar": "هل يمكنني تغيير موعدي؟"
+    }
+  ],
+  "389": [
+    {
+      "en": "Is this room available?",
+      "ar": "هل هذه الغرفة متاحة؟"
+    },
+    {
+      "en": "No seats are available.",
+      "ar": "لا توجد مقاعد متاحة."
+    }
+  ],
+  "390": [
+    {
+      "en": "This hotel is expensive.",
+      "ar": "هذا الفندق غالٍ."
+    },
+    {
+      "en": "The taxi was too expensive.",
+      "ar": "كانت سيارة الأجرة باهظة الثمن."
+    }
+  ],
+  "391": [
+    {
+      "en": "We need affordable accommodation.",
+      "ar": "نحتاج إلى إقامة بسعر مناسب."
+    },
+    {
+      "en": "This restaurant is affordable.",
+      "ar": "أسعار هذا المطعم مناسبة."
+    }
+  ],
+  "392": [
+    {
+      "en": "Is there a discount?",
+      "ar": "هل يوجد خصم؟"
+    },
+    {
+      "en": "I received a ten percent discount.",
+      "ar": "حصلت على خصم عشرة بالمئة."
+    }
+  ],
+  "393": [
+    {
+      "en": "Does this product have a warranty?",
+      "ar": "هل لهذا المنتج ضمان؟"
+    },
+    {
+      "en": "The warranty lasts two years.",
+      "ar": "يستمر الضمان سنتين."
+    }
+  ],
+  "394": [
+    {
+      "en": "Breakfast is included.",
+      "ar": "الإفطار مشمول."
+    },
+    {
+      "en": "Is tax included in the price?",
+      "ar": "هل الضريبة مشمولة في السعر؟"
+    }
+  ],
+  "395": [
+    {
+      "en": "Are there additional charges?",
+      "ar": "هل توجد رسوم إضافية؟"
+    },
+    {
+      "en": "I need an additional towel.",
+      "ar": "أحتاج إلى منشفة إضافية."
+    }
+  ],
+  "396": [
+    {
+      "en": "Can you recommend a restaurant?",
+      "ar": "هل يمكنك ترشيح مطعم؟"
+    },
+    {
+      "en": "I recommend this hotel.",
+      "ar": "أوصي بهذا الفندق."
+    }
+  ],
+  "397": [
+    {
+      "en": "I prefer a window seat.",
+      "ar": "أفضل مقعداً بجانب النافذة."
+    },
+    {
+      "en": "Do you prefer tea or coffee?",
+      "ar": "هل تفضل الشاي أم القهوة؟"
+    }
+  ],
+  "398": [
+    {
+      "en": "The room is comfortable.",
+      "ar": "الغرفة مريحة."
+    },
+    {
+      "en": "These shoes are comfortable.",
+      "ar": "هذا الحذاء مريح."
+    }
+  ],
+  "399": [
+    {
+      "en": "Is a reservation necessary?",
+      "ar": "هل الحجز ضروري؟"
+    },
+    {
+      "en": "Bring the necessary documents.",
+      "ar": "أحضر المستندات اللازمة."
+    }
+  ],
+  "401": [
+    {
+      "en": "We restarted the device, but the issue still persists.",
+      "ar": "أعدنا تشغيل الجهاز، لكن المشكلة لا تزال مستمرة."
+    },
+    {
+      "en": "The issue still persists after the update.",
+      "ar": "لا تزال المشكلة مستمرة بعد التحديث."
+    }
+  ],
+  "402": [
+    {
+      "en": "The issue occurs intermittently during testing.",
+      "ar": "تحدث المشكلة بشكل متقطع أثناء الاختبار."
+    },
+    {
+      "en": "The issue occurs intermittently when we connect.",
+      "ar": "تحدث المشكلة بشكل متقطع عند الاتصال."
+    }
+  ],
+  "403": [
+    {
+      "en": "The application is not responding to commands.",
+      "ar": "التطبيق لا يستجيب للأوامر."
+    },
+    {
+      "en": "After login, the application is not responding.",
+      "ar": "بعد تسجيل الدخول، لا يستجيب التطبيق."
+    }
+  ],
+  "404": [
+    {
+      "en": "The service is not running on the server.",
+      "ar": "الخدمة لا تعمل على الخادم."
+    },
+    {
+      "en": "We checked and found that the service is not running.",
+      "ar": "تحققنا ووجدنا أن الخدمة لا تعمل."
+    }
+  ],
+  "405": [
+    {
+      "en": "The device restarts automatically during testing.",
+      "ar": "يعيد الجهاز التشغيل تلقائياً أثناء الاختبار."
+    },
+    {
+      "en": "The device restarts automatically every hour.",
+      "ar": "يعيد الجهاز التشغيل تلقائياً كل ساعة."
+    }
+  ],
+  "406": [
+    {
+      "en": "The error appears during startup every morning.",
+      "ar": "يظهر الخطأ أثناء بدء التشغيل كل صباح."
+    },
+    {
+      "en": "The error appears during startup after the upgrade.",
+      "ar": "يظهر الخطأ أثناء بدء التشغيل بعد الترقية."
+    }
+  ],
+  "407": [
+    {
+      "en": "The file is deleted automatically after import.",
+      "ar": "يحذف الملف تلقائياً بعد الاستيراد."
+    },
+    {
+      "en": "The file is deleted automatically when we copy it.",
+      "ar": "يحذف الملف تلقائياً عندما ننسخه."
+    }
+  ],
+  "408": [
+    {
+      "en": "The feedback fields are empty after processing.",
+      "ar": "حقول الملاحظات فارغة بعد المعالجة."
+    },
+    {
+      "en": "The feedback fields are empty in the report.",
+      "ar": "حقول الملاحظات فارغة في التقرير."
+    }
+  ],
+  "409": [
+    {
+      "en": "The passport gets stuck in the module during printing.",
+      "ar": "يعلق جواز السفر في الوحدة أثناء الطباعة."
+    },
+    {
+      "en": "The passport gets stuck in the module after engraving.",
+      "ar": "يعلق جواز السفر في الوحدة بعد النقش."
+    }
+  ],
+  "410": [
+    {
+      "en": "I have checked everything on the list.",
+      "ar": "تحققت من كل شيء في القائمة."
+    },
+    {
+      "en": "I have checked everything, but the error remains.",
+      "ar": "تحققت من كل شيء، لكن الخطأ لا يزال موجوداً."
+    }
+  ],
+  "411": [
+    {
+      "en": "I have identified the root cause of the failure.",
+      "ar": "حددت السبب الجذري للعطل."
+    },
+    {
+      "en": "I have identified the root cause and documented it.",
+      "ar": "حددت السبب الجذري ووثقته."
+    }
+  ],
+  "412": [
+    {
+      "en": "I restarted the workstation before testing.",
+      "ar": "أعدت تشغيل محطة العمل قبل الاختبار."
+    },
+    {
+      "en": "I restarted the workstation, but nothing changed.",
+      "ar": "أعدت تشغيل محطة العمل، لكن لم يتغير شيء."
+    }
+  ],
+  "413": [
+    {
+      "en": "I checked all the connections before starting.",
+      "ar": "فحصت جميع التوصيلات قبل البدء."
+    },
+    {
+      "en": "I checked all the connections and found no faults.",
+      "ar": "فحصت جميع التوصيلات ولم أجد أعطالاً."
+    }
+  ],
+  "414": [
+    {
+      "en": "I restored the backup from yesterday.",
+      "ar": "استعدت النسخة الاحتياطية من الأمس."
+    },
+    {
+      "en": "I restored the backup and tested the system.",
+      "ar": "استعدت النسخة الاحتياطية واختبرت النظام."
+    }
+  ],
+  "415": [
+    {
+      "en": "I changed the configuration as requested.",
+      "ar": "غيرت الإعدادات حسب الطلب."
+    },
+    {
+      "en": "I changed the configuration and restarted the service.",
+      "ar": "غيرت الإعدادات وأعدت تشغيل الخدمة."
+    }
+  ],
+  "416": [
+    {
+      "en": "We have completed the installation of the software.",
+      "ar": "أكملنا تثبيت البرنامج."
+    },
+    {
+      "en": "We have completed the installation and started testing.",
+      "ar": "أكملنا التثبيت وبدأنا الاختبار."
+    }
+  ],
+  "417": [
+    {
+      "en": "We have successfully upgraded the printer to the latest version.",
+      "ar": "نجحنا في ترقية الطابعة إلى أحدث إصدار."
+    },
+    {
+      "en": "We have successfully upgraded the printer and verified its operation.",
+      "ar": "نجحنا في ترقية الطابعة وتحققنا من عملها."
+    }
+  ],
+  "418": [
+    {
+      "en": "We tested it again after the restart.",
+      "ar": "اختبرناه مجدداً بعد إعادة التشغيل."
+    },
+    {
+      "en": "We tested it again using another file.",
+      "ar": "اختبرناه مجدداً باستخدام ملف آخر."
+    }
+  ],
+  "419": [
+    {
+      "en": "Everything is working properly after the update.",
+      "ar": "كل شيء يعمل بشكل صحيح بعد التحديث."
+    },
+    {
+      "en": "We confirmed that everything is working properly.",
+      "ar": "أكدنا أن كل شيء يعمل بشكل صحيح."
+    }
+  ],
+  "420": [
+    {
+      "en": "Could you please check this issue with the server?",
+      "ar": "هل يمكنك التحقق من هذه المشكلة في الخادم؟"
+    },
+    {
+      "en": "Could you please check this issue before our meeting?",
+      "ar": "هل يمكنك التحقق من هذه المشكلة قبل اجتماعنا؟"
+    }
+  ],
+  "422": [
+    {
+      "en": "How can we resolve this issue without losing data?",
+      "ar": "كيف يمكننا حل هذه المشكلة دون فقدان البيانات؟"
+    },
+    {
+      "en": "How can we resolve this issue permanently?",
+      "ar": "كيف يمكننا حل هذه المشكلة بشكل دائم؟"
+    }
+  ],
+  "423": [
+    {
+      "en": "What could be causing this issue after the update?",
+      "ar": "ما الذي قد يسبب هذه المشكلة بعد التحديث؟"
+    },
+    {
+      "en": "What could be causing this issue on only one device?",
+      "ar": "ما الذي قد يسبب هذه المشكلة في جهاز واحد فقط؟"
+    }
+  ],
+  "424": [
+    {
+      "en": "Is there a safe way to do this without restarting?",
+      "ar": "هل توجد طريقة آمنة لفعل ذلك دون إعادة التشغيل؟"
+    },
+    {
+      "en": "Is there a safe way to do this in production?",
+      "ar": "هل توجد طريقة آمنة لفعل ذلك في بيئة الإنتاج؟"
+    }
+  ],
+  "425": [
+    {
+      "en": "Could you provide the procedure for installation?",
+      "ar": "هل يمكنك توفير إجراء التثبيت؟"
+    },
+    {
+      "en": "Could you provide the procedure in writing?",
+      "ar": "هل يمكنك توفير الإجراء كتابياً؟"
+    }
+  ],
+  "426": [
+    {
+      "en": "We checked the cable. What should we check next?",
+      "ar": "فحصنا الكابل. ما الذي ينبغي فحصه بعد ذلك؟"
+    },
+    {
+      "en": "The service is running. What should we check next?",
+      "ar": "الخدمة تعمل. ما الذي ينبغي فحصه بعد ذلك؟"
+    }
+  ],
+  "427": [
+    {
+      "en": "Could you explain this in more detail during the call?",
+      "ar": "هل يمكنك شرح ذلك بمزيد من التفصيل أثناء المكالمة؟"
+    },
+    {
+      "en": "Could you explain this in more detail with an example?",
+      "ar": "هل يمكنك شرح ذلك بمزيد من التفصيل باستخدام مثال؟"
+    }
+  ],
+  "428": [
+    {
+      "en": "Are you available for a live session this afternoon?",
+      "ar": "هل أنت متاح لجلسة مباشرة بعد ظهر اليوم؟"
+    },
+    {
+      "en": "Are you available for a live session tomorrow?",
+      "ar": "هل أنت متاح لجلسة مباشرة غداً؟"
+    }
+  ],
+  "429": [
+    {
+      "en": "Could you confirm the requirements for installation?",
+      "ar": "هل يمكنك تأكيد متطلبات التثبيت؟"
+    },
+    {
+      "en": "Could you confirm the requirements before we start?",
+      "ar": "هل يمكنك تأكيد المتطلبات قبل أن نبدأ؟"
+    }
+  ],
+  "430": [
+    {
+      "en": "The task has been completed successfully.",
+      "ar": "اكتملت المهمة بنجاح."
+    },
+    {
+      "en": "The task has been completed and documented.",
+      "ar": "اكتملت المهمة وتم توثيقها."
+    }
+  ],
+  "431": [
+    {
+      "en": "The issue has been resolved after the restart.",
+      "ar": "تم حل المشكلة بعد إعادة التشغيل."
+    },
+    {
+      "en": "The issue has been resolved and the service is running.",
+      "ar": "تم حل المشكلة والخدمة تعمل."
+    }
+  ],
+  "432": [
+    {
+      "en": "We are currently working on it with the support team.",
+      "ar": "نعمل على ذلك حالياً مع فريق الدعم."
+    },
+    {
+      "en": "We are currently working on it and will update you soon.",
+      "ar": "نعمل على ذلك حالياً وسنطلعك على المستجدات قريباً."
+    }
+  ],
+  "433": [
+    {
+      "en": "We are waiting for approval from the manager.",
+      "ar": "ننتظر موافقة المدير."
+    },
+    {
+      "en": "We are waiting for approval before starting.",
+      "ar": "ننتظر الموافقة قبل البدء."
+    }
+  ],
+  "434": [
+    {
+      "en": "We are waiting for an administrator account to install the software.",
+      "ar": "ننتظر حساب مسؤول لتثبيت البرنامج."
+    },
+    {
+      "en": "We are waiting for an administrator account for the workstation.",
+      "ar": "ننتظر حساب مسؤول لمحطة العمل."
+    }
+  ],
+  "435": [
+    {
+      "en": "We cannot proceed without access to the server.",
+      "ar": "لا يمكننا المتابعة دون الوصول إلى الخادم."
+    },
+    {
+      "en": "We cannot proceed without access to the shared folder.",
+      "ar": "لا يمكننا المتابعة دون الوصول إلى المجلد المشترك."
+    }
+  ],
+  "436": [
+    {
+      "en": "The remaining activities are pending until approval is received.",
+      "ar": "الأنشطة المتبقية معلقة حتى استلام الموافقة."
+    },
+    {
+      "en": "The remaining activities are pending due to missing access.",
+      "ar": "الأنشطة المتبقية معلقة بسبب عدم توفر صلاحية الوصول."
+    }
+  ],
+  "437": [
+    {
+      "en": "I will keep you updated on our progress.",
+      "ar": "سأطلعك على مستجدات تقدمنا."
+    },
+    {
+      "en": "I will keep you updated throughout the installation.",
+      "ar": "سأطلعك على المستجدات طوال عملية التثبيت."
+    }
+  ],
+  "438": [
+    {
+      "en": "Please find the attached screenshots of the error.",
+      "ar": "يرجى الاطلاع على لقطات الشاشة المرفقة للخطأ."
+    },
+    {
+      "en": "Please find the attached screenshots for your review.",
+      "ar": "يرجى الاطلاع على لقطات الشاشة المرفقة لمراجعتها."
+    }
+  ],
+  "439": [
+    {
+      "en": "Thank you for your continued support during this project.",
+      "ar": "شكراً لدعمك المستمر خلال هذا المشروع."
+    },
+    {
+      "en": "Thank you for your continued support and guidance.",
+      "ar": "شكراً لدعمك وتوجيهك المستمرين."
+    }
+  ],
+  "440": [
+    {
+      "en": "I'm learning English. Could you speak more slowly, please?",
+      "ar": "أتعلم الإنجليزية. هل يمكنك التحدث ببطء أكثر من فضلك؟"
+    },
+    {
+      "en": "Could you speak more slowly, please? I missed the last part.",
+      "ar": "هل يمكنك التحدث ببطء أكثر من فضلك؟ فاتني الجزء الأخير."
+    }
+  ],
+  "441": [
+    {
+      "en": "I didn't hear you. Could you repeat that, please?",
+      "ar": "لم أسمعك. هل يمكنك تكرار ذلك من فضلك؟"
+    },
+    {
+      "en": "Could you repeat that, please? I want to write it down.",
+      "ar": "هل يمكنك تكرار ذلك من فضلك؟ أريد تدوينه."
+    }
+  ],
+  "442": [
+    {
+      "en": "Let me explain what happened during the test.",
+      "ar": "دعني أشرح ما حدث أثناء الاختبار."
+    },
+    {
+      "en": "Let me explain what happened yesterday.",
+      "ar": "دعني أشرح ما حدث بالأمس."
+    }
+  ],
+  "443": [
+    {
+      "en": "Let me show you the issue on my screen.",
+      "ar": "دعني أريك المشكلة على شاشتي."
+    },
+    {
+      "en": "Let me show you the issue before we restart.",
+      "ar": "دعني أريك المشكلة قبل إعادة التشغيل."
+    }
+  ],
+  "444": [
+    {
+      "en": "I understand what you mean about the delay.",
+      "ar": "أفهم ما تقصده بشأن التأخير."
+    },
+    {
+      "en": "I understand what you mean, and I agree.",
+      "ar": "أفهم ما تقصده وأوافقك."
+    }
+  ],
+  "445": [
+    {
+      "en": "I'm not sure about that configuration.",
+      "ar": "لست متأكداً من ذلك الإعداد."
+    },
+    {
+      "en": "I'm not sure about that, but I can check.",
+      "ar": "لست متأكداً من ذلك، لكن يمكنني التحقق."
+    }
+  ],
+  "446": [
+    {
+      "en": "We have two options. What do you suggest?",
+      "ar": "لدينا خياران. ماذا تقترح؟"
+    },
+    {
+      "en": "The error remains. What do you suggest?",
+      "ar": "لا يزال الخطأ موجوداً. ماذا تقترح؟"
+    }
+  ],
+  "447": [
+    {
+      "en": "I will check and get back to you tomorrow.",
+      "ar": "سأتحقق وأعود إليك غداً."
+    },
+    {
+      "en": "I will check and get back to you with the results.",
+      "ar": "سأتحقق وأعود إليك بالنتائج."
+    }
+  ],
+  "448": [
+    {
+      "en": "Give me a few minutes to check the logs.",
+      "ar": "أعطني بضع دقائق لفحص السجلات."
+    },
+    {
+      "en": "Give me a few minutes to restart the device.",
+      "ar": "أعطني بضع دقائق لإعادة تشغيل الجهاز."
+    }
+  ],
+  "449": [
+    {
+      "en": "The test passed. Shall we proceed with the next step?",
+      "ar": "نجح الاختبار. هل نتابع الخطوة التالية؟"
+    },
+    {
+      "en": "We are ready. Shall we proceed with the next step?",
+      "ar": "نحن جاهزون. هل نتابع الخطوة التالية؟"
+    }
+  ]
+});
 export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
