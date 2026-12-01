@@ -34,7 +34,7 @@ function validSession(raw:unknown,finished:boolean):raw is Session{
 export function validPlacement(raw:unknown):raw is PlacementState{
  if(!object(raw)||(raw.session!==null&&!validSession(raw.session,false))||!Array.isArray(raw.history)||raw.history.length>historyLimit)return false;
  let previous=-1;
- for(const r of raw.history){if(!object(r)||!timestamp(r.finishedAt)||!validSession(r,true)||r.finishedAt<r.startedAt||r.finishedAt<previous)return false;previous=r.finishedAt;}
+ for(const r of raw.history){if(!object(r))return false;const finishedAt=r.finishedAt;if(!timestamp(finishedAt)||!validSession(r,true)||finishedAt<r.startedAt||finishedAt<previous)return false;previous=finishedAt;}
  return true;
 }
 export type PlacementAction={type:'start';seed:number}|{type:'discard'}|{type:'answer';id:string;choice:number|null;expected:number};
