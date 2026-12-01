@@ -41,7 +41,7 @@ function validTask(x:unknown):x is Task{
 export function validLearningPlan(raw:unknown):raw is LearningPlanState{
  if(!object(raw)||!validPreferences(raw.preferences)||typeof raw.enabled!=='boolean'||!Array.isArray(raw.days)||raw.days.length>366)return false;
  let last='';
- for(const d of raw.days){if(!object(d)||!validDay(d.day)||d.day<=last||!timestamp(d.from)||!timestamp(d.until)||d.until-d.from<20*3600000||d.until-d.from>28*3600000||!validPreferences(d.preferences)||!levels.some(l=>l===d.level)||(d.weak!==null&&!skills.some(s=>s===d.weak))||!Array.isArray(d.tasks)||!d.tasks.length||d.tasks.length>5||!d.tasks.every(validTask))return false;
+ for(const d of raw.days){if(!object(d)||!validDay(d.day)||d.day<=last||!timestamp(d.from)||!timestamp(d.until)||Math.abs(Date.parse(d.day+'T00:00:00Z')-d.from)>14*3600000||d.until-d.from<20*3600000||d.until-d.from>28*3600000||!validPreferences(d.preferences)||!levels.some(l=>l===d.level)||(d.weak!==null&&!skills.some(s=>s===d.weak))||!Array.isArray(d.tasks)||!d.tasks.length||d.tasks.length>5||!d.tasks.every(validTask))return false;
  const tasks=d.tasks as Task[];if(new Set(tasks.map(t=>t.kind)).size!==tasks.length||tasks.reduce((n,t)=>n+t.minutes,0)!==d.preferences.minutes)return false;last=d.day;}
  return true;
 }
@@ -79,6 +79,10 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  if(c)candidates.push(task('conversation',c.id,1));
  const exercise=task('practice',practice.lesson.id,1,practice.lesson.entryIds);exercise.mode=pr.weak==='listening'?'listening':pr.weak==='communication'?'situation':pr.weak==='grammar'?'blank':'choice';candidates.push(exercise);
  const priorities:Record<Kind,number>={review:0,vocabulary:3,grammar:4,conversation:5,practice:6};
+ // Rotate secondary activities when the time budget cannot fit all of them.
+ const rotation=Math.floor(Date.parse(w.day+'T00:00:00Z')/86400000)%4;
+ const secondary:Kind[]=['vocabulary','grammar','conversation','practice'];
+ secondary.forEach((k,i)=>{priorities[k]=3+(i-rotation+4)%4;});
  if(pr.weak==='grammar')priorities.grammar=1;
  if(pr.weak==='listening'){priorities.practice=1;priorities.conversation=2;}
  if(pr.weak==='communication')priorities.conversation=1;
