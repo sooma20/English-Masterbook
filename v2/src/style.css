@@ -50,3 +50,9 @@ section,article{border-radius:var(--radius-card);box-shadow:var(--shadow-card)}b
 [data-theme=dark] .g2{background:#47351d;color:#fde68a}[data-theme=dark] :is(.g3,.option.right,.learning-goal.goal-achieved){background:#203e32;color:#bbf7d0;border-color:#387653}[data-theme=dark] .g4{background:#393052;color:#ddd6fe}
 [data-theme=dark] .hero button{background:white;color:#4936ae}[data-theme=dark] .learning-goal.goal-achieved :is(.goal-status,.learning-goal-count strong){color:#86efac}
 [data-theme=dark] .activity-grid span{color:#24213d}
+
+/* Full-width header: override legacy header justify-content on the grid container. */
+.app-header{display:block;inline-size:100%;min-inline-size:0;justify-content:normal;align-items:normal}
+.app-header .app-header-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-content:stretch;inline-size:100%;min-inline-size:0;gap:8px}
+.app-header .brand-home{justify-self:start;max-inline-size:100%;min-inline-size:0;justify-content:flex-start}
+.app-header .brand-copy{min-inline-size:0;text-align:start}.app-header .brand-copy strong{overflow-wrap:anywhere}.app-header .header-actions{justify-self:end;display:flex;align-items:center;gap:4px}
