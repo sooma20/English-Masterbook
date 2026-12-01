@@ -1,3 +1,4 @@
+import {conversationKey,validConversations} from './conversations/progress.ts';
 import {grammarKey,validGrammar} from './grammar/progress.ts';
 import {validLastLesson} from './design/home.ts';
 import {entries} from './data.ts';
@@ -5,7 +6,7 @@ import {units} from './curriculum/catalog.ts';
 import {validReviews,cardsFrom} from './review.ts';
 import {validAttempts} from './exercises/engine.ts';
 import {validStudy,validGoals} from './curriculum/progress.ts';
-export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey] as const;
+export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey,conversationKey] as const;
 type Key=typeof keys[number];
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export type Backup={format:'english-masterbook';schema:1;createdAt:string;data:Partial<Record<Key,unknown>>};
@@ -22,6 +23,7 @@ export function validValue(k:Key,v:unknown):boolean{
  case 'em-study-v1':return Array.isArray(v)&&validStudy(v).length===v.length&&v.every(e=>timestamp(e.at));
  case 'em-goals-v1':return object(v)&&validGoals(v).daily===v.daily&&validGoals(v).weekly===v.weekly;
  case 'em-lesson-positions-v1':return object(v)&&Object.entries(v).every(([id,n])=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<(lessons.get(id)?.length??0));
+ case 'em-conversations-v1':return validConversations(v);
  case 'em-grammar-v1':return validGrammar(v);
  case 'em-language':return v==='ar'||v==='en';
  case 'em-accent':return v==='en-US'||v==='en-GB';
