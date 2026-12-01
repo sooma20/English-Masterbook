@@ -18,15 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Bootstrap dependency lock (release preparation only)
-        working-directory: v2
-        run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-            echo 'LOCKFILE_BEGIN'
-            cat package-lock.json
-            echo 'LOCKFILE_END'
-          fi
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
       - name: Regression tests, typecheck and build
         working-directory: v2
         run: |
