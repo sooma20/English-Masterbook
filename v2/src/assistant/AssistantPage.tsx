@@ -9,7 +9,7 @@ type Translate=(a:string,e:string)=>string;
 type Props={state:AssistantState;t:Translate;send:(mode:AssistantMode,input:string)=>boolean;start:()=>boolean;answer:(id:string,index:number,choice:number)=>boolean;discard:()=>boolean;clear:()=>boolean;open:(d:Destination)=>void;speak:(s:string)=>void};
 const names:Record<AssistantMode,[string,string]>={correct:['تصحيح جملة','Correct a sentence'],word:['شرح كلمة','Explain a word'],grammar:['شرح قاعدة','Explain grammar'],writing:['المراسلات','Writing templates'],conversation:['تدريب المحادثة','Conversation coach'],analysis:['تحليل الأخطاء','Error analysis'],advice:['توصيات شخصية','Personal advice']};
 const icons={correct:CheckCircle2,word:Languages,grammar:BookOpen,writing:Mail,conversation:MessageCircle,analysis:Target,advice:Bot};
-export function AssistantSummary({t,open}:{t:Translate;open:()=>void}){return <section className="assistant-summary"><h2 className="icon-heading"><Bot size={22}/>{t('مساعد التعلم','Learning assistant')}</h2><p>{t('شرح وتصحيح وتدريب مخصص دون اتصال.','Explanations, corrections and personalized practice offline.')}</p><button className="quick-action" onClick={open}>{t('فتح المساعد','Open assistant')}<ChevronLeft size={18}/></button></section>}
+export {AssistantSummary} from '../design/Summaries';
 export function AssistantPage({state,t,send,start,answer,discard,clear,open,speak}:Props){
  const [mode,M]=useState<AssistantMode>('correct'),[input,I]=useState(''),[view,V]=useState<'chat'|'quiz'>('chat'),[confirm,C]=useState<'history'|'quiz'|null>(null),[status,S]=useState('');
  const ask=(value:string)=>{if(send(mode,value)){I('');S('');}};

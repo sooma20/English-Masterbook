@@ -8,7 +8,7 @@ type Translate=(a:string,e:string)=>string;
 type Props={state:PlacementState;t:Translate;accent:string;rate:number;save:(action:PlacementAction)=>boolean;open:(r:Recommendation)=>void};
 const dateLabel=(at:number)=>new Date(at).toLocaleString();
 const seed=()=>{const a=new Uint32Array(1);if(typeof crypto!=='undefined'&&crypto.getRandomValues)return crypto.getRandomValues(a)[0];return Math.floor(Math.random()*0x100000000);};
-export function PlacementSummary({state,t,open}:{state:PlacementState;t:Translate;open:()=>void}){const latest=state.history.at(-1),r=latest?placementResult(latest):null;return <section className="placement-summary"><h2 className="icon-heading"><Target size={22}/>{t('اختبار تحديد المستوى','Placement test')}</h2><p>{r?.level?t('آخر مستوى تقديري','Latest estimated level')+': '+r.level:t('اكتشف مستواك في خمس مهارات','Discover your level across five skills')}</p>{state.session&&<p>{state.session.answers.length}/{totalQuestions} {t('سؤال محفوظ','questions saved')}</p>}<button className="quick-action" onClick={open}>{state.session?t('استكمال الاختبار','Resume test'):t('فتح اختبار المستوى','Open placement test')}<ChevronLeft size={18}/></button></section>}
+export {PlacementSummary} from '../design/Summaries';
 function Question({q,t,accent,rate,answer}:{q:PlacementQuestion;t:Translate;accent:string;rate:number;answer:(choice:number|null)=>void}){
  const player=usePlayback(accent,rate),[requested,R]=useState(false),[selected,S]=useState<number|null>(null);
  const enabled=q.skill!=='listening'||(requested&&!player.state.error&&!player.state.playing);

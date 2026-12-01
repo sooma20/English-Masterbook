@@ -7,7 +7,7 @@ import {usePlayback} from './usePlayback';
 type Translate=(a:string,e:string)=>string;
 type Props={id:string;progress:ConversationProgress;t:Translate;open:(id:string)=>void;back:()=>void;accent:string;rate:number;save:(id:string,a:ConversationAction)=>boolean};
 const category=(c:Conversation,t:Translate)=>c.category==='daily'?t('الحياة اليومية','Daily life'):t('المواقف المهنية','Professional');
-export function ConversationSummary({progress,t,open}:{progress:ConversationProgress;t:Translate;open:()=>void}){const s=conversationStats(progress);return <section className="conversation-summary"><h2 className="icon-heading"><MessageCircle size={22}/>{t('المحادثات الإنجليزية','English conversations')}</h2><p>{s.completed}/{s.total} {t('محادثات مكتملة','completed conversations')} · {s.roles}/{s.total*2} {t('أدوار مكتملة','roles completed')}</p><progress max={s.total} value={s.completed} aria-label={t('تقدم المحادثات','Conversation progress')}/><button className="quick-action" onClick={open}>{t('فتح المحادثات','Open conversations')}<ChevronLeft size={18}/></button></section>}
+export {ConversationSummary} from '../design/Summaries';
 export function ConversationsPage(p:Props){
  const {t,id,progress}=p,[level,L]=useState<CEFR|''>(''),[filter,F]=useState<'all'|'daily'|'work'>('all'),[search,Q]=useState(''),[translation,T]=useState(true),[mode,M]=useState<'read'|Mode>('read'),[anchor,Anchor]=useState(-1);
  const player=usePlayback(p.accent,p.rate),c=conversationById.get(id),stats=conversationStats(progress);
