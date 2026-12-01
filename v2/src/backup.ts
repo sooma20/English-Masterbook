@@ -1,3 +1,4 @@
+import {assistantKey,validAssistant} from './assistant/engine.ts';
 import {learningPlanKey,validLearningPlan} from './learning-plan/engine.ts';
 import {placementKey,validPlacement} from './placement/engine.ts';
 import {conversationKey,validConversations} from './conversations/progress.ts';
@@ -8,7 +9,7 @@ import {units} from './curriculum/catalog.ts';
 import {validReviews,cardsFrom} from './review.ts';
 import {validAttempts} from './exercises/engine.ts';
 import {validStudy,validGoals} from './curriculum/progress.ts';
-export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey,conversationKey,placementKey,learningPlanKey] as const;
+export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey,conversationKey,placementKey,learningPlanKey,assistantKey] as const;
 type Key=typeof keys[number];
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export type Backup={format:'english-masterbook';schema:1;createdAt:string;data:Partial<Record<Key,unknown>>};
@@ -25,6 +26,7 @@ export function validValue(k:Key,v:unknown):boolean{
  case 'em-study-v1':return Array.isArray(v)&&validStudy(v).length===v.length&&v.every(e=>timestamp(e.at));
  case 'em-goals-v1':return object(v)&&validGoals(v).daily===v.daily&&validGoals(v).weekly===v.weekly;
  case 'em-lesson-positions-v1':return object(v)&&Object.entries(v).every(([id,n])=>typeof n==='number'&&Number.isInteger(n)&&n>=0&&n<(lessons.get(id)?.length??0));
+ case 'em-assistant-v1':return validAssistant(v);
  case 'em-learning-plan-v1':return validLearningPlan(v);
  case 'em-placement-v1':return validPlacement(v);
  case 'em-conversations-v1':return validConversations(v);
