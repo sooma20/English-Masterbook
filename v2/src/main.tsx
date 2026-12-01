@@ -17,7 +17,7 @@ import {BookOpen,RefreshCw,CircleHelp,ChartNoAxesColumn,Zap,Flame,Target,Brain,V
 import {useState,useMemo,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {entries} from './data';
-import {Rating,cardsFrom,validReviews,queue,localDay,metrics,level,type ReviewEvent,type LegacyEvent} from './review';
+import {Rating,cardsFrom,validReviews,queue,localDay,metrics,streak,level,type ReviewEvent,type LegacyEvent} from './review';
 import './style.css';
 const ids=entries.map(e=>e.id),byId=new Map(entries.map(e=>[e.id,e]));
 const categories=['الأفعال','الدعم الفني','الطابعات','البوابات','الشبكات','المشاريع','المراسلات','الروابط اللغوية','البرمجة','السفر والحياة','الجمل العملية'];
@@ -26,7 +26,7 @@ const paths=[['الأفعال','الأفعال الأساسية','Essential Verb
 const activeEntries=entries.filter(e=>paths.some(p=>p[0]===e.category));
 const pool=(scope:string)=>activeEntries.filter(e=>!scope||e.category===scope);
 function read<T,>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
-function oldEvents():LegacyEvent[]{const a=read<unknown>('em-events-v2',[]);return Array.isArray(a)?a.filter(e=>e&&byId.has(e.id)&&typeof e.day==='string'&&typeof e.correct==='boolean'&&['card','quiz'].includes(e.kind)):[]}
+function oldEvents():LegacyEvent[]{const a=read<unknown>('em-events-v2',[]);return Array.isArray(a)?a.filter(e=>validValue('em-events-v2',[e])):[]}
 function shuffle<T,>(items:T[]){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function question(scope=''){const items=pool(scope),item=shuffle(items.length?items:activeEntries)[0],options=[item];for(const e of shuffle(items)){if(options.length===4)break;if(e.english!==item.english&&!options.some(o=>o.arabic===e.arabic))options.push(e)}return {item,options:shuffle(options)}}
 function App(){
@@ -39,7 +39,7 @@ function App(){
  const [attempts,Attempts]=useState(()=>validAttempts(read('em-exercises-v1',[])));
  const [saved,S]=useState<Record<number,boolean>>(()=>{const v=read<Record<number,boolean>>('masterbook-known',{});return validValue('masterbook-known',v)?v:{}});
  const [legacy,EL]=useState(oldEvents),[reviews,ER]=useState(()=>validReviews(read('em-reviews-v1',[])).filter(e=>byId.has(e.id)));
- const [now,N]=useState(Date.now),[error,E]=useState(''),[accent,A]=useState(()=>read('em-accent','en-US')),[rate,R]=useState(()=>read('em-rate',1));
+ const [now,N]=useState(Date.now),[error,E]=useState(''),[accent,A]=useState(()=>read('em-accent','en-US')==='en-GB'?'en-GB':'en-US'),[rate,R]=useState(()=>read<number>('em-rate',1)===0.7?0.7:1);
  const [active,Active]=useState<number|null>(null),[reveal,Reveal]=useState(false),[session,Session]=useState(0);
  const [round,Round]=useState(()=>question()),[answer,Answer]=useState<number|null>(null);
  const lock=useRef(false);
@@ -58,24 +58,24 @@ function App(){
  const stats=useMemo(()=>analytics(study,attempts,new Set(cards.keys()),new Set(ids.filter(id=>level(cards.get(id))==='established')),[...reviews,...legacy.map(e=>({id:e.id,at:new Date(e.day+'T00:00:00').getTime()}))],m.xp,new Date(now)),[study,attempts,cards,reviews,legacy,m.xp,now]);
  const established=ids.filter(id=>level(cards.get(id))==='established').length;
  const current=active===null?undefined:byId.get(active);
- const count=entries.filter(e=>saved[e.id]).length;
+ const learningStreak=useMemo(()=>streak([...legacy.filter(e=>e.day<=localDay(new Date(now))).map(e=>e.day),...[...reviews,...study,...attempts].filter(e=>e.at<=now).map(e=>localDay(new Date(e.at)))],new Date(now)),[legacy,reviews,study,attempts,now]);
  function persist(k:string,v:unknown){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{E(t('تعذر حفظ البيانات على الجهاز. تحقق من مساحة التخزين.','Could not save to this device. Check storage.'));return false}}
  function setGoals(g:Goals){if(persist('em-goals-v1',g))GoalsState(g)}
  function markStudied(id:number){const at=Date.now();if(study.some(e=>e.id===id&&localDay(new Date(e.at))===localDay(new Date(at))))return;const n=[...study,{id,at}];if(persist('em-study-v1',n)){Study(n);N(at)}}
  function saveAttempt(a:Attempt){const n=[...attempts,a];if(!persist('em-exercises-v1',n))return false;Attempts(n);N(Date.now());return true;}
  function toggle(id:number){const n={...saved,[id]:!saved[id]};if(persist('masterbook-known',n))S(n)}
- function speak(s:string){E('');if(!('speechSynthesis'in window)){E(t('الصوت غير مدعوم','Speech unsupported'));return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=accent;u.rate=rate;u.onerror=()=>E(t('تعذر تشغيل الصوت','Speech failed'));speechSynthesis.speak(u)}
- function applyRoute({tab:dest,scope:nextScope,lessonId:nextLesson}:Route){if(dest==='lesson'&&validLastLesson(nextLesson)&&persist('em-last-lesson-v1',nextLesson))LastLesson(nextLesson);LI(nextLesson);if(dest==='path')CL('');Scope(nextScope);T(dest);E('');lock.current=false;if(dest==='review'){Active(queue(unitsFor(nextScope).flatMap(u=>u.lessons).find(l=>l.id===nextLesson)?.entryIds??pool(nextScope).map(e=>e.id),cards,Date.now(),10-newToday).all[0]??null);Reveal(false);Session(0)}if(dest==='quiz'){Round(question(nextScope));Answer(null)}window.scrollTo(0,0)}
+ function speak(s:string){E('');if(!('speechSynthesis'in window)){E(t('الصوت غير مدعوم','Speech unsupported'));return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=accent;u.rate=rate;u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')E(t('تعذر تشغيل الصوت','Speech failed'))};speechSynthesis.speak(u)}
+ function applyRoute({tab:dest,scope:nextScope,lessonId:nextLesson}:Route){E('');if(dest==='lesson'&&validLastLesson(nextLesson)&&persist('em-last-lesson-v1',nextLesson))LastLesson(nextLesson);LI(nextLesson);if(dest==='path')CL('');Scope(nextScope);T(dest);lock.current=false;if(dest==='review'){Active(queue(unitsFor(nextScope).flatMap(u=>u.lessons).find(l=>l.id===nextLesson)?.entryIds??pool(nextScope).map(e=>e.id),cards,Date.now(),10-newToday).all[0]??null);Reveal(false);Session(0)}if(dest==='quiz'){Round(question(nextScope));Answer(null)}window.scrollTo(0,0)}
  const routeHandler=useRef(applyRoute);routeHandler.current=applyRoute;
  const handledHash=useRef('');
  function go(dest:Tab,nextScope='',nextLesson=''){const route=normalizeRoute(dest,nextScope,nextLesson),hash=routeHash(route);if(window.location.hash!==hash)window.history.pushState(null,'',hash);handledHash.current=hash;applyRoute(route)}
  useEffect(()=>{const sync=()=>{const route=parseRoute(window.location.hash),hash=routeHash(route);if(window.location.hash!==hash)window.history.replaceState(null,'',hash);if(handledHash.current===hash)return;handledHash.current=hash;routeHandler.current(route)};sync();window.addEventListener('popstate',sync);window.addEventListener('hashchange',sync);return()=>{window.removeEventListener('popstate',sync);window.removeEventListener('hashchange',sync)}},[]);
  function grade(g:ReviewEvent['grade']){if(!current||!reveal||lock.current)return;lock.current=true;const at=Date.now(),next=[...reviews,{id:current.id,at,grade:g}];if(!persist('em-reviews-v1',next)){lock.current=false;return}ER(next);N(at);Session(session+1);const nextCards=cardsFrom(next),used=new Set(next.filter(e=>!firsts.has(e.id)&&localDay(new Date(e.at))===localDay(new Date(at))).map(e=>e.id)).size;const p=queue(scopedIds,nextCards,at,10-newToday-used);Active(p.all[0]??null);Reveal(false);}
- function pick(id:number){if(answer!==null||lock.current)return;lock.current=true;const n:LegacyEvent[]=[...legacy,{id:round.item.id,day:localDay(),kind:'quiz',correct:id===round.item.id}];if(persist('em-events-v2',n)){EL(n);Answer(id);N(Date.now())}lock.current=false}
- const weak=useMemo(()=>ids.map(id=>({id,forgot:reviews.filter(e=>e.id===id&&e.grade===Rating.Again).length+legacy.filter(e=>e.id===id&&!e.correct).length+attempts.filter(e=>e.id===id&&!e.correct).length})).filter(e=>e.forgot>0).sort((a,b)=>b.forgot-a.forgot).slice(0,8),[reviews,legacy,attempts]);
+ function pick(id:number){if(answer!==null||lock.current)return;lock.current=true;const n:LegacyEvent[]=[...legacy,{id:round.item.id,day:localDay(),kind:'quiz',correct:id===round.item.id}];if(persist('em-events-v2',n)){EL(n);Answer(id);N(Date.now())}else lock.current=false}
+ const weak=useMemo(()=>{const counts=new Map<number,number>();const add=(id:number)=>counts.set(id,(counts.get(id)??0)+1);for(const e of reviews)if(e.grade===Rating.Again)add(e.id);for(const e of legacy)if(!e.correct)add(e.id);for(const e of attempts)if(!e.correct)add(e.id);return [...counts].map(([id,forgot])=>({id,forgot})).sort((a,b)=>b.forgot-a.forgot||a.id-b.id).slice(0,8)},[reviews,legacy,attempts]);
  function stateLabel(id:number){const v=level(cards.get(id));return v==='new'?t('جديدة','New'):v==='learning'?t('قيد التعلم','Learning'):t('مستقرة','Established')}
  function when(at:number){return new Intl.DateTimeFormat(ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'}).format(new Date(at))}
- return <main><AppHeader tab={tab} t={t} xp={stats.xp} streak={m.streak} level={stats.level} go={go} search={()=>{go('search');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.search-field input')?.focus())}}/>
+ return <main><AppHeader tab={tab} t={t} xp={stats.xp} streak={learningStreak} level={stats.level} go={go} search={()=>{go('search');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.search-field input')?.focus())}}/>
  <PwaStatus t={t} settings={tab==='settings'}/>
  {error&&<p role="alert" className="error">{error}</p>}
  {tab==='home'&&<><HomeOverview t={t} lastLesson={lastLesson} positions={positions} now={now} due={plan.due.length} fresh={plan.fresh.length} today={stats.today} goal={goals.daily} accuracy={m.accuracy} established={established} total={entries.length} saved={saved} speak={speak} toggle={toggle} openLesson={(c,id)=>go('lesson',c,id)} review={()=>go('review')} quiz={()=>go('quiz')} exercise={()=>go('exercise')} progress={()=>go('progress')} paths={()=>document.getElementById('home-paths')?.scrollIntoView({block:'start'})}/><div id="home-paths" className="paths-heading"><h2>{t('مسارات التعلم','Learning paths')}</h2><GraduationCap size={24}/></div><p className="paths-subtitle">{t('اختر المسار الذي تريد تطويره','Choose your learning path')}</p><div className="paths-list">{paths.map(([key,a,e,Icon,color,bg])=>{const items=pool(key),done=items.filter(v=>cards.has(v.id)).length,pct=items.length?Math.round(done/items.length*100):0;return <button className="path-card" key={key} onClick={()=>go('path',key)}><div className="path-row"><span className="path-icon" style={{color,background:bg}}><Icon size={25}/></span><span className="path-label"><strong>{t(a,e)}</strong><small>{t(e,a)} · {items.length}</small></span><ChevronLeft className="path-chevron" size={19}/></div><div className="path-progress"><progress aria-label={t('نسبة العناصر التي بدأت مراجعتها','Reviewed entry coverage')} max={Math.max(1,items.length)} value={done}/><small>{pct}%</small></div></button>})}</div></>}
