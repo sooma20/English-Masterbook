@@ -55,17 +55,17 @@ export const expansion = [
   {
     "id": 453,
     "category": "السفر والحياة",
-    "english": "Ticket",
-    "arabic": "تذكرة",
+    "english": "Bus",
+    "arabic": "حافلة",
     "wordType": "Noun",
     "examples": [
       {
-        "en": "I need a bus ticket.",
-        "ar": "أحتاج إلى تذكرة حافلة."
+        "en": "The bus is late.",
+        "ar": "الحافلة متأخرة."
       },
       {
-        "en": "Here is your ticket.",
-        "ar": "تفضل تذكرتك."
+        "en": "I go to work by bus.",
+        "ar": "أذهب إلى العمل بالحافلة."
       }
     ]
   },
@@ -208,34 +208,34 @@ export const expansion = [
   {
     "id": 462,
     "category": "السفر والحياة",
-    "english": "Departure",
-    "arabic": "مغادرة",
-    "wordType": "Noun",
+    "english": "Boarding time",
+    "arabic": "وقت الصعود إلى الطائرة",
+    "wordType": "Phrase",
     "examples": [
       {
-        "en": "What time is departure?",
-        "ar": "ما وقت المغادرة؟"
+        "en": "What is the boarding time?",
+        "ar": "ما وقت الصعود إلى الطائرة؟"
       },
       {
-        "en": "Departure is delayed by an hour.",
-        "ar": "تأخرت المغادرة ساعة."
+        "en": "Check the boarding time on your ticket.",
+        "ar": "تحقق من وقت الصعود إلى الطائرة على تذكرتك."
       }
     ]
   },
   {
     "id": 463,
     "category": "السفر والحياة",
-    "english": "Arrival",
-    "arabic": "وصول",
+    "english": "Flight",
+    "arabic": "رحلة جوية",
     "wordType": "Noun",
     "examples": [
       {
-        "en": "Our arrival is scheduled for noon.",
-        "ar": "موعد وصولنا المقرر هو الظهر."
+        "en": "Our flight is at noon.",
+        "ar": "رحلتنا الجوية عند الظهر."
       },
       {
-        "en": "Please check the arrival time.",
-        "ar": "يرجى التحقق من وقت الوصول."
+        "en": "The flight was delayed.",
+        "ar": "تأخرت الرحلة الجوية."
       }
     ]
   },
