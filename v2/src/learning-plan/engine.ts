@@ -47,13 +47,13 @@ export function validLearningPlan(raw:unknown):raw is LearningPlanState{
 }
 export function scheduled(day:Date,p:Preferences){return p.days===7|| (p.days===5?[0,1,2,3,4]:[0,2,4]).includes(day.getDay());}
 function windowFor(now:number){const d=new Date(now);d.setHours(0,0,0,0);const from=d.getTime();d.setDate(d.getDate()+1);return {day:dayKey(new Date(now)),from,until:d.getTime()};}
-export function profile(p:Preferences,e:Evidence,now:number){
+export function profile(p:Preferences,e:Evidence,now:number):{level:CEFR;weak:Skill|null;skillLevel:(skill:Skill)=>CEFR;source:'manual'|'placement'|'starter'}{
  const latest=e.placement.history.filter(r=>r.finishedAt<=now).at(-1),result=latest?placementResult(latest):null;
  const base=p.level==='auto'?(result?.level??'A1'):p.level;
  const estimates=result?.rows.filter(r=>r.level!==null).slice().sort((a,b)=>levels.indexOf(a.level!)-levels.indexOf(b.level!)||(a.accuracy??0)-(b.accuracy??0))??[];
  const recent=e.attempts.filter(a=>a.at<=now&&a.at>=now-7*86400000);
  const buckets=[{skill:'listening' as const,rows:recent.filter(a=>a.mode==='listening'||a.mode==='dictation')},{skill:'vocabulary' as const,rows:recent.filter(a=>a.mode==='choice'||a.mode==='translation')},{skill:'communication' as const,rows:recent.filter(a=>a.mode==='situation')},{skill:'grammar' as const,rows:recent.filter(a=>a.mode==='blank'||a.mode==='order')}];
- const weakness=buckets.filter(b=>b.rows.length>=4&&b.rows.filter(a=>a.correct).length/b.rows.length<.6).sort((a,b)=>a.rows.filter(x=>x.correct).length/a.rows.length-b.rows.filter(x=>x.correct).length/b.rows.length)[0]?.skill;
+ const weakness:Skill|undefined=buckets.filter(b=>b.rows.length>=4&&b.rows.filter(a=>a.correct).length/b.rows.length<.6).sort((a,b)=>a.rows.filter(x=>x.correct).length/a.rows.length-b.rows.filter(x=>x.correct).length/b.rows.length).at(0)?.skill;
  return {level:base,weak:weakness??estimates.find(r=>levels.indexOf(r.level!)<levels.indexOf(base)||(r.accuracy??100)<80)?.skill??null,skillLevel:(skill:Skill):CEFR=>p.level==='auto'?(result?.rows.find(r=>r.skill===skill)?.level??base):base,source:p.level!=='auto'?'manual':result?.level?'placement':'starter'};
 }
 const task=(kind:Kind,id:string,target:number,ids:number[]=[]):Task=>({kind,id,target,ids,minutes:5});
