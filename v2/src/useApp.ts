@@ -93,4 +93,4 @@ export function useApp(){
  return {assistant,assistantRef,learningPlan,placement,conversations,grammar,theme,ThemeState,lastLesson,lang,L,tab,scope,currLevel,CL,lessonId,positions,Positions,study,goals,attempts,saved,legacy,reviews,now,N,error,accent,A,rate,R,active,Active,reveal,Reveal,session,round,Round,answer,Answer,t,cat,cards,newToday,lesson,position,studied,scopedIds,plan,m,stats,established,current,learningStreak,persist,setGoals,markStudied,saveAttempt,toggle,speak,learningEvidence,storeAssistant,askAssistant,startAssistantQuiz,answerAssistantQuiz,saveLearningPreferences,startLearningToday,savePlacement,saveConversation,saveGrammar,go,grade,pick,weak,stateLabel,when};
 }
 export type AppController=ReturnType<typeof useApp>;
-export {byId,question};
+export {question};

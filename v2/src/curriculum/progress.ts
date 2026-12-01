@@ -15,10 +15,12 @@ export function dayKey(d:Date){return [d.getFullYear(),String(d.getMonth()+1).pa
 export function analytics(study:StudyEvent[],attempts:Attempt[],reviewed:ReadonlySet<number>,stable:ReadonlySet<number>,activity:StudyEvent[],legacyXP:number,now=new Date()){
  const studied=new Set([...reviewed,...study.filter(e=>e.at<=now.getTime()).map(e=>e.id)]);
  const valid=attempts.filter(a=>active.has(a.id)&&a.at<=now.getTime());
- const lessons=units.flatMap(u=>u.lessons.map(l=>({...lessonStats(l.entryIds,studied,stable,valid),id:l.id,category:u.category,unit:u.id,ar:u.ar,en:u.en})));
+ const byEntry=new Map<number,Attempt[]>();for(const a of valid){const list=byEntry.get(a.id);if(list)list.push(a);else byEntry.set(a.id,[a]);}
+ const lessons=units.flatMap(u=>u.lessons.map(l=>({...lessonStats(l.entryIds,studied,stable,l.entryIds.flatMap(id=>byEntry.get(id)??[])),id:l.id,category:u.category,unit:u.id,ar:u.ar,en:u.en})));
  const events=[...study,...activity,...valid].filter(e=>active.has(e.id)&&e.at<=now.getTime());
- const days=Array.from({length:28},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-27+i);const day=dayKey(d);return {day,count:new Set(events.filter(e=>dayKey(new Date(e.at))===day).map(e=>e.id)).size}});
- const week=new Set(events.filter(e=>days.slice(-7).some(d=>d.day===dayKey(new Date(e.at)))).map(e=>e.id)).size;
+ const byDay=new Map<string,Set<number>>();for(const e of events){const key=dayKey(new Date(e.at));let group=byDay.get(key);if(!group){group=new Set();byDay.set(key,group);}group.add(e.id);}
+ const days=Array.from({length:28},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-27+i);const day=dayKey(d);return {day,count:byDay.get(day)?.size??0}});
+ const week=new Set(days.slice(-7).flatMap(d=>[...(byDay.get(d.day)??[])])).size;
  const bonus=new Set(valid.filter(a=>a.correct).map(a=>a.id+':'+a.mode+':'+dayKey(new Date(a.at)))).size*5;
  const completed=lessons.filter(l=>l.complete).length;
  const xp=legacyXP+bonus;
