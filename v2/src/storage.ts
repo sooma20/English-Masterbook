@@ -5,13 +5,17 @@ export const recoveryKey='em-recovery-v1';
 export const writerLock='english-masterbook-storage-v1';
 export type StorageFailure='readonly'|'conflict'|'invalid'|'unavailable'|'quota';
 export class StorageProblem extends Error {
- constructor(public readonly code:StorageFailure){super(code);}
+ readonly code:StorageFailure;
+ constructor(code:StorageFailure){super(code);this.code=code;}
 }
 export class DataStore {
  private readonly snapshot=new Map<DataKey,string|null>();
  readonly invalidKeys:DataKey[]=[];
  readonly unavailable:boolean;
- constructor(private readonly store:Store|null,readonly writable:boolean){
+ private readonly store:Store|null;
+ readonly writable:boolean;
+ constructor(store:Store|null,writable:boolean){
+  this.store=store;this.writable=writable;
   let unavailable=!store;
   for(const key of keys){
    try{const raw=store?.getItem(key)??null;this.snapshot.set(key,raw);
