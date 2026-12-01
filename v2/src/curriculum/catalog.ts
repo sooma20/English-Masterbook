@@ -1,3 +1,4 @@
+import {expansionUnits} from './expansion.ts';
 export type CEFR='A1'|'A2'|'B1'|'B2'|'C1';
 export type Lesson={id:string;entryIds:number[]};
 export type Unit={id:string;category:string;level:CEFR;en:string;ar:string;lessons:Lesson[]};
@@ -1081,7 +1082,7 @@ export const units:Unit[]=[
       }
     ]
   }
-];
+,...expansionUnits];
 export const levels:CEFR[]=['A1','A2','B1','B2','C1'];
 export function unitsFor(category:string,level?:CEFR){return units.filter(u=>u.category===category&&(!level||u.level===level));}
 export function coverage(ids:number[],reviewed:ReadonlySet<number>){return ids.length?Math.round(ids.filter(id=>reviewed.has(id)).length/ids.length*100):0;}
