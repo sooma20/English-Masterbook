@@ -949,5 +949,387 @@ Object.assign(examples,{
     }
   ]
 });
+Object.assign(examples,{
+  "181": [
+    {
+      "en": "We verified connectivity between the workstations.",
+      "ar": "تحققنا من الاتصال بين محطات العمل."
+    },
+    {
+      "en": "The connectivity test failed.",
+      "ar": "فشل اختبار الاتصال."
+    }
+  ],
+  "182": [
+    {
+      "en": "Restart the workstation.",
+      "ar": "أعد تشغيل محطة العمل."
+    },
+    {
+      "en": "The workstation is ready for use.",
+      "ar": "محطة العمل جاهزة للاستخدام."
+    }
+  ],
+  "183": [
+    {
+      "en": "The server is running normally.",
+      "ar": "يعمل الخادم بشكل طبيعي."
+    },
+    {
+      "en": "We cannot access the server.",
+      "ar": "لا نستطيع الوصول إلى الخادم."
+    }
+  ],
+  "184": [
+    {
+      "en": "The client sends a request to the server.",
+      "ar": "يرسل العميل طلباً إلى الخادم."
+    },
+    {
+      "en": "Update the client application.",
+      "ar": "حدّث تطبيق العميل."
+    }
+  ],
+  "185": [
+    {
+      "en": "Join the workstation to the domain.",
+      "ar": "ضم محطة العمل إلى النطاق."
+    },
+    {
+      "en": "The account belongs to this domain.",
+      "ar": "ينتمي الحساب إلى هذا النطاق."
+    }
+  ],
+  "186": [
+    {
+      "en": "The domain controller authenticates users.",
+      "ar": "يتحقق متحكم النطاق من هوية المستخدمين."
+    },
+    {
+      "en": "Check connectivity to the domain controller.",
+      "ar": "تحقق من الاتصال بمتحكم النطاق."
+    }
+  ],
+  "187": [
+    {
+      "en": "Contact the administrator.",
+      "ar": "تواصل مع المسؤول."
+    },
+    {
+      "en": "The administrator created a new account.",
+      "ar": "أنشأ المسؤول حساباً جديداً."
+    }
+  ],
+  "188": [
+    {
+      "en": "Enter your credentials.",
+      "ar": "أدخل بيانات اعتمادك."
+    },
+    {
+      "en": "The credentials are invalid.",
+      "ar": "بيانات الاعتماد غير صالحة."
+    }
+  ],
+  "190": [
+    {
+      "en": "We need access to the server.",
+      "ar": "نحتاج إلى صلاحية الوصول إلى الخادم."
+    },
+    {
+      "en": "Access is limited to authorized users.",
+      "ar": "الوصول مقتصر على المستخدمين المصرح لهم."
+    }
+  ],
+  "191": [
+    {
+      "en": "A security restriction blocks the connection.",
+      "ar": "يمنع قيد أمني الاتصال."
+    },
+    {
+      "en": "The administrator removed the restriction.",
+      "ar": "أزال المسؤول القيد."
+    }
+  ],
+  "192": [
+    {
+      "en": "Security is a priority.",
+      "ar": "الأمن أولوية."
+    },
+    {
+      "en": "Review the security settings.",
+      "ar": "راجع إعدادات الأمان."
+    }
+  ],
+  "193": [
+    {
+      "en": "Follow the company policy.",
+      "ar": "اتبع سياسة الشركة."
+    },
+    {
+      "en": "The new policy requires approval.",
+      "ar": "تتطلب السياسة الجديدة موافقة."
+    }
+  ],
+  "194": [
+    {
+      "en": "We must ensure compliance with security requirements.",
+      "ar": "يجب ضمان الامتثال لمتطلبات الأمان."
+    },
+    {
+      "en": "The audit checks compliance.",
+      "ar": "يتحقق التدقيق من الامتثال."
+    }
+  ],
+  "195": [
+    {
+      "en": "The firewall blocks the connection.",
+      "ar": "يمنع جدار الحماية الاتصال."
+    },
+    {
+      "en": "Review the firewall rules.",
+      "ar": "راجع قواعد جدار الحماية."
+    }
+  ],
+  "196": [
+    {
+      "en": "The application uses port 443.",
+      "ar": "يستخدم التطبيق المنفذ 443."
+    },
+    {
+      "en": "Check whether the port is accessible.",
+      "ar": "تحقق من إمكانية الوصول إلى المنفذ."
+    }
+  ],
+  "197": [
+    {
+      "en": "Save the files in the shared folder.",
+      "ar": "احفظ الملفات في المجلد المشترك."
+    },
+    {
+      "en": "We cannot access the shared folder.",
+      "ar": "لا نستطيع الوصول إلى المجلد المشترك."
+    }
+  ],
+  "198": [
+    {
+      "en": "Copy the file to this path.",
+      "ar": "انسخ الملف إلى هذا المسار."
+    },
+    {
+      "en": "The specified path does not exist.",
+      "ar": "المسار المحدد غير موجود."
+    }
+  ],
+  "199": [
+    {
+      "en": "Create a new directory.",
+      "ar": "أنشئ دليلاً جديداً."
+    },
+    {
+      "en": "The directory contains configuration files.",
+      "ar": "يحتوي الدليل على ملفات الإعدادات."
+    }
+  ],
+  "200": [
+    {
+      "en": "The service is not running.",
+      "ar": "الخدمة لا تعمل."
+    },
+    {
+      "en": "Restart the service manually.",
+      "ar": "أعد تشغيل الخدمة يدوياً."
+    }
+  ],
+  "201": [
+    {
+      "en": "The process is running in the background.",
+      "ar": "تعمل العملية في الخلفية."
+    },
+    {
+      "en": "Check whether the process has stopped.",
+      "ar": "تحقق مما إذا كانت العملية قد توقفت."
+    }
+  ],
+  "202": [
+    {
+      "en": "The application requires an update.",
+      "ar": "يتطلب التطبيق تحديثاً."
+    },
+    {
+      "en": "Close the application before restarting.",
+      "ar": "أغلق التطبيق قبل إعادة التشغيل."
+    }
+  ],
+  "203": [
+    {
+      "en": "Update the operating system.",
+      "ar": "حدّث نظام التشغيل."
+    },
+    {
+      "en": "The operating system supports this driver.",
+      "ar": "يدعم نظام التشغيل برنامج التشغيل هذا."
+    }
+  ],
+  "204": [
+    {
+      "en": "Install the correct driver.",
+      "ar": "ثبّت برنامج التشغيل الصحيح."
+    },
+    {
+      "en": "The driver is incompatible with this device.",
+      "ar": "برنامج التشغيل غير متوافق مع هذا الجهاز."
+    }
+  ],
+  "205": [
+    {
+      "en": "The application has a missing dependency.",
+      "ar": "يفتقد التطبيق أحد المتطلبات البرمجية."
+    },
+    {
+      "en": "Check each dependency before installation.",
+      "ar": "تحقق من كل متطلب برمجي قبل التثبيت."
+    }
+  ],
+  "206": [
+    {
+      "en": "The application requires a newer framework.",
+      "ar": "يتطلب التطبيق إطار عمل أحدث."
+    },
+    {
+      "en": "Check the installed framework version.",
+      "ar": "تحقق من إصدار إطار العمل المثبت."
+    }
+  ],
+  "207": [
+    {
+      "en": "The database connection failed.",
+      "ar": "فشل الاتصال بقاعدة البيانات."
+    },
+    {
+      "en": "Back up the database regularly.",
+      "ar": "أنشئ نسخة احتياطية من قاعدة البيانات بانتظام."
+    }
+  ],
+  "208": [
+    {
+      "en": "Create a backup before the upgrade.",
+      "ar": "أنشئ نسخة احتياطية قبل الترقية."
+    },
+    {
+      "en": "We restored the latest backup.",
+      "ar": "استعدنا أحدث نسخة احتياطية."
+    }
+  ],
+  "209": [
+    {
+      "en": "The recovery process was successful.",
+      "ar": "نجحت عملية الاستعادة."
+    },
+    {
+      "en": "Test the recovery procedure.",
+      "ar": "اختبر إجراء الاستعادة."
+    }
+  ],
+  "210": [
+    {
+      "en": "The computer fails to boot.",
+      "ar": "يفشل الكمبيوتر في الإقلاع."
+    },
+    {
+      "en": "Change the boot order in the BIOS.",
+      "ar": "غيّر ترتيب الإقلاع في BIOS."
+    }
+  ],
+  "211": [
+    {
+      "en": "The server needs more storage.",
+      "ar": "يحتاج الخادم إلى مساحة تخزين إضافية."
+    },
+    {
+      "en": "Check the available storage.",
+      "ar": "تحقق من مساحة التخزين المتاحة."
+    }
+  ],
+  "212": [
+    {
+      "en": "The application uses too much memory.",
+      "ar": "يستهلك التطبيق ذاكرة كبيرة جداً."
+    },
+    {
+      "en": "Check the available memory.",
+      "ar": "تحقق من الذاكرة المتاحة."
+    }
+  ],
+  "213": [
+    {
+      "en": "The disk has two partitions.",
+      "ar": "يحتوي القرص على قسمين."
+    },
+    {
+      "en": "Check the size of each partition.",
+      "ar": "تحقق من حجم كل قسم."
+    }
+  ],
+  "214": [
+    {
+      "en": "Run this command in CMD.",
+      "ar": "نفّذ هذا الأمر في CMD."
+    },
+    {
+      "en": "The command returned an error.",
+      "ar": "أعاد الأمر رسالة خطأ."
+    }
+  ],
+  "215": [
+    {
+      "en": "Command execution was successful.",
+      "ar": "نجح تنفيذ الأمر."
+    },
+    {
+      "en": "The error occurred during execution.",
+      "ar": "حدث الخطأ أثناء التنفيذ."
+    }
+  ],
+  "216": [
+    {
+      "en": "The server returned a response.",
+      "ar": "أعاد الخادم استجابة."
+    },
+    {
+      "en": "We received no response from the server.",
+      "ar": "لم نتلق استجابة من الخادم."
+    }
+  ],
+  "217": [
+    {
+      "en": "The request failed due to a timeout.",
+      "ar": "فشل الطلب بسبب انتهاء المهلة."
+    },
+    {
+      "en": "Increase the timeout if necessary.",
+      "ar": "زد المهلة إذا لزم الأمر."
+    }
+  ],
+  "218": [
+    {
+      "en": "The client reported a connection refused error.",
+      "ar": "أبلغ العميل عن خطأ رفض الاتصال."
+    },
+    {
+      "en": "Check the service when you see Connection refused.",
+      "ar": "تحقق من الخدمة عند ظهور رسالة رفض الاتصال."
+    }
+  ],
+  "219": [
+    {
+      "en": "The system displayed Access denied.",
+      "ar": "عرض النظام رسالة رفض الوصول."
+    },
+    {
+      "en": "We received an access denied error.",
+      "ar": "تلقينا خطأ رفض الوصول."
+    }
+  ]
+});
 export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
