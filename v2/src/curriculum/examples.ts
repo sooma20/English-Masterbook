@@ -1331,5 +1331,767 @@ Object.assign(examples,{
     }
   ]
 });
+Object.assign(examples,{
+  "221": [
+    {
+      "en": "The activity starts tomorrow.",
+      "ar": "يبدأ النشاط غداً."
+    },
+    {
+      "en": "We completed the activity.",
+      "ar": "أكملنا النشاط."
+    }
+  ],
+  "222": [
+    {
+      "en": "Submit the deliverable today.",
+      "ar": "سلّم المخرج المطلوب اليوم."
+    },
+    {
+      "en": "The deliverable meets the requirements.",
+      "ar": "يستوفي المخرج المتطلبات."
+    }
+  ],
+  "223": [
+    {
+      "en": "We made good progress.",
+      "ar": "أحرزنا تقدماً جيداً."
+    },
+    {
+      "en": "Track the progress daily.",
+      "ar": "تابع التقدم يومياً."
+    }
+  ],
+  "224": [
+    {
+      "en": "Please update the status.",
+      "ar": "يرجى تحديث الحالة."
+    },
+    {
+      "en": "The current status is unknown.",
+      "ar": "الحالة الحالية غير معروفة."
+    }
+  ],
+  "225": [
+    {
+      "en": "The installation is completed.",
+      "ar": "اكتمل التثبيت."
+    },
+    {
+      "en": "All completed tasks are listed.",
+      "ar": "جميع المهام المكتملة مدرجة."
+    }
+  ],
+  "226": [
+    {
+      "en": "The work is in progress.",
+      "ar": "العمل قيد التنفيذ."
+    },
+    {
+      "en": "The upgrade is still in progress.",
+      "ar": "لا تزال الترقية قيد التنفيذ."
+    }
+  ],
+  "227": [
+    {
+      "en": "Two issues remain outstanding.",
+      "ar": "لا تزال مشكلتان عالقتين."
+    },
+    {
+      "en": "Review the outstanding tasks.",
+      "ar": "راجع المهام العالقة."
+    }
+  ],
+  "228": [
+    {
+      "en": "Finish the remaining work.",
+      "ar": "أنه العمل المتبقي."
+    },
+    {
+      "en": "We have three remaining tasks.",
+      "ar": "لدينا ثلاث مهام متبقية."
+    }
+  ],
+  "229": [
+    {
+      "en": "This is a mandatory requirement.",
+      "ar": "هذا متطلب إلزامي."
+    },
+    {
+      "en": "Confirm each requirement.",
+      "ar": "أكد كل متطلب."
+    }
+  ],
+  "230": [
+    {
+      "en": "Confirm site readiness.",
+      "ar": "أكد جاهزية الموقع."
+    },
+    {
+      "en": "We assessed operational readiness.",
+      "ar": "قيّمنا الجاهزية التشغيلية."
+    }
+  ],
+  "231": [
+    {
+      "en": "Preparation takes two days.",
+      "ar": "يستغرق التجهيز يومين."
+    },
+    {
+      "en": "We finished the preparation.",
+      "ar": "أنهينا التجهيز."
+    }
+  ],
+  "233": [
+    {
+      "en": "The deadline is Friday.",
+      "ar": "الموعد النهائي يوم الجمعة."
+    },
+    {
+      "en": "We must meet the deadline.",
+      "ar": "يجب الالتزام بالموعد النهائي."
+    }
+  ],
+  "234": [
+    {
+      "en": "We reached a major milestone.",
+      "ar": "حققنا مرحلة رئيسية."
+    },
+    {
+      "en": "The next milestone is testing.",
+      "ar": "المرحلة الرئيسية التالية هي الاختبار."
+    }
+  ],
+  "235": [
+    {
+      "en": "We achieved our target.",
+      "ar": "حققنا هدفنا."
+    },
+    {
+      "en": "Set a realistic target.",
+      "ar": "حدد هدفاً واقعياً."
+    }
+  ],
+  "236": [
+    {
+      "en": "Define the project scope.",
+      "ar": "حدد نطاق المشروع."
+    },
+    {
+      "en": "This task is outside the scope.",
+      "ar": "هذه المهمة خارج النطاق."
+    }
+  ],
+  "237": [
+    {
+      "en": "This is my responsibility.",
+      "ar": "هذه مسؤوليتي."
+    },
+    {
+      "en": "Clarify each team's responsibility.",
+      "ar": "وضح مسؤولية كل فريق."
+    }
+  ],
+  "238": [
+    {
+      "en": "Who is responsible for testing?",
+      "ar": "من المسؤول عن الاختبار؟"
+    },
+    {
+      "en": "I am responsible for maintenance.",
+      "ar": "أنا مسؤول عن الصيانة."
+    }
+  ],
+  "239": [
+    {
+      "en": "We are waiting for approval.",
+      "ar": "ننتظر الموافقة."
+    },
+    {
+      "en": "Obtain approval before deployment.",
+      "ar": "احصل على الموافقة قبل النشر."
+    }
+  ],
+  "240": [
+    {
+      "en": "We received written confirmation.",
+      "ar": "تلقينا تأكيداً كتابياً."
+    },
+    {
+      "en": "Please send confirmation today.",
+      "ar": "يرجى إرسال التأكيد اليوم."
+    }
+  ],
+  "241": [
+    {
+      "en": "We need an entry permit.",
+      "ar": "نحتاج إلى تصريح دخول."
+    },
+    {
+      "en": "The permit expires tomorrow.",
+      "ar": "ينتهي التصريح غداً."
+    }
+  ],
+  "242": [
+    {
+      "en": "I requested a business trip.",
+      "ar": "طلبت رحلة عمل."
+    },
+    {
+      "en": "The business trip lasts three days.",
+      "ar": "تستغرق رحلة العمل ثلاثة أيام."
+    }
+  ],
+  "243": [
+    {
+      "en": "I received a new assignment.",
+      "ar": "تلقيت تكليفاً جديداً."
+    },
+    {
+      "en": "Review the assignment details.",
+      "ar": "راجع تفاصيل التكليف."
+    }
+  ],
+  "244": [
+    {
+      "en": "The work requires coordination.",
+      "ar": "يتطلب العمل التنسيق."
+    },
+    {
+      "en": "Good coordination reduces delays.",
+      "ar": "يقلل التنسيق الجيد التأخير."
+    }
+  ],
+  "245": [
+    {
+      "en": "Access remains a challenge.",
+      "ar": "لا يزال الوصول يمثل تحدياً."
+    },
+    {
+      "en": "We discussed each challenge.",
+      "ar": "ناقشنا كل تحدٍ."
+    }
+  ],
+  "246": [
+    {
+      "en": "Missing access is a blocker.",
+      "ar": "عدم توفر الوصول عائق يمنع التقدم."
+    },
+    {
+      "en": "We resolved the blocker.",
+      "ar": "أزلنا العائق."
+    }
+  ],
+  "247": [
+    {
+      "en": "Attach evidence of testing.",
+      "ar": "أرفق أدلة الاختبار."
+    },
+    {
+      "en": "We collected supporting evidence.",
+      "ar": "جمعنا الأدلة الداعمة."
+    }
+  ],
+  "248": [
+    {
+      "en": "Implementation begins next week.",
+      "ar": "يبدأ التنفيذ الأسبوع المقبل."
+    },
+    {
+      "en": "The implementation was successful.",
+      "ar": "نجح التنفيذ."
+    }
+  ],
+  "249": [
+    {
+      "en": "Deployment requires approval.",
+      "ar": "يتطلب النشر موافقة."
+    },
+    {
+      "en": "We completed the deployment.",
+      "ar": "أكملنا النشر."
+    }
+  ],
+  "251": [
+    {
+      "en": "I am writing regarding the issue.",
+      "ar": "أكتب بخصوص المشكلة."
+    },
+    {
+      "en": "We have a question regarding access.",
+      "ar": "لدينا استفسار بخصوص الوصول."
+    }
+  ],
+  "252": [
+    {
+      "en": "I have a question concerning the upgrade.",
+      "ar": "لدي استفسار بشأن الترقية."
+    },
+    {
+      "en": "We received feedback concerning the report.",
+      "ar": "تلقينا ملاحظات بشأن التقرير."
+    }
+  ],
+  "253": [
+    {
+      "en": "Please review the attached file.",
+      "ar": "يرجى مراجعة الملف المرفق."
+    },
+    {
+      "en": "The logs are attached.",
+      "ar": "السجلات مرفقة."
+    }
+  ],
+  "254": [
+    {
+      "en": "Open the attachment.",
+      "ar": "افتح المرفق."
+    },
+    {
+      "en": "The attachment contains the report.",
+      "ar": "يحتوي المرفق على التقرير."
+    }
+  ],
+  "255": [
+    {
+      "en": "I appreciate your help.",
+      "ar": "أقدر مساعدتك."
+    },
+    {
+      "en": "We appreciate your quick response.",
+      "ar": "نقدر ردك السريع."
+    }
+  ],
+  "256": [
+    {
+      "en": "We need your assistance.",
+      "ar": "نحتاج إلى مساعدتك."
+    },
+    {
+      "en": "Thank you for your assistance.",
+      "ar": "شكراً لمساعدتك."
+    }
+  ],
+  "257": [
+    {
+      "en": "Contact technical support.",
+      "ar": "تواصل مع الدعم الفني."
+    },
+    {
+      "en": "We appreciate your support.",
+      "ar": "نقدر دعمك."
+    }
+  ],
+  "258": [
+    {
+      "en": "This request is urgent.",
+      "ar": "هذا الطلب عاجل."
+    },
+    {
+      "en": "We need urgent assistance.",
+      "ar": "نحتاج إلى مساعدة عاجلة."
+    }
+  ],
+  "259": [
+    {
+      "en": "Are you available tomorrow?",
+      "ar": "هل أنت متاح غداً؟"
+    },
+    {
+      "en": "The files are available now.",
+      "ar": "الملفات متاحة الآن."
+    }
+  ],
+  "260": [
+    {
+      "en": "Please suggest a suitable time.",
+      "ar": "يرجى اقتراح وقت مناسب."
+    },
+    {
+      "en": "This option is suitable for us.",
+      "ar": "هذا الخيار مناسب لنا."
+    }
+  ],
+  "261": [
+    {
+      "en": "Is Monday convenient for you?",
+      "ar": "هل يوم الاثنين مناسب لك؟"
+    },
+    {
+      "en": "Choose a convenient time.",
+      "ar": "اختر وقتاً مناسباً."
+    }
+  ],
+  "262": [
+    {
+      "en": "We have a live session today.",
+      "ar": "لدينا جلسة مباشرة اليوم."
+    },
+    {
+      "en": "Please join the session.",
+      "ar": "يرجى الانضمام إلى الجلسة."
+    }
+  ],
+  "263": [
+    {
+      "en": "The meeting starts at ten.",
+      "ar": "يبدأ الاجتماع الساعة العاشرة."
+    },
+    {
+      "en": "Can we arrange a meeting?",
+      "ar": "هل يمكننا ترتيب اجتماع؟"
+    }
+  ],
+  "264": [
+    {
+      "en": "Thank you for the discussion.",
+      "ar": "شكراً على المناقشة."
+    },
+    {
+      "en": "We had a useful discussion.",
+      "ar": "أجرينا مناقشة مفيدة."
+    }
+  ],
+  "265": [
+    {
+      "en": "We need further clarification.",
+      "ar": "نحتاج إلى مزيد من التوضيح."
+    },
+    {
+      "en": "Thank you for the clarification.",
+      "ar": "شكراً على التوضيح."
+    }
+  ],
+  "266": [
+    {
+      "en": "Do you have a suggestion?",
+      "ar": "هل لديك اقتراح؟"
+    },
+    {
+      "en": "We considered your suggestion.",
+      "ar": "درسنا اقتراحك."
+    }
+  ],
+  "267": [
+    {
+      "en": "We followed your recommendation.",
+      "ar": "اتبعنا توصيتك."
+    },
+    {
+      "en": "Please provide a recommendation.",
+      "ar": "يرجى تقديم توصية."
+    }
+  ],
+  "268": [
+    {
+      "en": "Read each instruction carefully.",
+      "ar": "اقرأ كل تعليمة بعناية."
+    },
+    {
+      "en": "We received an instruction to stop.",
+      "ar": "تلقينا تعليمات بالتوقف."
+    }
+  ],
+  "269": [
+    {
+      "en": "Follow the approved procedure.",
+      "ar": "اتبع الإجراء المعتمد."
+    },
+    {
+      "en": "Please share the procedure.",
+      "ar": "يرجى مشاركة الإجراء."
+    }
+  ],
+  "270": [
+    {
+      "en": "What is the next step?",
+      "ar": "ما الخطوة التالية؟"
+    },
+    {
+      "en": "Repeat the first step.",
+      "ar": "كرر الخطوة الأولى."
+    }
+  ],
+  "271": [
+    {
+      "en": "Explain this detail.",
+      "ar": "اشرح هذه الجزئية."
+    },
+    {
+      "en": "We discussed every detail.",
+      "ar": "ناقشنا كل التفاصيل."
+    }
+  ],
+  "272": [
+    {
+      "en": "Thank you for the information.",
+      "ar": "شكراً على المعلومات."
+    },
+    {
+      "en": "We need more information.",
+      "ar": "نحتاج إلى مزيد من المعلومات."
+    }
+  ],
+  "273": [
+    {
+      "en": "Further testing is required.",
+      "ar": "يلزم إجراء اختبارات إضافية."
+    },
+    {
+      "en": "Contact us for further details.",
+      "ar": "تواصل معنا لمزيد من التفاصيل."
+    }
+  ],
+  "274": [
+    {
+      "en": "Review the previous report.",
+      "ar": "راجع التقرير السابق."
+    },
+    {
+      "en": "The previous version worked.",
+      "ar": "كان الإصدار السابق يعمل."
+    }
+  ],
+  "275": [
+    {
+      "en": "Confirm the current status.",
+      "ar": "أكد الحالة الحالية."
+    },
+    {
+      "en": "The current configuration is correct.",
+      "ar": "الإعداد الحالي صحيح."
+    }
+  ],
+  "276": [
+    {
+      "en": "Install the latest version.",
+      "ar": "ثبّت أحدث إصدار."
+    },
+    {
+      "en": "Please share the latest update.",
+      "ar": "يرجى مشاركة آخر تحديث."
+    }
+  ],
+  "277": [
+    {
+      "en": "I apologize for the delay.",
+      "ar": "أعتذر عن التأخير."
+    },
+    {
+      "en": "We apologize for the inconvenience.",
+      "ar": "نعتذر عن الإزعاج."
+    }
+  ],
+  "278": [
+    {
+      "en": "There was a delay in delivery.",
+      "ar": "حدث تأخير في التسليم."
+    },
+    {
+      "en": "Please explain the delay.",
+      "ar": "يرجى توضيح سبب التأخير."
+    }
+  ],
+  "279": [
+    {
+      "en": "We need to postpone the meeting.",
+      "ar": "نحتاج إلى تأجيل الاجتماع."
+    },
+    {
+      "en": "Can we postpone the test?",
+      "ar": "هل يمكننا تأجيل الاختبار؟"
+    }
+  ],
+  "280": [
+    {
+      "en": "Please arrange a meeting.",
+      "ar": "يرجى ترتيب اجتماع."
+    },
+    {
+      "en": "I will arrange the visit.",
+      "ar": "سأرتب الزيارة."
+    }
+  ],
+  "281": [
+    {
+      "en": "Can you join the call?",
+      "ar": "هل يمكنك الانضمام إلى المكالمة؟"
+    },
+    {
+      "en": "Please join us tomorrow.",
+      "ar": "يرجى الانضمام إلينا غداً."
+    }
+  ],
+  "282": [
+    {
+      "en": "I will attend the meeting.",
+      "ar": "سأحضر الاجتماع."
+    },
+    {
+      "en": "Can you attend the session?",
+      "ar": "هل يمكنك حضور الجلسة؟"
+    }
+  ],
+  "283": [
+    {
+      "en": "We need to discuss the issue.",
+      "ar": "نحتاج إلى مناقشة المشكلة."
+    },
+    {
+      "en": "Let's discuss the requirements.",
+      "ar": "لنناقش المتطلبات."
+    }
+  ],
+  "284": [
+    {
+      "en": "Please mention the ticket number.",
+      "ar": "يرجى ذكر رقم التذكرة."
+    },
+    {
+      "en": "Did you mention the error?",
+      "ar": "هل ذكرت الخطأ؟"
+    }
+  ],
+  "285": [
+    {
+      "en": "Please inform the team.",
+      "ar": "يرجى إبلاغ الفريق."
+    },
+    {
+      "en": "I will inform you of any changes.",
+      "ar": "سأبلغك بأي تغييرات."
+    }
+  ],
+  "286": [
+    {
+      "en": "Notify us when it is ready.",
+      "ar": "أبلغنا عندما يصبح جاهزاً."
+    },
+    {
+      "en": "Please notify the administrator.",
+      "ar": "يرجى إخطار المسؤول."
+    }
+  ],
+  "287": [
+    {
+      "en": "Please respond to the email.",
+      "ar": "يرجى الرد على البريد الإلكتروني."
+    },
+    {
+      "en": "We will respond shortly.",
+      "ar": "سنرد قريباً."
+    }
+  ],
+  "289": [
+    {
+      "en": "Regarding the issue, we need more logs.",
+      "ar": "بخصوص المشكلة، نحتاج إلى سجلات إضافية."
+    },
+    {
+      "en": "Regarding the issue, testing is ongoing.",
+      "ar": "بخصوص المشكلة، لا يزال الاختبار جارياً."
+    }
+  ],
+  "290": [
+    {
+      "en": "According to the report, the test passed.",
+      "ar": "وفقاً للتقرير، نجح الاختبار."
+    },
+    {
+      "en": "According to the instructions, restart the device.",
+      "ar": "وفقاً للتعليمات، أعد تشغيل الجهاز."
+    }
+  ],
+  "291": [
+    {
+      "en": "As discussed, we will start tomorrow.",
+      "ar": "كما ناقشنا، سنبدأ غداً."
+    },
+    {
+      "en": "As discussed, access is required.",
+      "ar": "كما ناقشنا، يلزم توفر صلاحية الوصول."
+    }
+  ],
+  "292": [
+    {
+      "en": "As requested, I attached the logs.",
+      "ar": "حسب طلبك، أرفقت السجلات."
+    },
+    {
+      "en": "As requested, we updated the report.",
+      "ar": "حسب طلبك، حدّثنا التقرير."
+    }
+  ],
+  "293": [
+    {
+      "en": "As expected, the test passed.",
+      "ar": "كما توقعنا، نجح الاختبار."
+    },
+    {
+      "en": "The system works as expected.",
+      "ar": "يعمل النظام كما هو متوقع."
+    }
+  ],
+  "294": [
+    {
+      "en": "As mentioned, the issue persists.",
+      "ar": "كما ذكرت، لا تزال المشكلة مستمرة."
+    },
+    {
+      "en": "As mentioned, we need approval.",
+      "ar": "كما ذكرت، نحتاج إلى الموافقة."
+    }
+  ],
+  "295": [
+    {
+      "en": "I am writing on behalf of the team.",
+      "ar": "أكتب نيابة عن الفريق."
+    },
+    {
+      "en": "Thank you on behalf of our department.",
+      "ar": "شكراً لك نيابة عن قسمنا."
+    }
+  ],
+  "296": [
+    {
+      "en": "Thank you in advance.",
+      "ar": "شكراً مقدماً."
+    },
+    {
+      "en": "Please book the room in advance.",
+      "ar": "يرجى حجز الغرفة مسبقاً."
+    }
+  ],
+  "297": [
+    {
+      "en": "Meanwhile, we will review the logs.",
+      "ar": "في هذه الأثناء، سنراجع السجلات."
+    },
+    {
+      "en": "Meanwhile, the team prepared the equipment.",
+      "ar": "في هذه الأثناء، جهز الفريق المعدات."
+    }
+  ],
+  "298": [
+    {
+      "en": "We are currently testing the system.",
+      "ar": "نختبر النظام حالياً."
+    },
+    {
+      "en": "The server is currently unavailable.",
+      "ar": "الخادم غير متاح حالياً."
+    }
+  ],
+  "299": [
+    {
+      "en": "Unfortunately, the test failed.",
+      "ar": "للأسف، فشل الاختبار."
+    },
+    {
+      "en": "Unfortunately, I cannot attend.",
+      "ar": "للأسف، لا أستطيع الحضور."
+    }
+  ]
+});
 export function studyEntry(id:number){const entry=entries.find(e=>e.id===id);return entry?{...entry,examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}
