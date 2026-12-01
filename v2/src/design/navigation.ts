@@ -1,0 +1,4 @@
+export type Tab='backup'|'exercise'|'lesson'|'path'|'home'|'library'|'review'|'quiz'|'progress';
+export const navigation=[['home','الرئيسية','Home'],['library','المكتبة','Library'],['review','مراجعة','Review'],['quiz','اختبار','Quiz'],['progress','التقدم','Progress']] as const;
+export function activeNav(tab:Tab):typeof navigation[number][0]{switch(tab){case 'path':case 'lesson':return 'home';case 'exercise':return 'quiz';case 'backup':return 'progress';default:return tab;}}
+export const titles:Record<Tab,readonly [string,string]>={home:['رحلتك مع الإنجليزية','Your English journey'],library:['المكتبة','Library'],review:['المراجعة الذكية','Smart review'],quiz:['اختبار المعنى','Meaning quiz'],progress:['التقدم','Progress'],path:['مسار التعلم','Learning path'],lesson:['دراسة الدرس','Study lesson'],exercise:['التمارين التفاعلية','Interactive exercises'],backup:['حماية البيانات','Data protection']};
