@@ -9,13 +9,13 @@ permissions:
   contents: read
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: npm
@@ -24,7 +24,11 @@ jobs:
         working-directory: v2
         run: |
           npm ci --no-audit --no-fund
-          npm test
+          mkdir -p release-reports
+          set -o pipefail
+          npm run test:coverage | tee release-reports/coverage.txt
+          npm run test:graph
+          npm run test:mutation
           npm run build
           test -s dist/index.html
           npm run test:budget
@@ -33,13 +37,13 @@ jobs:
         run: npm audit --audit-level=high
       - name: Install Playwright browsers
         working-directory: v2
-        run: npx playwright install --with-deps chromium webkit
-      - name: Browser acceptance (desktop and iPhone viewport)
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Browser acceptance (Chromium, Firefox and iPhone viewport)
         working-directory: v2
         run: npm run test:e2e
       - name: Browser report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: browser-acceptance
           path: |
@@ -48,7 +52,7 @@ jobs:
             v2/release-reports
           if-no-files-found: ignore
           retention-days: 7
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: v2/dist
@@ -65,4 +69,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
