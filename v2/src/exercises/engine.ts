@@ -17,7 +17,7 @@ export function makeExercise(ids:number[],mode:Mode,rng=Math.random):Exercise|un
  const items=ids.map(studyEntry).filter((e):e is NonNullable<ReturnType<typeof studyEntry>>=>!!e&&e.examples.length>0);
  if(!items.length)return;
  const e=shuffle(items,rng)[0],ex=shuffle(e.examples,rng)[0];
- const options=(answer:string,others:string[])=>shuffle([answer,...shuffle([...new Set(others.filter(v=>normalize(v)!==normalize(answer)))],rng).slice(0,3)],rng);
+ const options=(answer:string,others:string[])=>{const seen=new Set([normalize(answer)]);const distinct=others.filter(v=>{const n=normalize(v);if(!n||seen.has(n))return false;seen.add(n);return true;});return shuffle([answer,...shuffle(distinct,rng).slice(0,3)],rng);};
  const base={id:e.id,mode,options:[] as string[],version:exerciseVersion};
  if(mode==='choice'||mode==='listening'){const related=units.filter(u=>u.category===e.category&&u.lessons.some(l=>l.entryIds.includes(e.id))).flatMap(u=>u.lessons.flatMap(l=>l.entryIds)).map(studyEntry).filter((v):v is NonNullable<ReturnType<typeof studyEntry>>=>!!v);const opts=options(e.arabic,[...items,...related].map(i=>i.arabic));if(opts.length<2)return;return {...base,prompt:mode==='choice'?e.english:'',answer:e.arabic,options:opts,audio:mode==='listening'?e.english:undefined};}
  if(mode==='translation')return {...base,prompt:e.arabic,answer:e.english,accepted:[...equivalentForms(e.english),...(alternatives[e.id]??[])]};

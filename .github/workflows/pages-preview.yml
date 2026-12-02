@@ -27,10 +27,26 @@ jobs:
           npm test
           npm run build
           test -s dist/index.html
-      - name: Dependency audit (report)
+          npm run test:budget
+      - name: Dependency audit (high severity gate)
         working-directory: v2
-        continue-on-error: true
         run: npm audit --audit-level=high
+      - name: Install Playwright browsers
+        working-directory: v2
+        run: npx playwright install --with-deps chromium webkit
+      - name: Browser acceptance (desktop and iPhone viewport)
+        working-directory: v2
+        run: npm run test:e2e
+      - name: Browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-acceptance
+          path: |
+            v2/playwright-report
+            v2/test-results
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
