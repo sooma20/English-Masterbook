@@ -45,3 +45,10 @@ test('zone-aware backups preserve reward days across DST and restore to a differ
  const source=new DataStore(make({'em-reviews-v1':JSON.stringify(events),'em-calendar-zone-v1':JSON.stringify(zone)}),true),backup=source.export(),old=process.env.TZ;
  try{for(const tz of ['Asia/Riyadh','Pacific/Auckland','UTC']){process.env.TZ=tz;const dest=new DataStore(make(),true);dest.restore(backup);const restored=dest.export().data;assert.equal(restored['em-calendar-zone-v1'],zone);assert.deepEqual(restored['em-reviews-v1'],events);assert.equal(metrics([],restored['em-reviews-v1'],new Date(now),restored['em-calendar-zone-v1']).xp,5);}}finally{if(old===undefined)delete process.env.TZ;else process.env.TZ=old;}
 });
+
+test('legacy zone-less restore preserves an established reward calendar and explicit backup zones take precedence',()=>{
+ const zone='America/New_York',at=Date.UTC(2026,10,1,5,30),events=[{id:0,at,grade:Rating.Good}],s=make({'em-calendar-zone-v1':JSON.stringify(zone)}),d=new DataStore(s,true);
+ const legacy={format:'english-masterbook',schema:1,createdAt:new Date(at).toISOString(),data:{'em-reviews-v1':events}};
+ d.restore(legacy);assert.equal(d.export().data['em-calendar-zone-v1'],zone);assert.deepEqual(d.export().data['em-reviews-v1'],events);assert.equal(legacy.data['em-calendar-zone-v1'],undefined);
+ d.restore({...legacy,data:{...legacy.data,'em-calendar-zone-v1':'Asia/Riyadh'}});assert.equal(d.export().data['em-calendar-zone-v1'],'Asia/Riyadh');
+});

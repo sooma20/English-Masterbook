@@ -84,6 +84,9 @@ export class DataStore {
  restore(raw:unknown){
   const store=this.requireWriter();for(const key of keys)this.check(store,key);
   const backup=validateRestore(raw);
+  // A legacy backup does not contain its original timezone. Preserve the established local reward calendar rather than silently resetting it.
+  const existingZone=this.read(calendarKey,'');
+  if(backup.data[calendarKey]===undefined&&existingZone)backup.data[calendarKey]=existingZone;
   try{store.setItem(recoveryKey,JSON.stringify({createdAt:new Date().toISOString(),data:Object.fromEntries(this.snapshot)}));}catch(e){throw classify(e);}
   const after:Partial<Record<DataKey,string|null>>={};
   for(const k of keys)after[k]=Object.prototype.hasOwnProperty.call(backup.data,k)?JSON.stringify(backup.data[k]):null;

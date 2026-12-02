@@ -17,3 +17,13 @@ test('activation retains last complete owned cache and preserves unrelated scope
 test('previous hashed lazy chunk is available despite failed intermediate install',async()=>{const shared=new Map(),a=worker('a',shared),b=worker('b',shared),c=worker('c',shared);await a.event('install');shared.get(a.name).set(scope+'assets/old.js',new Response('previous chunk'));b.fail(true);await assert.rejects(()=>b.event('install'));assert.equal(shared.has(b.name),false);await c.event('install');await c.event('activate');c.offline(true);assert.equal(await (await c.event('fetch',{request:{method:'GET',url:scope+'assets/old.js'}})).text(),'previous chunk');});
 test('offline readiness detects missing assets; repair verifies exact build digest',async()=>{const w=worker();assert.equal(await w.message('CHECK_CACHE'),false);await w.event('install');assert.equal(await w.message('CHECK_CACHE'),true);w.shared.get(w.name).delete(scope+'assets/app.js');assert.equal(await w.message('CHECK_CACHE'),false);w.wrong(true);assert.equal(await w.message('REPAIR_CACHE'),false);assert.equal(await w.message('CHECK_CACHE'),false);w.wrong(false);assert.equal(await w.message('REPAIR_CACHE'),true);assert.equal(await w.message('CHECK_CACHE'),true);});
 test('100 simulated network interruption cycles retain cached production files',async()=>{const w=worker();await w.event('install');for(let i=0;i<100;i++){w.offline(true);assert.equal(await(await w.event('fetch',{request:{method:'GET',mode:'navigate',url:scope}})).text(),'index.html');w.offline(false);assert.equal(await w.message('CHECK_CACHE'),true);}});
+
+test('incomplete markerless legacy cache cannot displace a verified previous generation',async()=>{
+ const shared=new Map(),verified=worker('verified',shared),legacy=worker('legacy',shared),current=worker('current',shared);
+ await verified.event('install');shared.get(verified.name).set(scope+'assets/verified-old.js',new Response('verified old chunk'));
+ await legacy.event('install');shared.get(legacy.name).delete(legacy.marker);shared.get(legacy.name).delete(scope+'assets/app.js');shared.get(legacy.name).set(scope+'assets/legacy-old.js',new Response('legacy old chunk'));
+ await current.event('install');await current.event('activate');current.offline(true);
+ assert.ok(shared.has(verified.name));assert.ok(shared.has(legacy.name));
+ assert.equal(await(await current.event('fetch',{request:{method:'GET',url:scope+'assets/verified-old.js'}})).text(),'verified old chunk');
+ assert.equal(await(await current.event('fetch',{request:{method:'GET',url:scope+'assets/legacy-old.js'}})).text(),'legacy old chunk');
+});
