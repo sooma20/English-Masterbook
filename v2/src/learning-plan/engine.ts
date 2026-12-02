@@ -1,3 +1,4 @@
+import {MAX_STORED_TIME} from '../calendar.ts';
 import {units,levels,type CEFR} from '../curriculum/catalog.ts';
 import {dayKey,lessonStats,type StudyEvent} from '../curriculum/progress.ts';
 import type {Attempt} from '../exercises/engine.ts';
@@ -25,7 +26,7 @@ const lessonById=new Map(lessons.map(x=>[x.lesson.id,x]));
 const active=new Set(lessons.flatMap(x=>x.lesson.entryIds));
 const object=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
-const timestamp=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=Date.now()+86400000*2;
+const timestamp=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=MAX_STORED_TIME;
 export function validPreferences(x:unknown):x is Preferences{
  return object(x)&&durations.some(n=>n===x.minutes)&&frequencies.some(n=>n===x.days)&&focuses.some(f=>f===x.focus)&&(x.level==='auto'||levels.some(l=>l===x.level));
 }

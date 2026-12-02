@@ -1,3 +1,4 @@
+import {MAX_STORED_TIME} from '../calendar.ts';
 import {conversations,conversationById,roleLines} from './content.ts';
 export const conversationKey='em-conversations-v1';
 export type Role=0|1;
@@ -18,19 +19,19 @@ function validAttempt(id:string,mode:Mode,v:unknown):v is Attempt{
 }
 export function validConversations(raw:unknown):raw is ConversationProgress{
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return false;
- return Object.entries(raw).every(([id,v])=>conversationById.has(id)&&v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.studied==='boolean'&&Number.isFinite(v.updatedAt)&&v.updatedAt>=0&&v.updatedAt<=Date.now()+86400000&&modes.every(m=>validAttempt(id,m,v[m])&&(v.studied||(!v[m].answers.length&&!v[m].best&&!v[m].attempts)))&&(v.completedAt===undefined||(Number.isFinite(v.completedAt)&&v.completedAt>=0&&v.completedAt<=v.updatedAt&&isComplete(id,v))));
+ return Object.entries(raw).every(([id,v])=>conversationById.has(id)&&v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.studied==='boolean'&&Number.isFinite(v.updatedAt)&&v.updatedAt>=0&&v.updatedAt<=MAX_STORED_TIME&&modes.every(m=>validAttempt(id,m,v[m])&&(v.studied||(!v[m].answers.length&&!v[m].best&&!v[m].attempts)))&&(v.completedAt===undefined||(Number.isFinite(v.completedAt)&&v.completedAt>=0&&v.completedAt<=v.updatedAt&&isComplete(id,v))));
 }
 function isComplete(id:string,r:ConversationRecord){return r.studied&&r.quiz.best===questionsFor(id,'quiz').length&&(r.role0.best===questionsFor(id,'role0').length||r.role1.best===questionsFor(id,'role1').length);}
 export function changeConversation(p:ConversationProgress,id:string,action:ConversationAction,now=Date.now()):ConversationProgress{
  if(!conversationById.has(id)||!Number.isFinite(now)||now<0||now>Date.now()+86400000)return p;
  const prev=p[id]??emptyConversation();
- if(action.type==='study'){if(prev.studied)return p;return {...p,[id]:{...prev,studied:true,updatedAt:now}};}
+ if(action.type==='study'){if(prev.studied)return p;return {...p,[id]:{...prev,studied:true,updatedAt:Math.max(prev.updatedAt,now)}};}
  if(!prev.studied||!modes.includes(action.mode))return p;
  const mode=action.mode,qs=questionsFor(id,mode),a=prev[mode];
- if(action.type==='retry'){if(a.answers.length!==qs.length)return p;return {...p,[id]:{...prev,[mode]:{...a,answers:[]},updatedAt:now}};}
+ if(action.type==='retry'){if(a.answers.length!==qs.length)return p;return {...p,[id]:{...prev,[mode]:{...a,answers:[]},updatedAt:Math.max(prev.updatedAt,now)}};}
  if(action.index!==a.answers.length||action.index>=qs.length||!Number.isInteger(action.choice)||action.choice<0||action.choice>=qs[action.index].options.length)return p;
  const answers=[...a.answers,action.choice],done=answers.length===qs.length;
- const next={...prev,[mode]:{answers,attempts:a.attempts+Number(done),best:done?Math.max(a.best,conversationScore(id,mode,answers)):a.best},updatedAt:now};if(!isComplete(id,prev)&&isComplete(id,next))next.completedAt=now;return {...p,[id]:next};
+ const next={...prev,[mode]:{answers,attempts:a.attempts+Number(done),best:done?Math.max(a.best,conversationScore(id,mode,answers)):a.best},updatedAt:Math.max(prev.updatedAt,now)};if(!isComplete(id,prev)&&isComplete(id,next))next.completedAt=Math.max(now,prev.updatedAt);return {...p,[id]:next};
 }
 export function conversationStats(p:ConversationProgress){
  const rows=conversations.map(c=>{const r=p[c.id]??emptyConversation();const roles=modes.slice(0,2).filter(m=>r[m].best===questionsFor(c.id,m).length).length;const quiz=r.quiz.best===c.questions.length;return {id:c.id,level:c.level,studied:r.studied,roles,quiz,complete:r.studied&&roles>=1&&quiz};});

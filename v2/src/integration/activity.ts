@@ -1,3 +1,4 @@
+import {rewardDay} from '../calendar.ts';
 import {grammarById} from '../grammar/content.ts';
 import {conversationById} from '../conversations/content.ts';
 import {grammarStats} from '../grammar/progress.ts';
@@ -16,18 +17,18 @@ export type ActivityState={events:Activity[];reading:ReadingAttempt[]};
 export const emptyActivity=():ActivityState=>({events:[],reading:[]});
 const active=new Set(units.flatMap(u=>u.lessons.flatMap(l=>l.entryIds)));
 const key=(e:Activity)=>[e.kind,e.id,e.day].join(':');
-function validDay(x:unknown):x is string{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x&&d.getTime()<=Date.now()+172800000;}
+function validDay(x:unknown,live=false):x is string{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x&&d.getUTCFullYear()<=2100&&(!live||d.getTime()<=Date.now()+172800000);}
 function validEvent(x:unknown):x is Activity{if(!x||typeof x!=='object')return false;const e=x as Activity;return activityKinds.includes(e.kind)&&validDay(e.day)&&typeof e.done==='boolean'&&(e.kind==='grammar'?grammarById.has(e.id):e.kind==='conversation'||e.kind==='reading'?conversationById.has(e.id):e.id===e.kind);}
 export function validActivity(x:unknown):x is ActivityState{if(!x||typeof x!=='object')return false;const s=x as ActivityState;return Array.isArray(s.events)&&s.events.every(validEvent)&&new Set(s.events.map(key)).size===s.events.length&&Array.isArray(s.reading)&&s.reading.every(validReading);}
 export function mergeActivity(s:ActivityState,events:readonly Activity[]):ActivityState{
  const map=new Map(s.events.map(e=>[key(e),e]));let changed=false;
- for(const e of events){if(!validEvent(e))continue;const prev=map.get(key(e));if(!prev||e.done&&!prev.done){map.set(key(e),e);changed=true;}}
+ for(const e of events){if(!validEvent(e)||!validDay(e.day,true))continue;const prev=map.get(key(e));if(!prev||e.done&&!prev.done){map.set(key(e),e);changed=true;}}
  return changed?{...s,events:[...map.values()]}:s;
 }
-export function recordDay(s:ActivityState,kind:ActivityKind,id:string,at:number,done=false){return Number.isFinite(at)&&at>=0?mergeActivity(s,[{kind,id,day:dayKey(new Date(at)),done}]):s;}
-export function addReading(s:ActivityState,a:ReadingAttempt){if(!validReading(a)||s.reading.some(x=>x.id===a.id&&x.choice===a.choice&&x.at===a.at))return s;return recordDay({...s,reading:[...s.reading,a]},'reading',a.id,a.at,readingCorrect(a));}
-export function projectActivity(s:ActivityState,e:Evidence,assistant:AssistantState,plan:LearningPlanState,now:number){
- const rows:Activity[]=[];const add=(kind:ActivityKind,id:string,at:number|undefined,done=false)=>{if(at!==undefined&&Number.isFinite(at)&&at>=0&&at<=now)rows.push({kind,id,day:dayKey(new Date(at)),done});};
+export function recordDay(s:ActivityState,kind:ActivityKind,id:string,at:number,done=false,zone?:string){return Number.isFinite(at)&&at>=0?mergeActivity(s,[{kind,id,day:rewardDay(new Date(at),zone),done}]):s;}
+export function addReading(s:ActivityState,a:ReadingAttempt,zone?:string){if(!validReading(a)||s.reading.some(x=>x.id===a.id&&x.choice===a.choice&&x.at===a.at))return s;return recordDay({...s,reading:[...s.reading,a]},'reading',a.id,a.at,readingCorrect(a),zone);}
+export function projectActivity(s:ActivityState,e:Evidence,assistant:AssistantState,plan:LearningPlanState,now:number,zone?:string){
+ const rows:Activity[]=[];const add=(kind:ActivityKind,id:string,at:number|undefined,done=false)=>{if(at!==undefined&&Number.isFinite(at)&&at>=0&&at<=now)rows.push({kind,id,day:rewardDay(new Date(at),zone),done});};
  for(const [id,g] of Object.entries(e.grammar)){if(g.studied)add('grammar',id,g.updatedAt);add('grammar',id,g.completedAt,true);}
  for(const [id,c] of Object.entries(e.conversations)){if(c.studied)add('conversation',id,c.updatedAt);add('conversation',id,c.completedAt,true);}
  for(const q of e.placement.history){add('placement','placement',q.startedAt);add('placement','placement',q.finishedAt,true);}
@@ -49,8 +50,8 @@ export function activityTimeline(s:ActivityState,e:Evidence,legacy:LegacyEvent[]
  for(const a of s.events)add(a.day,a.kind,a.done);
  return [...groups.values()].sort((a,b)=>b.day.localeCompare(a.day)||a.kind.localeCompare(b.kind));
 }
-export function integratedStats(s:ActivityState,e:Evidence,legacy:LegacyEvent[],oldXP:number,now:number){
- const date=new Date(now),today=dayKey(date),events=s.events.filter(x=>x.day<=today);
+export function integratedStats(s:ActivityState,e:Evidence,legacy:LegacyEvent[],oldXP:number,now:number,zone?:string){
+ const date=new Date(now),today=rewardDay(date,zone),events=s.events.filter(x=>x.day<=today);
  const days=new Set([...legacy.filter(x=>x.day<=today).map(x=>x.day),...[...e.study,...e.reviews,...e.attempts].filter(x=>x.at<=now).map(x=>dayKey(new Date(x.at))),...events.map(x=>x.day)]);
  const done=(k:ActivityKind)=>events.filter(x=>x.kind===k&&x.done);
  const grammar=new Set([...done('grammar').map(x=>x.id),...grammarStats(e.grammar).rows.filter(x=>x.complete&&e.grammar[x.id].updatedAt<=now).map(x=>x.id)]);

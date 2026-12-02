@@ -1,3 +1,4 @@
+import {MAX_STORED_TIME} from '../calendar.ts';
 import {placementBanks,bankQuestion,skills,type BankVersion,type Skill,type PlacementQuestion} from './content.ts';
 import {levels,type CEFR} from '../curriculum/catalog.ts';
 export const placementKey='em-placement-v1';
@@ -23,7 +24,7 @@ export function nextQuestion(session:Session):PlacementQuestion|undefined{
  return available.sort((a,b)=>Math.abs(difficulty(a)-target)-Math.abs(difficulty(b)-target)||hash(a.id,session.seed)-hash(b.id,session.seed)||a.id.localeCompare(b.id))[0];
 }
 export function newSession(seed:number,startedAt=Date.now(),bank:BankVersion=bankVersion):Session{return {bank,seed:seed>>>0,startedAt,answers:[]};}
-const timestamp=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=Date.now()+86400000;
+const timestamp=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=MAX_STORED_TIME;
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function validSession(raw:unknown,finished:boolean):raw is Session{
  if(!object(raw)||(raw.bank!==1&&raw.bank!==2)||typeof raw.seed!=='number'||!Number.isInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff||!timestamp(raw.startedAt)||!Array.isArray(raw.answers)||raw.answers.length>(finished?totalQuestions:totalQuestions-1)||(finished&&raw.answers.length!==totalQuestions))return false;
