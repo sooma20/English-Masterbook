@@ -26,7 +26,7 @@ test('future same-day reviews do not consume the new-card allowance or affect ma
  assert.deepEqual(stored,log);assert.equal(newReviewsToday(stored,now,zone),1);
  assert.equal(cardsFrom(stored,now).has(1),false);
  assert.equal(queue(Array.from({length:20},(_,i)=>i),cardsFrom(stored,now),now,10-newReviewsToday(stored,now,zone)).fresh.length,9);
- assert.equal(metrics([],stored,now,zone).xp,15);
+ assert.equal(metrics([],stored,new Date(now),zone).xp,15);
  assert.equal(newReviewsToday(stored,future,zone),2);
  assert.equal(cardsFrom(stored,future).has(1),true);
  assert.deepEqual(JSON.parse(s.getItem('em-reviews-v1')),log);
