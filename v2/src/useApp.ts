@@ -1,3 +1,4 @@
+import {useDeviceVoice} from './audio/deviceVoice';
 import {usePlayback} from './conversations/usePlayback';
 import {calendarKey,deviceZone,rewardDay} from './calendar';
 import {activityKey,emptyActivity,validActivity,projectActivity,integratedStats,recordDay,addReading,type ActivityState} from './integration/activity';
@@ -49,7 +50,8 @@ export function useApp(){
  const [saved,S]=useState<Record<number,boolean>>(()=>{const v=read<Record<number,boolean>>('masterbook-known',{});return validValue('masterbook-known',v)?v:{}});
  const [legacy,EL]=useState(oldEvents),[reviews,ER]=useState(()=>validReviews(read('em-reviews-v1',[])).filter(e=>byId.has(e.id)));
  const [now,N]=useState(Date.now),[error,E]=useState(''),[accent,A]=useState(()=>read<unknown>('em-accent','en-US')==='en-GB'?'en-GB':'en-US'),[rate,R]=useState(()=>read<number>('em-rate',1)===0.7?0.7:1);
- const audio=usePlayback(accent,rate);
+ const {voiceURI,setVoiceURI}=useDeviceVoice();
+ const audio=usePlayback(accent,rate,voiceURI);
  const [active,Active]=useState<number|null>(null),[reveal,Reveal]=useState(false),[session,Session]=useState(0);
  const [round,Round]=useState(()=>question()),[answer,Answer]=useState<number|null>(null);
  const lock=useRef(false);
@@ -107,7 +109,7 @@ export function useApp(){
  const weak=useMemo(()=>{const counts=new Map<number,number>();const add=(id:number)=>counts.set(id,(counts.get(id)??0)+1);const activeIds=new Set(activeEntries.map(e=>e.id)),cutoff=now-7*86400000;for(const e of reviews)if(activeIds.has(e.id)&&e.at>=cutoff&&e.at<=now&&e.grade===Rating.Again)add(e.id);for(const e of legacy)if(activeIds.has(e.id)&&e.day>=localDay(new Date(cutoff))&&e.day<=localDay(new Date(now))&&!e.correct)add(e.id);for(const e of attempts)if(activeIds.has(e.id)&&e.at>=cutoff&&e.at<=now&&!e.correct)add(e.id);return [...counts].map(([id,forgot])=>({id,forgot})).sort((a,b)=>b.forgot-a.forgot||a.id-b.id).slice(0,8)},[reviews,legacy,attempts,now]);
  function stateLabel(id:number){const v=level(cards.get(id));return v==='new'?t('جديدة','New'):v==='learning'?t('قيد التعلم','Learning'):t('مستقرة','Established')}
  function when(at:number){return new Intl.DateTimeFormat(ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'}).format(new Date(at))}
- return {audio,reviewDay,activity,integration,saveReading,exerciseMode,assistant,assistantRef,learningPlan,placement,conversations,grammar,theme,ThemeState,lastLesson,lang,L,tab,scope,currLevel,CL,lessonId,positions,Positions,study,goals,attempts,saved,legacy,reviews,now,N,error,accent,A,rate,R,active,Active,reveal,Reveal,session,round,Round,answer,Answer,t,cat,cards,newToday,lesson,position,studied,scopedIds,plan,m,stats,established,current,learningStreak,persist,setGoals,markStudied,saveAttempt,toggle,speak,learningEvidence,storeAssistant,askAssistant,startAssistantQuiz,answerAssistantQuiz,saveLearningPreferences,startLearningToday,savePlacement,saveConversation,saveGrammar,go,grade,pick,weak,stateLabel,when};
+ return {audio,voiceURI,setVoiceURI,reviewDay,activity,integration,saveReading,exerciseMode,assistant,assistantRef,learningPlan,placement,conversations,grammar,theme,ThemeState,lastLesson,lang,L,tab,scope,currLevel,CL,lessonId,positions,Positions,study,goals,attempts,saved,legacy,reviews,now,N,error,accent,A,rate,R,active,Active,reveal,Reveal,session,round,Round,answer,Answer,t,cat,cards,newToday,lesson,position,studied,scopedIds,plan,m,stats,established,current,learningStreak,persist,setGoals,markStudied,saveAttempt,toggle,speak,learningEvidence,storeAssistant,askAssistant,startAssistantQuiz,answerAssistantQuiz,saveLearningPreferences,startLearningToday,savePlacement,saveConversation,saveGrammar,go,grade,pick,weak,stateLabel,when};
 }
 export type AppController=ReturnType<typeof useApp>;
 export {question};

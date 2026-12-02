@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {recommendedVoices,resolveVoice,localEnglishVoices,validVoicePreference} from '../src/audio/voices.ts';
+const voice=(id,lang='en-US',name=id,localService=true,def=false)=>({voiceURI:id,name,lang,localService,default:def});
+const voices=[voice('us-1','en-US','Samantha'),voice('us-2','en-US','Ava Enhanced'),voice('us-3','en-US','Alex'),voice('gb-1','en-GB','Daniel Enhanced'),voice('gb-2','en-GB','Kate Premium'),voice('remote','en-US','Remote Neural',false),voice('ar','ar-SA','Arabic'),voice('us-2','en-US','Ava Enhanced')];
+test('four distinct local voices prefer enhanced US and GB choices',()=>{const result=recommendedVoices(voices);assert.equal(result.length,4);assert.equal(new Set(result.map(v=>v.voiceURI)).size,4);assert.deepEqual(result.map(v=>v.voiceURI),['us-2','us-3','gb-1','gb-2']);assert.ok(result.every(v=>v.localService));});
+test('never invent a fourth voice or use remote voices when fewer local voices exist',()=>{assert.deepEqual(recommendedVoices([voice('one'),voice('one'),voice('remote','en-US','Remote',false)]).map(v=>v.voiceURI),['one']);assert.equal(localEnglishVoices([voice('fr','fr-FR'),voice('remote','en-US','Remote',false)]).length,0);});
+test('saved selection survives ordering and is used irrespective of fallback accent',()=>{assert.ok(recommendedVoices(voices,'us-1').some(v=>v.voiceURI==='us-1'));assert.equal(resolveVoice(voices,'gb-2','en-US').voiceURI,'gb-2');assert.equal(resolveVoice(voices,'missing','en-GB').voiceURI,'gb-1');assert.equal(resolveVoice([],'missing','en-GB'),undefined);});
+test('selection identifiers are bounded and malformed preferences rejected',()=>{assert.ok(validVoicePreference('com.apple.voice'));assert.ok(validVoicePreference(''));assert.equal(validVoicePreference(null),false);assert.equal(validVoicePreference('x'.repeat(513)),false);});

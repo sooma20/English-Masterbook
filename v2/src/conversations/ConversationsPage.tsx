@@ -6,12 +6,12 @@ import {conversationStats,conversationScore,emptyConversation,type ConversationP
 import {levels,type CEFR} from '../curriculum/catalog';
 import {usePlayback} from './usePlayback';
 type Translate=(a:string,e:string)=>string;
-type Props={id:string;progress:ConversationProgress;t:Translate;open:(id:string)=>void;back:()=>void;accent:string;rate:number;save:(id:string,a:ConversationAction)=>boolean};
+type Props={id:string;progress:ConversationProgress;t:Translate;open:(id:string)=>void;back:()=>void;accent:string;rate:number;voiceURI:string;save:(id:string,a:ConversationAction)=>boolean};
 const category=(c:Conversation,t:Translate)=>c.category==='daily'?t('الحياة اليومية','Daily life'):t('المواقف المهنية','Professional');
 export {ConversationSummary} from '../design/Summaries';
 export function ConversationsPage(p:Props){
  const {t,id,progress}=p,[level,L]=useState<CEFR|''>(''),[filter,F]=useState<'all'|'daily'|'work'>('all'),[search,Q]=useState(''),[translation,T]=useState(true),[mode,M]=useState<'read'|Mode>('read'),[anchor,Anchor]=useState(-1);
- const player=usePlayback(p.accent,p.rate),c=conversationById.get(id),stats=conversationStats(progress);
+ const player=usePlayback(p.accent,p.rate,p.voiceURI),c=conversationById.get(id),stats=conversationStats(progress);
  const activeLine=(player.state.phase==='playing'||player.state.phase==='paused')&&anchor>=0?anchor+player.state.index:-1;
  useEffect(()=>{if(mode==='read'&&activeLine>=0&&player.state.phase==='playing')document.querySelector('[data-dialogue-line="'+activeLine+'"]')?.scrollIntoView({block:'nearest',behavior:'auto'});},[activeLine,mode,player.state.phase]);
  function switchMode(m:'read'|Mode){player.stop();M(m);}
