@@ -124,8 +124,8 @@ export function weeklyReport(s:LearningPlanState,e:Evidence,now:number){
  return {days,...totals};
 }
 export function nextWeek(p:Preferences,now:number){return Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);return {day:dayKey(d),scheduled:scheduled(d,p),minutes:scheduled(d,p)?p.minutes:0};});}
-export function taskRoute(t:Task):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading';scope:string;id:string;ar:string;en:string;mode?:Task['mode']}{
- if(t.kind==='review')return {tab:'review',scope:'',id:'',ar:'المراجعة الذكية',en:'Smart review'};
+export function taskRoute(t:Task,day?:string):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading';scope:string;id:string;ar:string;en:string;mode?:Task['mode'];reviewDay?:string}{
+ if(t.kind==='review')return {tab:'review',scope:'',id:'',ar:'المراجعة الذكية',en:'Smart review',...(day?{reviewDay:day}:{})};
  if(t.kind==='grammar'){const g=grammarById.get(t.id)!;return {tab:'grammar',scope:'',id:t.id,ar:g.ar,en:g.en};}
  if(t.kind==='reading'){const c=conversationById.get(t.id)!;return {tab:'reading',scope:'',id:t.id,ar:c.ar,en:c.en};}
  if(t.kind==='conversation'){const c=conversationById.get(t.id)!;return {tab:'conversations',scope:'',id:t.id,ar:c.ar,en:c.en};}

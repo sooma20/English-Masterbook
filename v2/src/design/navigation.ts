@@ -8,12 +8,12 @@ export const navigation=[['home','الرئيسية','Home'],['learn','تعلّم
 export function activeNav(tab:Tab):typeof navigation[number][0]|undefined{switch(tab){case 'reading':case 'search':case 'favorites':case 'library':case 'assistant':case 'conversations':case 'grammar':case 'path':case 'lesson':case 'placement':case 'exercise':case 'quiz':return 'learn';case 'backup':case 'settings':return undefined;default:return tab;}}
 export const titles:Record<Tab,readonly [string,string]>={reading:['تدريب القراءة','Reading practice'],learn:['مركز التعلم','Learning hub'],assistant:['مساعد التعلم','Learning assistant'],'learning-plan':['خطتي التعليمية','My learning plan'],placement:['اختبار تحديد المستوى','Placement test'],conversations:['المحادثات الإنجليزية','English conversations'],grammar:['قواعد اللغة الإنجليزية','English grammar'],search:['البحث الشامل','Search'],favorites:['المفضلة','Favorites'],settings:['الإعدادات','Settings'],home:['رحلتك مع الإنجليزية','Your English journey'],library:['المكتبة','Library'],review:['المراجعة الذكية','Smart review'],quiz:['اختبار المعنى','Meaning quiz'],progress:['التقدم','Progress'],path:['مسار التعلم','Learning path'],lesson:['دراسة الدرس','Study lesson'],exercise:['التمارين التفاعلية','Interactive exercises'],backup:['حماية البيانات','Data protection']};
 
-export type Route={tab:Tab;scope:string;lessonId:string;mode?:Mode};
+export type Route={tab:Tab;scope:string;lessonId:string;mode?:Mode;reviewDay?:string};
 const home:Route={tab:'home',scope:'',lessonId:''};
 const scopes=new Set(units.map(u=>u.category));
-export function normalizeRoute(tab:unknown,scope:unknown='',lessonId:unknown='',mode:unknown=''):Route{
+export function normalizeRoute(tab:unknown,scope:unknown='',lessonId:unknown='',mode:unknown='',reviewDay:unknown=''):Route{
  if(typeof tab!=='string'||!Object.prototype.hasOwnProperty.call(titles,tab))return {...home};
- const dest=tab as Tab;if(dest==='assistant')return {tab:dest,scope:'',lessonId:templateIdFromRoute(lessonId)?lessonId as string:''};
+ const dest=tab as Tab;if(dest==='review'&&typeof reviewDay==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(reviewDay)&&Number.isFinite(Date.parse(reviewDay))&&new Date(reviewDay).toISOString().slice(0,10)===reviewDay)return {tab:'review',scope:'',lessonId:'',reviewDay};if(dest==='assistant')return {tab:dest,scope:'',lessonId:templateIdFromRoute(lessonId)?lessonId as string:''};
  if(dest==='conversations'||dest==='reading')return {tab:dest,scope:'',lessonId:typeof lessonId==='string'&&conversationById.has(lessonId)?lessonId:''};
  if(dest==='grammar')return {tab:dest,scope:'',lessonId:typeof lessonId==='string'&&grammarById.has(lessonId)?lessonId:''};
  const category=typeof scope==='string'&&scopes.has(scope)?scope:'';
@@ -24,5 +24,5 @@ export function normalizeRoute(tab:unknown,scope:unknown='',lessonId:unknown='',
  if(dest==='review'||dest==='exercise'){const extra=dest==='exercise'&&modes.some(m=>m===mode)?{mode:mode as Mode}:{};if(lessonId)return unit&&(!category||category===unit.category)?{tab:dest,scope:unit.category,lessonId:lessonId as string,...extra}:{...home};return {tab:dest,scope:category,lessonId:'',...extra};}
  return {tab:dest,scope:dest==='library'||dest==='quiz'?category:'',lessonId:''};
 }
-export function routeHash(route:Route){const r=normalizeRoute(route.tab,route.scope,route.lessonId,route.mode),p=new URLSearchParams();if(r.scope)p.set('scope',r.scope);if(r.lessonId)p.set('lesson',r.lessonId);if(r.mode)p.set('mode',r.mode);return '#/'+r.tab+(p.size?'?'+p.toString():'');}
-export function parseRoute(hash:string):Route{const [path,query='']=hash.replace(/^#\/?/,'').split('?');const p=new URLSearchParams(query);return normalizeRoute(path||'home',p.get('scope')??'',p.get('lesson')??'',p.get('mode')??'');}
+export function routeHash(route:Route){const r=normalizeRoute(route.tab,route.scope,route.lessonId,route.mode,route.reviewDay),p=new URLSearchParams();if(r.scope)p.set('scope',r.scope);if(r.lessonId)p.set('lesson',r.lessonId);if(r.mode)p.set('mode',r.mode);if(r.reviewDay)p.set('day',r.reviewDay);return '#/'+r.tab+(p.size?'?'+p.toString():'');}
+export function parseRoute(hash:string):Route{const [path,query='']=hash.replace(/^#\/?/,'').split('?');const p=new URLSearchParams(query);return normalizeRoute(path||'home',p.get('scope')??'',p.get('lesson')??'',p.get('mode')??'',p.get('day')??'');}

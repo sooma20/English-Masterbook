@@ -2,14 +2,14 @@ import {MAX_STORED_TIME} from '../calendar.ts';
 import {placementBanks,bankQuestion,skills,type BankVersion,type Skill,type PlacementQuestion} from './content.ts';
 import {levels,type CEFR} from '../curriculum/catalog.ts';
 export const placementKey='em-placement-v1';
-export const bankVersion=2 as const;
+export const bankVersion=3 as const;
 export const perSkill=6,totalQuestions=perSkill*skills.length,historyLimit=30;
 export type Response={id:string;choice:number|null};
 export type Session={bank:BankVersion;seed:number;startedAt:number;answers:Response[];answeredAt?:(number|null)[]};
 export type Result=Session&{finishedAt:number};
 export type PlacementState={session:Session|null;history:Result[]};
 export const emptyPlacement=():PlacementState=>({session:null,history:[]});
-const buckets=new Map(([1,2] as const).map(bank=>[bank,new Map(skills.map(skill=>[skill,placementBanks[bank].filter(q=>q.skill===skill)]))]));
+const buckets=new Map(([1,2,3] as const).map(bank=>[bank,new Map(skills.map(skill=>[skill,placementBanks[bank].filter(q=>q.skill===skill)]))]));
 const difficulty=(q:PlacementQuestion)=>levels.indexOf(q.level);
 const clamp=(n:number)=>Math.max(0,Math.min(levels.length-1,n));
 function hash(s:string,seed:number){let h=seed^0x811c9dc5;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0;}
@@ -27,7 +27,7 @@ export function newSession(seed:number,startedAt=Date.now(),bank:BankVersion=ban
 const timestamp=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=MAX_STORED_TIME;
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function validSession(raw:unknown,finished:boolean):raw is Session{
- if(!object(raw)||(raw.bank!==1&&raw.bank!==2)||typeof raw.seed!=='number'||!Number.isInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff||!timestamp(raw.startedAt)||!Array.isArray(raw.answers)||raw.answers.length>(finished?totalQuestions:totalQuestions-1)||(finished&&raw.answers.length!==totalQuestions))return false;
+ if(!object(raw)||(raw.bank!==1&&raw.bank!==2&&raw.bank!==3)||typeof raw.seed!=='number'||!Number.isInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff||!timestamp(raw.startedAt)||!Array.isArray(raw.answers)||raw.answers.length>(finished?totalQuestions:totalQuestions-1)||(finished&&raw.answers.length!==totalQuestions))return false;
  if(raw.answeredAt!==undefined&&(!Array.isArray(raw.answeredAt)||raw.answeredAt.length!==raw.answers.length||!raw.answeredAt.every(a=>a===null||timestamp(a))))return false;
  const replay=newSession(raw.seed,raw.startedAt,raw.bank);
  for(const a of raw.answers){const q=nextQuestion(replay);if(!object(a)||!q||a.id!==q.id||!(a.choice===null?q.skill==='listening':typeof a.choice==='number'&&Number.isInteger(a.choice)&&a.choice>=0&&a.choice<q.options.length))return false;replay.answers.push({id:q.id,choice:a.choice as number|null});}

@@ -5,6 +5,8 @@ type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export const recoveryKey='em-recovery-v1';
 export const transactionKey='em-pending-transaction-v1';
 export const writerLock='english-masterbook-storage-v1';
+export function storageNamespace(path:string,host:string){return path==='/English-Masterbook/'||(path==='/'&&['127.0.0.1','localhost','[::1]'].includes(host))?'':'em-scope:'+encodeURIComponent(path)+':';}
+export function scopedStorage(store:Store,prefix:string):Store{return prefix?{getItem:k=>store.getItem(prefix+k),setItem:(k,v)=>store.setItem(prefix+k,v),removeItem:k=>store.removeItem(prefix+k)}:store;}
 export type StorageFailure='readonly'|'conflict'|'invalid'|'unavailable'|'quota'|'pending'|'unknown';
 export class StorageProblem extends Error {
  readonly code:StorageFailure;
@@ -96,10 +98,10 @@ export let dataStore:DataStore;
 // Other tabs may read/export but must reload to acquire write access. If locks
 // are unavailable, fail closed rather than silently allowing concurrent writes.
 export function startStorage(render:()=>void){
- let started=false;
- function mount(writable:boolean){if(started)return;started=true;let store:Storage|null=null;try{store=window.localStorage;}catch{}dataStore=new DataStore(store,writable);if(writable&&!dataStore.read(calendarKey,'')){try{dataStore.write(calendarKey,deviceZone());}catch{dataStore=new DataStore(store,false);}}render();}
+ let started=false;const location=new URL('.',document.baseURI),namespace=storageNamespace(location.pathname,location.hostname);
+ function mount(writable:boolean){if(started)return;started=true;let store:Store|null=null;try{store=scopedStorage(window.localStorage,namespace);}catch{}dataStore=new DataStore(store,writable);if(writable&&!dataStore.read(calendarKey,'')){try{dataStore.write(calendarKey,deviceZone());}catch{dataStore=new DataStore(store,false);}}render();}
  if(!navigator.locks){mount(false);return;}
- try{void navigator.locks.request(writerLock,{mode:'exclusive',ifAvailable:true},lock=>{
+ try{void navigator.locks.request(writerLock+namespace,{mode:'exclusive',ifAvailable:true},lock=>{
   mount(!!lock);
   if(lock)return new Promise<void>(()=>{});
  }).catch(()=>mount(false));}catch{mount(false);}
