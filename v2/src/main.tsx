@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {App} from './App';
 import {startStorage} from './storage';
 import './style.css';
+import './design/ui.css';
 class ErrorBoundary extends Component<{children:ReactNode},{failed:boolean}>{
  state={failed:false};
  static getDerivedStateFromError(){return {failed:true};}
