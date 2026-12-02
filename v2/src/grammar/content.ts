@@ -8,7 +8,7 @@ export const grammarTopics:GrammarTopic[]=[
     "en": "Verb to be",
     "ar": "فعل الكينونة",
     "explainEn": "Use am with I, is with he/she/it, and are with you/we/they for states and identity. Put the verb before the subject in questions.",
-    "explainAr": "نستخدم am مع I وis مع he/she/it وare مع you/we/they للتعريف والحالة. وفي السؤال نقدّم الفعل على الفاعل.",
+    "explainAr": "نستخدم am مع I وis مع he/she/it وare مع you/we/they للتعريف بالهوية أو وصف الحالة. وفي السؤال نقدّم الفعل على الفاعل.",
     "formula": "Subject + am/is/are + complement; Am/Is/Are + subject + complement?",
     "examples": [
       {
@@ -116,7 +116,7 @@ export const grammarTopics:GrammarTopic[]=[
     "en": "Articles",
     "ar": "أدوات التعريف والتنكير",
     "explainEn": "Use a/an for one nonspecific countable noun and the for a specific or already identified thing. Choose an before a vowel sound, not simply a vowel letter.",
-    "explainAr": "نستخدم a/an مع اسم مفرد معدود غير محدد، وthe مع الشيء المحدد أو المعروف. نختار an قبل صوت حرف علة.",
+    "explainAr": "نستخدم a/an مع اسم مفرد معدود غير محدد، وthe مع الشيء المحدد أو المعروف. نختار an قبل صوت صائت، بغض النظر عن الحرف المكتوب.",
     "formula": "a/an + singular countable noun; the + specific noun",
     "examples": [
       {
@@ -170,7 +170,7 @@ export const grammarTopics:GrammarTopic[]=[
     "en": "Subject and object pronouns",
     "ar": "ضمائر الفاعل والمفعول",
     "explainEn": "Subject pronouns do the action; object pronouns receive it. Use my/your/his/her/our/their before a noun to show possession.",
-    "explainAr": "ضمائر الفاعل تقوم بالفعل، وضمائر المفعول تستقبل الفعل. ونستخدم ضمائر الملكية الوصفية قبل الاسم.",
+    "explainAr": "تأتي ضمائر الفاعل في موقع الفاعل، وضمائر المفعول بعد الفعل أو حرف الجر. ونستخدم ضمائر الملكية الوصفية قبل الاسم.",
     "formula": "I/he/she/we/they + verb; verb + me/him/her/us/them",
     "examples": [
       {

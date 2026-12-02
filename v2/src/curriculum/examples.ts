@@ -1,5 +1,7 @@
+import {qualityEntries} from './quality-expansion.ts';
+import {legacyWordTypes,contextLabels} from './word-metadata.ts';
 import {expansion} from './expansion.ts';
-const newTypes=new Map(expansion.map(e=>[e.id,e.wordType]));
+const newTypes=new Map([...expansion,...qualityEntries].map(e=>[e.id,e.wordType]));
 import {entries} from '../data.ts';
 export type Example={en:string;ar:string};
 // Curated bilingual examples for all active curriculum entries.
@@ -3519,22 +3521,10 @@ Object.assign(examples,{
     }
   ]
 });
-for(const e of expansion)examples[e.id]=e.examples;
+for(const e of [...expansion,...qualityEntries])examples[e.id]=e.examples;
+examples[205]=[{en:'The service has a dependency on the database.',ar:'تعتمد الخدمة على قاعدة البيانات.'},{en:'Check the service dependencies before restarting it.',ar:'تحقق من الخدمات التي تعتمد عليها الخدمة قبل إعادة تشغيلها.'}];
+examples[363]=[{en:'This package has an external dependency.',ar:'تعتمد هذه الحزمة على حزمة خارجية.'},{en:'Update the dependency to a compatible version.',ar:'حدّث التبعية البرمجية إلى إصدار متوافق.'}];
 const entryIndex=new Map(entries.map(e=>[e.id,e]));
-export function wordType(id:number):string {
- if(newTypes.has(id))return newTypes.get(id)!;
- if(id>=400&&id<=449)return 'Sentence';
- if(id>=0&&id<=49)return 'Verb';
- if([78,79,80,81,82,83,84,85,86,88,89,90,91,225,227,228,238,253,258,259,260,261,274,275,276,389,390,391,394,395,398,399].includes(id))return 'Adjective';
- if([255,277,279,280,281,282,283,284,285,286,287,288,396,397].includes(id))return 'Verb';
- if([250,273,297,298,299,308,316,317,318,319,320,321,322,323,324,325,326,327,328,329].includes(id))return 'Adverb';
- if([300,304,313].includes(id))return 'Conjunction';
- if([251,252,290,295,301,302].includes(id))return 'Preposition / phrase';
- if([303,305,306,307,309,310,311,312,314,315].includes(id))return 'Connector';
- if([87,218,219,226,289,291,292,293,294,296].includes(id))return 'Phrase';
- if([336,354,379,380].includes(id))return 'Noun / verb';
- if(id===384)return 'Adjective / adverb';
- return 'Noun';
-}
-export function studyEntry(id:number){const entry=entryIndex.get(id);return entry?{...entry,wordType:wordType(id),examples:examples[id]??[]}:undefined;}
+export function wordType(id:number):string{return newTypes.get(id)??legacyWordTypes[id]??'Unclassified';}
+export function studyEntry(id:number){const entry=entryIndex.get(id);return entry?{...entry,wordType:wordType(id),context:contextLabels[id],examples:examples[id]??[]}:undefined;}
 export function resumeIndex(ids:number[],value:unknown){return typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<ids.length?value:0;}

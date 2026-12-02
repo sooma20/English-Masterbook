@@ -17,7 +17,7 @@ export const conversations:Conversation[]=[
       },
       {
         "en": "Barista",
-        "ar": "مقدم القهوة"
+        "ar": "عامل المقهى"
       }
     ],
     "lines": [
@@ -326,7 +326,7 @@ export const conversations:Conversation[]=[
       {
         "speaker": 0,
         "en": "What time is checkout tomorrow?",
-        "ar": "ما وقت المغادرة غداً؟",
+        "ar": "متى موعد تسجيل الخروج غداً؟",
         "options": [
           "What time is checkout tomorrow?",
           "How long is the warranty?",
@@ -337,7 +337,7 @@ export const conversations:Conversation[]=[
       {
         "speaker": 1,
         "en": "Checkout is at noon. Here is your room key.",
-        "ar": "المغادرة عند الظهر. تفضل مفتاح غرفتك.",
+        "ar": "تسجيل الخروج عند الظهر. تفضل مفتاح غرفتك.",
         "options": [
           "Your invoice is overdue.",
           "Checkout is at noon. Here is your room key.",
@@ -949,7 +949,7 @@ export const conversations:Conversation[]=[
       {
         "speaker": 0,
         "en": "How will this dependency affect our target date?",
-        "ar": "كيف ستؤثر هذه الاعتمادية على الموعد المستهدف؟",
+        "ar": "كيف سيؤثر هذا المتطلب الذي نعتمد عليه في الموعد المستهدف؟",
         "options": [
           "How much does a train ticket cost?",
           "Is breakfast included in the room rate?",
@@ -1078,7 +1078,7 @@ export const conversations:Conversation[]=[
       {
         "speaker": 0,
         "en": "That distinction is significant. Would you consider a fixed annual fee instead?",
-        "ar": "هذا الفرق مهم. هل يمكنكم النظر في رسوم سنوية ثابتة بدلاً من ذلك؟",
+        "ar": "هذا التمييز مهم. هل يمكنكم النظر في رسوم سنوية ثابتة بدلاً من ذلك؟",
         "options": [
           "That distinction is significant. Would you consider a fixed annual fee instead?",
           "Could you send me the flight schedule?",
@@ -1100,7 +1100,7 @@ export const conversations:Conversation[]=[
       {
         "speaker": 0,
         "en": "That seems reasonable, insofar as the cap reflects our actual usage.",
-        "ar": "يبدو ذلك معقولاً بقدر ما يعكس الحد استخدامنا الفعلي.",
+        "ar": "يبدو ذلك معقولاً ما دام الحد يعكس استخدامنا الفعلي.",
         "options": [
           "I disagree with every condition regardless of the cap.",
           "I will pay for a different service today.",

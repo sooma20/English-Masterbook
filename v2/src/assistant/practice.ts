@@ -1,3 +1,4 @@
+import {practiceV1} from './bank-v1.ts';
 import {units} from '../curriculum/catalog.ts';
 import {studyEntry} from '../curriculum/examples.ts';
 import {grammarTopics} from '../grammar/content.ts';
@@ -20,5 +21,6 @@ for(const c of conversations){
  bank.push({id:'listening-'+c.id,level:c.level,skill:'listening',prompt:q.prompt,options:q.options,answer:q.answer,audio:script.replace(/\n/g,' ')});
  c.lines.slice(1).forEach((l,i)=>bank.push({id:'reply-'+c.id+'-'+i,level:c.level,skill:'communication',prompt:'Choose the next reply in the model dialogue: '+c.lines[i].en,options:l.options,answer:l.answer}));
 }
-export const practiceQuestions=bank;
-export const practiceById=new Map(bank.map(q=>[q.id,q]));
+export const currentPractice=bank.map(q=>({...q,id:'v2-'+q.id}));
+export const practiceQuestions=[...practiceV1,...currentPractice];
+export const practiceById=new Map(practiceQuestions.map(q=>[q.id,q]));
