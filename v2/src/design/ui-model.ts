@@ -1,6 +1,7 @@
 import type {Tab} from './navigation.ts';
 export const learningDestinations=[
  {id:'library',ar:'المفردات',en:'Vocabulary',descriptionAr:'الكلمات والأمثلة المترجمة',descriptionEn:'Words and bilingual examples'},
+ {id:'reading',ar:'القراءة',en:'Reading',descriptionAr:'نصوص وأسئلة فهم',descriptionEn:'Passages and comprehension'},
  {id:'grammar',ar:'القواعد',en:'Grammar',descriptionAr:'قواعد من A1 إلى C1',descriptionEn:'Rules from A1 to C1'},
  {id:'conversations',ar:'المحادثات',en:'Conversations',descriptionAr:'حوارات وأدوار تفاعلية',descriptionEn:'Dialogues and role practice'},
  {id:'exercise',ar:'التمارين',en:'Exercises',descriptionAr:'سبعة أنواع من التدريب',descriptionEn:'Seven practice modes'},

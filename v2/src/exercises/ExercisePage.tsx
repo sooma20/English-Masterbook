@@ -2,8 +2,8 @@ import {useState,useRef} from 'react';
 import {Volume2,CheckCircle2} from 'lucide-react';
 import {makeExercise,correct,modes,type Mode,type Attempt} from './engine';
 const labels:Record<Mode,[string,string]>={choice:['اختيار المعنى','Multiple choice'],blank:['إكمال الفراغ','Fill in the blank'],order:['ترتيب الجملة','Sentence order'],translation:['الترجمة إلى الإنجليزية','Translation'],listening:['الاستماع واختيار المعنى','Listening'],dictation:['الإملاء','Dictation'],situation:['اختيار العبارة المناسبة للمعنى','Context phrase selection']};
-export function ExercisePage({ids,lessonId,t,speak,save,back}:{ids:number[];lessonId:string;t:(ar:string,en:string)=>string;speak:(s:string)=>void;save:(a:Attempt)=>boolean;back:()=>void}){
- const [mode,M]=useState<Mode>('choice'),[q,Q]=useState(()=>makeExercise(ids,'choice')),[input,I]=useState(''),[selected,S]=useState<number[]>([]),[result,R]=useState<boolean|null>(null),[stats,Stats]=useState({total:0,right:0});
+export function ExercisePage({ids,lessonId,t,speak,save,back,initialMode='choice'}:{initialMode?:Mode;ids:number[];lessonId:string;t:(ar:string,en:string)=>string;speak:(s:string)=>void;save:(a:Attempt)=>boolean;back:()=>void}){
+ const [mode,M]=useState<Mode>(initialMode),[q,Q]=useState(()=>makeExercise(ids,initialMode)),[input,I]=useState(''),[selected,S]=useState<number[]>([]),[result,R]=useState<boolean|null>(null),[stats,Stats]=useState({total:0,right:0});
  const lock=useRef(false);
  function next(m=mode){M(m);Q(makeExercise(ids,m));I('');S([]);R(null);lock.current=false;}
  function submit(value:string){if(!q||lock.current||!value.trim())return;lock.current=true;const ok=correct(q,value);if(!save({id:q.id,mode:q.mode,at:Date.now(),correct:ok,lessonId})){lock.current=false;return;}R(ok);Stats(s=>({total:s.total+1,right:s.right+Number(ok)}));}
