@@ -13,3 +13,5 @@ export function rewardDay(date:Date,zone?:string){
 }
 // Structural bounds, deliberately independent of the current device clock.
 export const MAX_STORED_TIME=Date.UTC(2100,0,1);
+
+export function shiftDay(day:string,delta:number){const d=new Date(day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10);}

@@ -35,11 +35,22 @@ jobs:
       - name: Dependency audit (high severity gate)
         working-directory: v2
         run: npm audit --audit-level=high
+      - name: Check out immutable visual baseline
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: c5df50b660ed89fa33589f7ef4b82ad048330dc5
+          path: visual-baseline
+          persist-credentials: false
+      - name: Build visual baseline
+        working-directory: visual-baseline/v2
+        run: npm ci --no-audit --no-fund && npm run build
       - name: Install Playwright browsers
         working-directory: v2
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Browser acceptance (Chromium, Firefox and iPhone viewport)
         working-directory: v2
+        env:
+          EM_VISUAL_BASELINE: ${{ github.workspace }}/visual-baseline/v2
         run: npm run test:e2e
       - name: Browser report
         if: always()

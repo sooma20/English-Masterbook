@@ -1,4 +1,4 @@
-import {MAX_STORED_TIME,rewardDay} from '../calendar.ts';
+import {MAX_STORED_TIME,rewardDay,shiftDay} from '../calendar.ts';
 import {units} from './catalog.ts';
 import {modes,type Attempt} from '../exercises/engine.ts';
 export type StudyEvent={id:number;at:number};
@@ -13,14 +13,14 @@ export function lessonStats(ids:number[],studied:ReadonlySet<number>,stable:Read
  return {covered,total:ids.length,stable:ids.filter(id=>stable.has(id)).length,score,attempts:a.length,complete:ids.length>0&&covered===ids.length&&ids.every(id=>seen.has(id)&&right.has(id))&&a.length>0&&a.filter(x=>x.correct).length*5>=a.length*4};
 }
 export function dayKey(d:Date){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-export function analytics(study:StudyEvent[],attempts:Attempt[],reviewed:ReadonlySet<number>,stable:ReadonlySet<number>,activity:StudyEvent[],legacyXP:number,now=new Date(),zone?:string){
+export function analytics(study:StudyEvent[],attempts:Attempt[],reviewed:ReadonlySet<number>,stable:ReadonlySet<number>,activity:(StudyEvent&{legacyDay?:string})[],legacyXP:number,now=new Date(),zone?:string){
  const studied=new Set([...reviewed,...study.filter(e=>e.at<=now.getTime()).map(e=>e.id)]);
  const valid=attempts.filter(a=>active.has(a.id)&&a.at<=now.getTime());
  const byEntry=new Map<number,Attempt[]>();for(const a of valid){const list=byEntry.get(a.id);if(list)list.push(a);else byEntry.set(a.id,[a]);}
  const lessons=units.flatMap(u=>u.lessons.map(l=>({...lessonStats(l.entryIds,studied,stable,l.entryIds.flatMap(id=>byEntry.get(id)??[])),id:l.id,category:u.category,unit:u.id,ar:u.ar,en:u.en})));
- const events=[...study,...activity,...valid].filter(e=>active.has(e.id)&&e.at<=now.getTime());
- const byDay=new Map<string,Set<number>>();for(const e of events){const key=dayKey(new Date(e.at));let group=byDay.get(key);if(!group){group=new Set();byDay.set(key,group);}group.add(e.id);}
- const days=Array.from({length:28},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()-27+i);const day=dayKey(d);return {day,count:byDay.get(day)?.size??0}});
+ const today=rewardDay(now,zone),byDay=new Map<string,Set<number>>();const add=(e:StudyEvent,key:string)=>{if(!active.has(e.id)||key>today)return;let group=byDay.get(key);if(!group){group=new Set();byDay.set(key,group);}group.add(e.id);};
+ for(const e of [...study,...valid])if(e.at<=now.getTime())add(e,rewardDay(new Date(e.at),zone));for(const e of activity)if(e.legacyDay||e.at<=now.getTime())add(e,e.legacyDay??rewardDay(new Date(e.at),zone));
+ const days=Array.from({length:28},(_,i)=>{const day=shiftDay(today,-27+i);return {day,count:byDay.get(day)?.size??0}});
  const week=new Set(days.slice(-7).flatMap(d=>[...(byDay.get(d.day)??[])])).size;
  const bonus=new Set(valid.filter(a=>a.correct).map(a=>a.id+':'+a.mode+':'+rewardDay(new Date(a.at),zone))).size*5;
  const completed=lessons.filter(l=>l.complete).length;

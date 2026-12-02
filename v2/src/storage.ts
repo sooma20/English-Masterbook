@@ -30,6 +30,9 @@ export class DataStore {
   }
   this.unavailable=unavailable;
  }
+ get pending(){if(this.blocked)return true;try{return !!this.store?.getItem(transactionKey);}catch{return true;}}
+ // Conservative estimate only; browser quotas vary. Never discard old histories.
+ get estimatedBytes(){let n=0;for(const [k,v] of this.snapshot)if(v!==null)n+=2*(k.length+v.length);return n;}
  private isValid(key:DataKey,raw:string){try{return validValue(key,JSON.parse(raw));}catch{return false;}}
  read<T>(key:DataKey,fallback:T):T{
   const raw=this.snapshot.get(key);
@@ -61,6 +64,7 @@ export class DataStore {
   const changed=(Object.keys(after) as DataKey[]).filter(k=>after[k]!==this.snapshot.get(k));
   if(!changed.length)return;
   for(const k of changed)this.check(store,k);
+  if(changed.length===1){const k=changed[0];try{writeRaw(store,k,after[k]??null);}catch(e){throw classify(e);}this.snapshot.set(k,after[k]??null);return;}
   const journal:Journal={version:1,before:Object.fromEntries(changed.map(k=>[k,this.snapshot.get(k)??null])),after:Object.fromEntries(changed.map(k=>[k,after[k]??null]))};
   try{store.setItem(transactionKey,JSON.stringify(journal));}catch(e){throw classify(e);}
   try{
