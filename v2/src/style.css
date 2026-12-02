@@ -177,21 +177,13 @@ progress::-moz-progress-bar{background:var(--brand)}
 /* Local learning assistant — existing semantic light/dark palette. */
 .assistant-page,.assistant-summary{min-width:0;overflow-wrap:anywhere}.assistant-summary .quick-action{margin-top:8px;justify-content:space-between}.assistant-options,.assistant-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}.assistant-options button{flex:1;min-height:44px}.assistant-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.assistant-modes button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:14px;white-space:normal;overflow-wrap:anywhere}.assistant-page button[aria-pressed=true]{color:var(--brand);background:var(--brand-soft);border-color:var(--brand)}.assistant-select{display:grid;gap:6px;margin:10px 0}.assistant-select select,.assistant-page textarea{width:100%;max-width:100%;min-width:0;font-size:16px;background:var(--surface-raised);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}.assistant-page textarea{resize:vertical}.assistant-page .primary{margin-top:10px;min-height:44px}.assistant-exchange{margin:14px 0;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}.assistant-user{background:var(--brand-soft);color:var(--ink);padding:10px;border-radius:12px;margin-inline-start:12%;white-space:pre-wrap}.assistant-user small{color:var(--brand)}.assistant-user p{margin:6px 0}.assistant-reply{margin-top:10px;padding:10px;border-radius:12px;background:var(--surface-raised);color:var(--ink)}.assistant-body{white-space:pre-wrap}.assistant-example{border-top:1px solid var(--line);padding:9px 0}.assistant-example p{margin:4px 0}.assistant-example small{color:var(--muted);display:block}.assistant-example .audio{min-height:44px}.assistant-copy{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;max-width:100%;font-family:inherit;font-size:14px;line-height:1.65;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.assistant-page .quick-action{margin:7px 0;justify-content:space-between;white-space:normal}.assistant-page .option{min-height:44px;white-space:normal;overflow-wrap:anywhere}.assistant-page .placement-passage{white-space:pre-wrap}.assistant-page .grammar-right,.assistant-page .grammar-wrong{overflow-wrap:anywhere}
 
-/* Live listening; no idle layout changes. */
-.live-audio-player{padding:12px;margin:12px 0;display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:start;min-width:0;box-shadow:var(--shadow-card)}
-.live-audio-heading{display:flex;align-items:center;gap:8px;color:var(--brand)}
-.live-audio-heading>div:first-of-type{flex:1;min-width:0;display:grid;gap:1px}.live-audio-heading strong{font-size:14px;color:var(--ink)}.live-audio-heading small{font-size:12px}
-.live-audio-player button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--surface);color:var(--brand);min-height:44px;min-width:44px;padding:8px;border-radius:12px}
-.live-audio-player .live-main{background:var(--brand-dark);color:var(--on-brand);border-color:var(--brand-dark);flex:1}
-.live-audio-player .live-icon{border:0;flex:none}.live-audio-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.live-rate{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}.live-rate select{font-size:16px;background:var(--surface);color:var(--ink);padding:5px;min-height:44px}
-.live-wave{height:30px;display:flex;gap:3px;align-items:center;flex:none;direction:ltr}.live-wave i{display:block;width:3px;height:var(--bar);border-radius:4px;background:var(--brand);opacity:.65;transform:scaleY(.45)}
-.live-wave.is-playing i{animation:live-wave .8s ease-in-out infinite alternate;animation-delay:var(--delay);opacity:1}
-@keyframes live-wave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.live-audio-transcript{background:var(--brand-soft);padding:10px;border-radius:10px;text-align:start;direction:ltr;font-size:17px;line-height:1.7;overflow-wrap:anywhere;max-height:100px;overflow:auto}
-.live-word{background:var(--brand-dark);color:var(--on-brand);border-radius:4px;padding:1px 2px;box-decoration-break:clone}.live-sentence{color:var(--brand);font-weight:700}
-.live-audio-progress{display:flex;align-items:center;gap:8px}.live-audio-progress progress{flex:1;min-width:0}
-.live-audio-dock{position:fixed;z-index:21;bottom:calc(82px + env(safe-area-inset-bottom));inset-inline:0;width:calc(100% - 20px);max-width:680px;margin:0 auto;max-height:45dvh;overflow:auto;box-shadow:0 6px 24px #19152d28}
-.app-layout.audio-dock-open{padding-bottom:calc(350px + env(safe-area-inset-bottom))}
+/* Inline audio: no fixed, modal, dock or additional player surface. */
+.inline-audio-active{background:var(--brand-dark)!important;color:var(--on-brand)!important;border-color:var(--brand-dark)!important}
+.inline-wave{display:inline-flex;align-items:center;justify-content:center;gap:2px;direction:ltr;flex:none;vertical-align:middle}
+.inline-wave i{display:block;width:2px;height:55%;background:currentColor;border-radius:3px;animation:inline-pulse .7s ease-in-out infinite alternate}
+.inline-wave i:nth-child(2){animation-delay:-.2s;height:80%}.inline-wave i:nth-child(3){animation-delay:-.4s;height:100%}.inline-wave i:nth-child(4){animation-delay:-.1s;height:70%}.inline-wave i:nth-child(5){animation-delay:-.3s;height:40%}
+@keyframes inline-pulse{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.live-word{background:var(--brand-soft);color:var(--brand);border-radius:3px;box-decoration-break:clone}
+.live-sentence{color:var(--brand)}
 .conversation-bubble.speaking{scroll-margin-top:110px;scroll-margin-bottom:120px}
-@media(prefers-reduced-motion:reduce){.live-wave.is-playing i{animation:none;transform:scaleY(.8)}}
-@media(max-height:480px){.live-audio-dock{max-height:38dvh}.live-audio-transcript{max-height:54px}}
+@media(prefers-reduced-motion:reduce){.inline-wave i{animation:none}}
