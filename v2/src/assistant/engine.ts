@@ -1,3 +1,5 @@
+import {templateRows} from './templates.ts';
+export {writingTemplates} from './templates.ts';
 import {entries} from '../data.ts';
 import {studyEntry} from '../curriculum/examples.ts';
 import {units,levels,type CEFR} from '../curriculum/catalog.ts';
@@ -25,15 +27,6 @@ const reply=(title:Pair,body:Pair,examples:Reply['examples']=[],links:Destinatio
 const norm=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/[.!?؟،,;:]+$/g,'').trim().replace(/\s+/g,' ');
 const lessonByEntry=new Map(units.flatMap(u=>u.lessons.flatMap(l=>l.entryIds.map(id=>[id,{u,l}] as const))));
 const vocab=entries.filter(e=>lessonByEntry.has(e.id));
-const templateRows=[
- {id:'support',label:pair('طلب دعم فني','Request technical support'),subject:'Support request',body:'Hi [Name],\n\nWe are experiencing an issue with [system]. Could you please help us investigate it?\n\nThe issue occurs when [details]. We can share the relevant logs if required.\n\nThank you for your support.\nBest regards,\n[Your name]',ar:'طلب الدعم الفني مع وصف النظام والمشكلة وإتاحة السجلات عند الحاجة.'},
- {id:'update',label:pair('تحديث حالة العمل','Status update'),subject:'Project status update',body:'Dear [Name],\n\nHere is the latest update on [activity].\n\nCompleted: [completed activities]\nIn progress: [current activities]\nOutstanding: [remaining items]\n\nI will share further updates as soon as they are available.\n\nBest regards,\n[Your name]',ar:'تحديث مهني يفصل الأعمال المكتملة والجارية والمتبقية.'},
- {id:'follow-up',label:pair('متابعة طلب','Follow up'),subject:'Follow-up on [request]',body:'Hi [Name],\n\nI am following up on [request]. Could you please confirm the current status and the next steps?\n\nThank you.\nBest regards,\n[Your name]',ar:'متابعة الطلب وطلب تأكيد الحالة والخطوات التالية.'},
- {id:'meeting',label:pair('تنسيق اجتماع','Arrange a meeting'),subject:'Meeting request',body:'Hi [Name],\n\nCould we arrange a meeting to discuss [topic]? Please let me know a time that works for you.\n\nBest regards,\n[Your name]',ar:'طلب اجتماع وتأكيد الوقت المناسب.'},
- {id:'resolved',label:pair('تأكيد حل المشكلة','Confirm resolution'),subject:'Issue resolution update',body:'Hi [Name],\n\nThe issue with [system] has been resolved. We have verified [checks]. We will continue to monitor the system and let you know if the issue occurs again.\n\nThank you for your support.\nBest regards,\n[Your name]',ar:'قالب لتأكيد حل مشكلة بعد التحقق؛ لا تستخدمه قبل التحقق فعلياً.'},
- {id:'delay',label:pair('إبلاغ عن تأخير','Report a delay'),subject:'Update on [activity]',body:'Dear [Name],\n\nWe are currently waiting for [dependency], which may affect the planned completion date. We will provide an updated timeline once [condition] is confirmed.\n\nBest regards,\n[Your name]',ar:'إبلاغ عن اعتمادية وتأثير محتمل على الجدول دون اختلاق موعد.'}
-];
-export const writingTemplates=templateRows.map(x=>({id:x.id,label:x.label}));
 function findText<T>(items:T[],query:string,fields:(x:T)=>string[]){const q=norm(query);if(!q)return [];return items.map(x=>({x,score:Math.max(...fields(x).map(f=>{const n=norm(f);return n===q?3:n.includes(q)?2:0;}))})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.x);}
 function correction(input:string):Reply{
  const g=grammarTopics.find(x=>norm(x.mistake.wrong)===norm(input));

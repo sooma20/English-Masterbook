@@ -1,3 +1,4 @@
+import {templateIdFromRoute} from './templates';
 import {useState} from 'react';
 import {Bot,BookOpen,MessageCircle,Mail,Languages,CheckCircle2,Target,Volume2,Trash2,Copy,ChevronLeft,Send} from 'lucide-react';
 import {assistantModes,writingTemplates,maxInput,maxHistory,quizSize,quizScore,type AssistantMode,type AssistantState,type Destination} from './engine';
@@ -6,12 +7,13 @@ import {practiceById} from './practice';
 import {grammarTopics} from '../grammar/content';
 import {conversations} from '../conversations/content';
 type Translate=(a:string,e:string)=>string;
-type Props={state:AssistantState;t:Translate;send:(mode:AssistantMode,input:string)=>boolean;start:()=>boolean;answer:(id:string,index:number,choice:number)=>boolean;discard:()=>boolean;clear:()=>boolean;open:(d:Destination)=>void;speak:(s:string)=>void};
+type Props={routeId?:string;state:AssistantState;t:Translate;send:(mode:AssistantMode,input:string)=>boolean;start:()=>boolean;answer:(id:string,index:number,choice:number)=>boolean;discard:()=>boolean;clear:()=>boolean;open:(d:Destination)=>void;speak:(s:string)=>void};
 const names:Record<AssistantMode,[string,string]>={correct:['تصحيح جملة','Correct a sentence'],word:['شرح كلمة','Explain a word'],grammar:['شرح قاعدة','Explain grammar'],writing:['المراسلات','Writing templates'],conversation:['تدريب المحادثة','Conversation coach'],analysis:['تحليل الأخطاء','Error analysis'],advice:['توصيات شخصية','Personal advice']};
 const icons={correct:CheckCircle2,word:Languages,grammar:BookOpen,writing:Mail,conversation:MessageCircle,analysis:Target,advice:Bot};
 export {AssistantSummary} from '../design/Summaries';
-export function AssistantPage({state,t,send,start,answer,discard,clear,open,speak}:Props){
- const [mode,M]=useState<AssistantMode>('correct'),[input,I]=useState(''),[view,V]=useState<'chat'|'quiz'>('chat'),[confirm,C]=useState<'history'|'quiz'|null>(null),[status,S]=useState('');
+export function AssistantPage({routeId,state,t,send,start,answer,discard,clear,open,speak}:Props){
+ const template=templateIdFromRoute(routeId);
+ const [mode,M]=useState<AssistantMode>(template?'writing':'correct'),[input,I]=useState(template),[view,V]=useState<'chat'|'quiz'>('chat'),[confirm,C]=useState<'history'|'quiz'|null>(null),[status,S]=useState('');
  const ask=(value:string)=>{if(send(mode,value)){I('');S('');}};
  const q=state.quiz,idx=q?.answers.length??0,item=q?practiceById.get(q.ids[idx]):undefined,last=state.results.at(-1);
  const options=mode==='writing'?writingTemplates.map(x=>({id:x.id,ar:x.label.ar,en:x.label.en})):mode==='grammar'?grammarTopics.map(x=>({id:x.en,ar:x.ar,en:x.en})):mode==='conversation'?conversations.map(x=>({id:x.en,ar:x.ar,en:x.en})):[];
