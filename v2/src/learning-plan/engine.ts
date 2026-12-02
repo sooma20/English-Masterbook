@@ -5,7 +5,7 @@ import type {ReviewEvent} from '../review.ts';
 import {grammarTopics,grammarById} from '../grammar/content.ts';
 import {grammarStats,type GrammarProgress} from '../grammar/progress.ts';
 import {conversations,conversationById} from '../conversations/content.ts';
-import {conversationStats,type ConversationProgress} from '../conversations/progress.ts';
+import {conversationStats,questionsFor,type ConversationProgress} from '../conversations/progress.ts';
 import {placementResult,type PlacementState} from '../placement/engine.ts';
 import {readingCorrect,type ReadingAttempt,type SkillEvidence} from '../integration/evidence.ts';
 import {skills,type Skill} from '../placement/content.ts';
@@ -54,7 +54,8 @@ export function profile(p:Preferences,e:Evidence,now:number):{level:CEFR;weak:Sk
  const base=p.level==='auto'?(result?.level??'A1'):p.level;
  const estimates=result?.rows.filter(r=>r.level!==null).slice().sort((a,b)=>levels.indexOf(a.level!)-levels.indexOf(b.level!)||(a.accuracy??0)-(b.accuracy??0))??[];
  const recent=e.attempts.filter(a=>a.at<=now&&a.at>=now-7*86400000);
- const practice=e.skillPractice?.filter(a=>a.at<=now&&a.at>=now-7*86400000)??[];
+ const currentModuleEvidence:SkillEvidence[]=[...Object.entries(e.grammar).flatMap(([id,g])=>g.answers.map((choice,i)=>({skill:'grammar' as const,correct:choice===grammarById.get(id)?.questions[i]?.answer,at:g.updatedAt}))),...Object.entries(e.conversations).flatMap(([id,c])=>(['role0','role1','quiz'] as const).flatMap(mode=>c[mode].answers.map((choice,i)=>({skill:mode==='quiz'?'reading' as const:'communication' as const,correct:choice===questionsFor(id,mode)[i]?.answer,at:c.updatedAt}))))];
+ const practice=[...(e.skillPractice??[]),...currentModuleEvidence].filter(a=>a.at<=now&&a.at>=now-7*86400000);
  const modeSkill=(m:Attempt['mode']):Skill=>m==='listening'||m==='dictation'?'listening':m==='choice'||m==='translation'?'vocabulary':m==='situation'?'communication':'grammar';
  const buckets=skills.map(skill=>({skill,rows:[...recent.filter(a=>modeSkill(a.mode)===skill),...practice.filter(a=>a.skill===skill)]}));
  const weakness:Skill|undefined=buckets.filter(b=>b.rows.length>=4&&b.rows.filter(a=>a.correct).length/b.rows.length<.6).sort((a,b)=>a.rows.filter(x=>x.correct).length/a.rows.length-b.rows.filter(x=>x.correct).length/b.rows.length).at(0)?.skill;
@@ -77,7 +78,7 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  const practiceSkill=pr.weak==='listening'?'listening':pr.weak==='communication'?'communication':pr.weak==='grammar'?'grammar':'vocabulary';
  const practicePool=pool.slice().sort((a,b)=>distance(a.unit.level,pr.skillLevel(practiceSkill))-distance(b.unit.level,pr.skillLevel(practiceSkill))||Number(desired.includes(b.unit.category))-Number(desired.includes(a.unit.category)));
  const practice=practicePool.find(x=>x.lesson.entryIds.length>=2)??practicePool[0];
- const reading=conversations.slice().sort((a,b)=>distance(a.level,pr.skillLevel('reading'))-distance(b.level,pr.skillLevel('reading'))||Number((e.reading??[]).some(x=>x.id===a.id&&readingCorrect(x)))-Number((e.reading??[]).some(x=>x.id===b.id&&readingCorrect(x))))[0];
+ const reading=conversations.slice().sort((a,b)=>Number((e.reading??[]).some(x=>x.id===a.id&&x.at<=now&&readingCorrect(x)))-Number((e.reading??[]).some(x=>x.id===b.id&&x.at<=now&&readingCorrect(x)))||distance(a.level,pr.skillLevel('reading'))-distance(b.level,pr.skillLevel('reading')))[0];
  const candidates:Task[]=[task('vocabulary',v.lesson.id,targetWords.length,targetWords)];
  if(reviewIds.length)candidates.unshift(task('review','review',reviewIds.length,reviewIds));
  if(g)candidates.push(task('grammar',g.id,1));

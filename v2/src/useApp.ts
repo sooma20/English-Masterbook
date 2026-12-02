@@ -62,7 +62,7 @@ export function useApp(){
  const studied=lesson?studyEntry(lesson.entryIds[position]):undefined;
  const scopedIds=useMemo(()=>lesson?lesson.entryIds:pool(scope).map(e=>e.id),[lesson,scope]);
  const plan=useMemo(()=>queue(scopedIds,cards,now,10-newToday),[scopedIds,cards,now,newToday]),m=useMemo(()=>metrics(legacy,reviews,new Date(now)),[legacy,reviews,now]);
- const vocabularyStats=useMemo(()=>analytics(study,attempts,new Set(cards.keys()),new Set(ids.filter(id=>level(cards.get(id))==='established')),[...reviews,...legacy.map(e=>({id:e.id,at:new Date(e.day+'T00:00:00').getTime()}))],m.xp,new Date(now)),[study,attempts,cards,reviews,legacy,m.xp,now]);
+ const vocabularyStats=useMemo(()=>analytics(study,attempts,new Set(activeEntries.filter(e=>cards.has(e.id)).map(e=>e.id)),new Set(activeEntries.filter(e=>level(cards.get(e.id))==='established').map(e=>e.id)),[...reviews,...legacy.map(e=>({id:e.id,at:new Date(e.day+'T00:00:00').getTime()}))],m.xp,new Date(now)),[study,attempts,cards,reviews,legacy,m.xp,now]);
  const established=activeEntries.map(e=>e.id).filter(id=>level(cards.get(id))==='established').length;
  const current=active===null?undefined:byId.get(active);
 
