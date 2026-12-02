@@ -34,7 +34,7 @@ test('visual comparison to immutable v2.5.5 baseline for navigation and Learning
    for(const c of [old,next])await c.addInitScript(({lang,theme})=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(theme));}},{lang,theme});
    const a=await old.newPage(),b=await next.newPage();
    await a.goto('/#/learn');await b.goto('/#/learn');
-   for(const [p,version] of [[a,'v2.5.5'],[b,'v2.5.8']]){
+   for(const [p,version] of [[a,'v2.5.5'],[b,'v2.5.9']]){
     await expect(p.locator('.ui-feature-grid')).toBeVisible();await expect(p.locator('html')).toHaveAttribute('data-theme',theme);await expect(p.locator('html')).toHaveAttribute('lang',lang);await expect(p.locator('.app-nav button[aria-current=page]')).toHaveText(lang==='ar'?'تعلّم':'Learn');await expect(p.locator('.brand-copy small')).toHaveText(version);
     await p.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
    }

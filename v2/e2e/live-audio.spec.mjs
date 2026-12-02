@@ -8,20 +8,31 @@ test.beforeEach(async({context})=>{await context.addInitScript(()=>{
  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak(u){current=u;u.onstart?.();},cancel(){const old=current;current=null;old?.onerror?.({error:'canceled'});},pause(){},resume(){}}});
  window.__audioTest={boundary(i,n){current?.onboundary?.({name:'word',charIndex:i,charLength:n});},end(){const u=current;current=null;u?.onend?.();},text(){return current?.text??'';},fail(){const u=current;current=null;u?.onerror?.({error:'synthesis-failed'});}};
 });});
-test('live player responds to speech callbacks, pauses, resumes, replays and stops on navigation',async({page})=>{
+const noPanel=async page=>{await expect(page.locator('.live-audio-player,.live-audio-dock,.audio-dock-open,[data-testid="audio-transcript"]')).toHaveCount(0);await expect(page.getByRole('region',{name:'Live listening player'})).toHaveCount(0);};
+test('inline audio stays on its original button, highlights text, pauses, resumes, replays and stops on navigation',async({page})=>{
  await page.goto('/#/lesson?lesson=verbs-0-1');await expect(page.locator('#page-title')).toHaveText('Study lesson');
- await page.getByRole('button',{name:'Listen',exact:true}).click();const player=page.getByRole('region',{name:'Live listening player'});await expect(player).toBeVisible();await expect(player.getByRole('status')).toHaveText('Playing');
- await page.evaluate(()=>window.__audioTest.boundary(0,5));await expect(player.locator('mark')).toHaveText('Check');
- await player.getByRole('button',{name:'Pause',exact:true}).click();await expect(player.getByRole('status')).toHaveText('Paused');
- await player.getByRole('button',{name:'Resume',exact:true}).click();await expect(player.getByRole('status')).toHaveText('Playing');
- await page.evaluate(()=>window.__audioTest.end());await expect(player.getByRole('status')).toHaveText('Listening complete');
- await player.getByRole('combobox',{name:'Playback speed'}).selectOption('0.7');await expect(player.getByRole('status')).toHaveText('Playing');
- await page.getByRole('button',{name:'Home',exact:true}).first().click();await expect(player).toHaveCount(0);expect(await page.evaluate(()=>window.__audioTest.text())).toBe('');
+ const btn=page.locator('.lesson-card > button.audio');await expect(btn).toHaveText('Listen');await btn.click();
+ await expect(btn).toHaveAttribute('data-audio-phase','playing');await expect(btn).toHaveText('Playing');await noPanel(page);
+ await page.evaluate(()=>window.__audioTest.boundary(0,5));await expect(page.locator('.lesson-card h2 mark')).toHaveText('Check');
+ await btn.click();await expect(btn).toHaveAttribute('data-audio-phase','paused');await expect(btn).toHaveText('Resume');
+ await btn.click();await expect(btn).toHaveAttribute('data-audio-phase','playing');
+ await page.evaluate(()=>window.__audioTest.end());await expect(btn).toHaveText('Listen');await expect(page.locator('.lesson-card h2 mark')).toHaveCount(0);
+ await btn.click();await expect(btn).toHaveAttribute('data-audio-phase','playing');
+ await page.getByRole('button',{name:'Home',exact:true}).first().click();await expect(page.locator('#page-title')).toHaveText('Your English journey');await noPanel(page);expect(await page.evaluate(()=>window.__audioTest.text())).toBe('');
 });
-test('dictation player never exposes spoken answer in transcript or accessibility labels',async({page})=>{
+test('dictation inline button does not reveal spoken answer or add a player',async({page})=>{
  await page.goto('/#/exercise?lesson=verbs-0-1&mode=dictation');await expect(page.locator('#page-title')).toHaveText('Interactive exercises');
- await page.getByRole('button',{name:'Listen',exact:true}).click();const player=page.getByRole('region',{name:'Live listening player'});await expect(player).toBeVisible();
+ const btn=page.locator('.exercise-card button.audio');await btn.click();await expect(btn).toHaveAttribute('data-audio-phase','playing');
  const spoken=await page.evaluate(()=>window.__audioTest.text());expect(spoken.length).toBeGreaterThan(0);
- await page.evaluate(()=>window.__audioTest.boundary(0,5));await expect(player.getByTestId('audio-transcript')).toHaveCount(0);await expect(player.locator('mark')).toHaveCount(0);await expect(player.getByRole('combobox')).toHaveCount(0);
- await page.getByRole('button',{name:'Next question',exact:true}).click();await expect(player).toHaveCount(0);expect(await page.evaluate(()=>window.__audioTest.text())).toBe('');
+ await page.evaluate(()=>window.__audioTest.boundary(0,5));await noPanel(page);await expect(page.locator('mark')).toHaveCount(0);await expect(btn).toHaveAttribute('aria-label','Pause');await expect(btn).toHaveText('Playing');
+ await page.getByRole('button',{name:'Next question',exact:true}).click();await expect(page.locator('[data-audio-phase="playing"]')).toHaveCount(0);expect(await page.evaluate(()=>window.__audioTest.text())).toBe('');
+});
+test('conversation uses original dialogue and line buttons without a separate player',async({page})=>{
+ await page.goto('/#/conversations?lesson=coffee');await expect(page.locator('#page-title')).toHaveText('English conversations');
+ const dialogue=page.getByRole('button',{name:'Play dialogue',exact:true});await dialogue.click();
+ await expect(page.locator('[data-dialogue-line="0"]')).toHaveClass(/speaking/);await noPanel(page);
+ await page.evaluate(()=>window.__audioTest.end());await expect(page.locator('[data-dialogue-line="1"]')).toHaveClass(/speaking/);
+ const line=page.getByRole('button',{name:'Listen to line 2',exact:true});await line.click();await expect(page.locator('[data-dialogue-line="1"] button.audio')).toHaveAttribute('data-audio-phase','playing');
+ await expect(page.locator('[data-audio-phase="playing"]')).toHaveCount(1);await noPanel(page);
+ await page.evaluate(()=>window.__audioTest.end());await expect(page.locator('[data-audio-phase="playing"]')).toHaveCount(0);
 });
