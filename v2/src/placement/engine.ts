@@ -5,7 +5,7 @@ export const placementKey='em-placement-v1';
 export const bankVersion=2 as const;
 export const perSkill=6,totalQuestions=perSkill*skills.length,historyLimit=30;
 export type Response={id:string;choice:number|null};
-export type Session={bank:BankVersion;seed:number;startedAt:number;answers:Response[]};
+export type Session={bank:BankVersion;seed:number;startedAt:number;answers:Response[];answeredAt?:(number|null)[]};
 export type Result=Session&{finishedAt:number};
 export type PlacementState={session:Session|null;history:Result[]};
 export const emptyPlacement=():PlacementState=>({session:null,history:[]});
@@ -23,11 +23,12 @@ export function nextQuestion(session:Session):PlacementQuestion|undefined{
  const available=(buckets.get(session.bank)?.get(skill)??[]).filter(q=>!seen.has(q.id));
  return available.sort((a,b)=>Math.abs(difficulty(a)-target)-Math.abs(difficulty(b)-target)||hash(a.id,session.seed)-hash(b.id,session.seed)||a.id.localeCompare(b.id))[0];
 }
-export function newSession(seed:number,startedAt=Date.now(),bank:BankVersion=bankVersion):Session{return {bank,seed:seed>>>0,startedAt,answers:[]};}
+export function newSession(seed:number,startedAt=Date.now(),bank:BankVersion=bankVersion):Session{return {bank,seed:seed>>>0,startedAt,answers:[],answeredAt:[]};}
 const timestamp=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=MAX_STORED_TIME;
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 function validSession(raw:unknown,finished:boolean):raw is Session{
  if(!object(raw)||(raw.bank!==1&&raw.bank!==2)||typeof raw.seed!=='number'||!Number.isInteger(raw.seed)||raw.seed<0||raw.seed>0xffffffff||!timestamp(raw.startedAt)||!Array.isArray(raw.answers)||raw.answers.length>(finished?totalQuestions:totalQuestions-1)||(finished&&raw.answers.length!==totalQuestions))return false;
+ if(raw.answeredAt!==undefined&&(!Array.isArray(raw.answeredAt)||raw.answeredAt.length!==raw.answers.length||!raw.answeredAt.every(a=>a===null||timestamp(a))))return false;
  const replay=newSession(raw.seed,raw.startedAt,raw.bank);
  for(const a of raw.answers){const q=nextQuestion(replay);if(!object(a)||!q||a.id!==q.id||!(a.choice===null?q.skill==='listening':typeof a.choice==='number'&&Number.isInteger(a.choice)&&a.choice>=0&&a.choice<q.options.length))return false;replay.answers.push({id:q.id,choice:a.choice as number|null});}
  return true;
@@ -45,7 +46,7 @@ export function changePlacement(state:PlacementState,action:PlacementAction,now=
  if(action.type==='discard')return state.session?{...state,session:null}:state;
  const s=state.session;if(!s||action.expected!==s.answers.length)return state;
  const q=nextQuestion(s);if(!q||q.id!==action.id||!(action.choice===null?q.skill==='listening':Number.isInteger(action.choice)&&action.choice>=0&&action.choice<q.options.length))return state;
- const updated={...s,answers:[...s.answers,{id:q.id,choice:action.choice}]};
+ const updated={...s,answers:[...s.answers,{id:q.id,choice:action.choice}],answeredAt:[...(s.answeredAt??s.answers.map(()=>null)),now]};
  if(updated.answers.length<totalQuestions)return {...state,session:updated};
  const last=state.history.at(-1)?.finishedAt??0;
  return {session:null,history:[...state.history,{...updated,finishedAt:Math.max(now,s.startedAt,last)}].slice(-historyLimit)};

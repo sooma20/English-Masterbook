@@ -13,6 +13,7 @@ export function cardsFrom(log:ReviewEvent[],now=Infinity):Map<number,Card>{
  for(const e of log){if(e.at>now)continue;const nowDate=new Date(e.at);const card=cards.get(e.id)??createEmptyCard(nowDate);if(!card)throw new Error('FSRS failed to initialize a review card');cards.set(e.id,scheduler.next(card,nowDate,e.grade).card)}
  return cards;
 }
+export function appendCard(cards:Map<number,Card>,event:ReviewEvent){const next=new Map(cards),date=new Date(event.at);const card=next.get(event.id)??createEmptyCard(date);next.set(event.id,scheduler.next(card,date,event.grade).card);return next;}
 export function queue(ids:number[],cards:Map<number,Card>,now:number,newLimit=10){
  ids=[...new Set(ids)];
  const due=ids.filter(id=>cards.has(id)&&cards.get(id)!.due.getTime()<=now).sort((a,b)=>cards.get(a)!.due.getTime()-cards.get(b)!.due.getTime());

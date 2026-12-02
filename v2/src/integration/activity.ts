@@ -29,23 +29,24 @@ export function recordDay(s:ActivityState,kind:ActivityKind,id:string,at:number,
 export function addReading(s:ActivityState,a:ReadingAttempt,zone?:string){if(!validReading(a)||s.reading.some(x=>x.id===a.id&&x.choice===a.choice&&x.at===a.at))return s;return recordDay({...s,reading:[...s.reading,a]},'reading',a.id,a.at,readingCorrect(a),zone);}
 export function projectActivity(s:ActivityState,e:Evidence,assistant:AssistantState,plan:LearningPlanState,now:number,zone?:string){
  const rows:Activity[]=[];const add=(kind:ActivityKind,id:string,at:number|undefined,done=false)=>{if(at!==undefined&&Number.isFinite(at)&&at>=0&&at<=now)rows.push({kind,id,day:rewardDay(new Date(at),zone),done});};
- for(const [id,g] of Object.entries(e.grammar)){if(g.studied)add('grammar',id,g.updatedAt);add('grammar',id,g.completedAt,true);}
- for(const [id,c] of Object.entries(e.conversations)){if(c.studied)add('conversation',id,c.updatedAt);add('conversation',id,c.completedAt,true);}
- for(const q of e.placement.history){add('placement','placement',q.startedAt);add('placement','placement',q.finishedAt,true);}
- if(e.placement.session?.answers.some(a=>a.choice!==null))add('placement','placement',e.placement.session.startedAt);
+ for(const [id,g] of Object.entries(e.grammar)){if(g.studied)add('grammar',id,g.studyAt??(g.answeredAt===undefined?g.updatedAt:undefined));for(const at of g.answeredAt??[])if(at!==null)add('grammar',id,at);add('grammar',id,g.completedAt,true);}
+ for(const [id,c] of Object.entries(e.conversations)){if(c.studied)add('conversation',id,c.studyAt??((['role0','role1','quiz'] as const).every(m=>c[m].answeredAt===undefined)?c.updatedAt:undefined));for(const m of ['role0','role1','quiz'] as const)for(const at of c[m].answeredAt??[])if(at!==null)add('conversation',id,at);add('conversation',id,c.completedAt,true);}
+ for(const q of [...e.placement.history,...(e.placement.session?[e.placement.session]:[])]){if(q.answeredAt){for(const [i,at] of q.answeredAt.entries())if(at!==null&&q.answers[i]?.choice!==null)add('placement','placement',at);}else if(q.answers.some(a=>a.choice!==null))add('placement','placement',q.startedAt);}
+ for(const q of e.placement.history)add('placement','placement',q.finishedAt,true);
  for(const q of assistant.results){for(const at of q.answeredAt??[q.at])add('assistant','assistant',at);add('assistant','assistant',q.finishedAt??q.at,quizScore(q)>=4);}
  if(assistant.quiz?.answers.length)for(const at of assistant.quiz.answeredAt??[assistant.quiz.at])add('assistant','assistant',at);
  for(const a of s.reading)add('reading',a.id,a.at,readingCorrect(a));
- for(const d of plan.days){const p=dailyProgress(d,e,now);if(d.from<=now&&p.total>0&&p.completed===p.total)rows.push({kind:'plan',id:'plan',day:d.day,done:true});}
+ const completedPlans=new Set(s.events.filter(x=>x.kind==='plan'&&x.done).map(x=>x.day));
+ for(const d of plan.days){if(completedPlans.has(d.day)||d.from>now)continue;const p=dailyProgress(d,e,now);if(d.from<=now&&p.total>0&&p.completed===p.total)rows.push({kind:'plan',id:'plan',day:d.day,done:true});}
  return mergeActivity(s,rows);
 }
 export type TimelineKind=ActivityKind|'study'|'review'|'exercise'|'quiz';
-export function activityTimeline(s:ActivityState,e:Evidence,legacy:LegacyEvent[],now:number){
- const today=dayKey(new Date(now)),groups=new Map<string,{day:string;kind:TimelineKind;count:number;completed:number}>();
+export function activityTimeline(s:ActivityState,e:Evidence,legacy:LegacyEvent[],now:number,zone?:string){
+ const today=rewardDay(new Date(now),zone),groups=new Map<string,{day:string;kind:TimelineKind;count:number;completed:number}>();
  const add=(day:string,kind:TimelineKind,completed=false)=>{if(day>today)return;const k=day+':'+kind,g=groups.get(k)??{day,kind,count:0,completed:0};g.count++;g.completed+=Number(completed);groups.set(k,g);};
- for(const a of e.study)if(a.at<=now)add(dayKey(new Date(a.at)),'study');
- for(const a of e.reviews)if(a.at<=now)add(dayKey(new Date(a.at)),'review');
- for(const a of e.attempts)if(a.at<=now)add(dayKey(new Date(a.at)),'exercise',a.correct);
+ for(const a of e.study)if(a.at<=now)add(rewardDay(new Date(a.at),zone),'study');
+ for(const a of e.reviews)if(a.at<=now)add(rewardDay(new Date(a.at),zone),'review');
+ for(const a of e.attempts)if(a.at<=now)add(rewardDay(new Date(a.at),zone),'exercise',a.correct);
  for(const a of legacy)add(a.day,a.kind==='card'?'review':'quiz',a.correct);
  for(const a of s.events)add(a.day,a.kind,a.done);
  return [...groups.values()].sort((a,b)=>b.day.localeCompare(a.day)||a.kind.localeCompare(b.kind));
@@ -60,5 +61,5 @@ export function integratedStats(s:ActivityState,e:Evidence,legacy:LegacyEvent[],
  const studied=new Set(e.study.filter(x=>x.at<=now&&active.has(x.id)).map(x=>x.id));
  const breakdown={legacy:oldXP,study:studied.size*2,grammar:grammar.size*25,conversation:conversation.size*30,placement:done('placement').length?15:0,assistant:new Set(done('assistant').map(x=>x.day)).size*20,plan:new Set(done('plan').map(x=>x.day)).size*30,reading:readings.size*10};
  const xp=Object.values(breakdown).reduce((a,b)=>a+b,0);
- return {xp,level:1+Math.floor(xp/100),streak:streak([...days],date),days,breakdown,grammar:grammar.size,conversation:conversation.size,reading:readings.size,assistantDays:new Set(done('assistant').map(x=>x.day)).size,planDays:new Set(done('plan').map(x=>x.day)).size,placement:done('placement').length>0,events:events.slice().sort((a,b)=>b.day.localeCompare(a.day)),timeline:activityTimeline(s,e,legacy,now)};
+ return {xp,level:1+Math.floor(xp/100),streak:streak([...days],date),days,breakdown,grammar:grammar.size,conversation:conversation.size,reading:readings.size,assistantDays:new Set(done('assistant').map(x=>x.day)).size,planDays:new Set(done('plan').map(x=>x.day)).size,placement:done('placement').length>0,events:events.slice().sort((a,b)=>b.day.localeCompare(a.day)),timeline:activityTimeline(s,e,legacy,now,zone)};
 }

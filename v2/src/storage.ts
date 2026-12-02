@@ -22,7 +22,7 @@ export class DataStore {
   let unavailable=!store;
   if(store){try{const pending=readJournal(store);if(pending){if(writable)rollback(store,pending);else this.blocked=true;}}catch{this.blocked=true;}}
   for(const key of keys){
-   try{const pending=this.blocked&&store?readJournal(store):null;const raw=pending&&Object.prototype.hasOwnProperty.call(pending.before,key)?pending.before[key]??null:store?.getItem(key)??null;this.snapshot.set(key,raw);
+   try{let pending:Journal|null=null;if(this.blocked&&store){try{pending=readJournal(store);}catch{/* retain actual raw data for diagnostic export */}}const raw=pending&&Object.prototype.hasOwnProperty.call(pending.before,key)?pending.before[key]??null:store?.getItem(key)??null;this.snapshot.set(key,raw);
     if(raw!==null&&!this.isValid(key,raw))this.invalidKeys.push(key);
    }catch{unavailable=true;this.snapshot.set(key,null);}
   }
@@ -38,7 +38,7 @@ export class DataStore {
  private check(store:Store,key:DataKey){if(store.getItem(key)!==this.snapshot.get(key))throw new StorageProblem('conflict');}
  write(key:DataKey,value:unknown){
   const store=this.requireWriter();
-  if(this.invalidKeys.includes(key)||!validValue(key,value))throw new StorageProblem('invalid');
+  if(!keys.includes(key)||this.invalidKeys.includes(key)||!validValue(key,value))throw new StorageProblem('invalid');
   this.check(store,key);
   const raw=JSON.stringify(value);
   try{store.setItem(key,raw);}catch(e){throw classify(e);}
