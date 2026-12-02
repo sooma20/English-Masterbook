@@ -1,4 +1,8 @@
-import {activityKey,validActivity} from './integration/activity.ts';
+import {calendarKey,validZone,MAX_STORED_TIME} from './calendar.ts';
+import {grammarStats,type GrammarProgress} from './grammar/progress.ts';
+import {conversationStats,type ConversationProgress} from './conversations/progress.ts';
+import {readingCorrect} from './integration/evidence.ts';
+import {activityKey,validActivity,type ActivityState} from './integration/activity.ts';
 import {assistantKey,validAssistant} from './assistant/engine.ts';
 import {learningPlanKey,validLearningPlan} from './learning-plan/engine.ts';
 import {placementKey,validPlacement} from './placement/engine.ts';
@@ -10,16 +14,17 @@ import {units} from './curriculum/catalog.ts';
 import {validReviews,cardsFrom} from './review.ts';
 import {validAttempts} from './exercises/engine.ts';
 import {validStudy,validGoals} from './curriculum/progress.ts';
-export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey,conversationKey,placementKey,learningPlanKey,assistantKey,activityKey] as const;
+export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey,conversationKey,placementKey,learningPlanKey,assistantKey,activityKey,calendarKey] as const;
 type Key=typeof keys[number];
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export type Backup={format:'english-masterbook';schema:1;createdAt:string;data:Partial<Record<Key,unknown>>};
 const ids=new Set(entries.map(e=>e.id)),lessons=new Map(units.flatMap(u=>u.lessons.map(l=>[l.id,l.entryIds] as const)));
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
-const timestamp=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=Date.now()+86400000;
+const timestamp=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=MAX_STORED_TIME;
 function day(v:unknown){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v;}
 export function validValue(k:Key,v:unknown):boolean{
  switch(k){
+ case 'em-calendar-zone-v1':return validZone(v);
  case 'masterbook-known':return object(v)&&Object.entries(v).every(([id,b])=>String(Number(id))===id&&ids.has(Number(id))&&typeof b==='boolean');
  case 'em-events-v2':return Array.isArray(v)&&v.every(e=>object(e)&&ids.has(e.id as number)&&day(e.day)&&typeof e.correct==='boolean'&&(e.kind==='card'||e.kind==='quiz'));
  case 'em-reviews-v1':return Array.isArray(v)&&validReviews(v).length===v.length&&v.every(e=>ids.has(e.id)&&timestamp(e.at));
@@ -58,3 +63,6 @@ export function restoreBackup(store:Store,raw:unknown){
  try{for(const k of keys){if(Object.prototype.hasOwnProperty.call(backup.data,k))store.setItem(k,JSON.stringify(backup.data[k]));else store.removeItem(k);}}
  catch(e){let failed=false;for(const [k,v] of previous){try{if(v===null)store.removeItem(k);else store.setItem(k,v);}catch{failed=true;}}if(failed)throw Error('Restore and rollback failed');throw e;}
 }
+
+// Missing corroboration is diagnostic, not a reason to erase historical awards.
+export function backupConsistencyWarnings(backup:Backup){const a=backup.data[activityKey] as ActivityState|undefined;if(!a)return [];const grammar=new Set(grammarStats((backup.data[grammarKey]??{}) as GrammarProgress).rows.filter(r=>r.complete).map(r=>r.id)),conversation=new Set(conversationStats((backup.data[conversationKey]??{}) as ConversationProgress).rows.filter(r=>r.complete).map(r=>r.id)),reading=new Set(a.reading.filter(readingCorrect).map(r=>r.id));return [...new Set(a.events.filter(e=>e.done&&(e.kind==='grammar'&&!grammar.has(e.id)||e.kind==='conversation'&&!conversation.has(e.id)||e.kind==='reading'&&!reading.has(e.id))).map(e=>e.kind+':'+e.id))];}

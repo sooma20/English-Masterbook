@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {Script} from 'node:vm';
@@ -10,4 +11,4 @@ assert.ok(files.includes('index.html'));assert.ok(files.includes('manifest.webma
 for(const f of files)assert.ok((await stat('dist/'+f)).size>0,f);
 for(const n of [180,192,512]){const p='icons/icon-'+n+'.png',b=await readFile('dist/'+p);assert.ok(files.includes(p));assert.equal(b.readUInt32BE(16),n);assert.equal(b.readUInt32BE(20),n);}
 for(const i of manifest.icons)assert.ok(files.includes(i.src.replace(/^\.\//,'')));
-assert.doesNotMatch(worker,/__BUILD_ID__|__PRECACHE__/);new Script(worker);console.log('PWA production validation passed');
+const digestMatch=worker.match(/const DIGESTS=(\{[^\n]+\});/);assert.ok(digestMatch);const digests=JSON.parse(digestMatch[1]);assert.deepEqual(Object.keys(digests).sort(),files.slice().sort());for(const f of files)assert.equal(digests[f],createHash('sha256').update(await readFile('dist/'+f)).digest('hex'));assert.doesNotMatch(worker,/__BUILD_ID__|__PRECACHE__|__DIGESTS__/);new Script(worker);console.log('PWA production validation passed');

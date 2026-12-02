@@ -1,3 +1,4 @@
+import {MAX_STORED_TIME} from '../calendar.ts';
 import {templateRows} from './templates.ts';
 export {writingTemplates} from './templates.ts';
 import {entries} from '../data.ts';
@@ -84,7 +85,7 @@ export function quizScore(q:Quiz){return q.answers.filter((a,i)=>a===practiceByI
 const obj=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const str=(x:unknown,n:number):x is string=>typeof x==='string'&&x.length<=n&&x.trim().length>0;
 const validPair=(x:unknown):x is Pair=>obj(x)&&str(x.ar,6000)&&str(x.en,6000);
-const time=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=Date.now()+86400000;
+const time=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=MAX_STORED_TIME;
 function validLink(x:unknown){if(!obj(x)||!str(x.tab,40)||typeof x.scope!=='string'||typeof x.id!=='string'||!validPair(x.label))return false;const r=normalizeRoute(x.tab,x.scope,x.id);return r.tab===x.tab&&r.scope===x.scope&&r.lessonId===x.id;}
 function validReply(x:unknown){return obj(x)&&validPair(x.title)&&validPair(x.body)&&Array.isArray(x.examples)&&x.examples.length<=10&&x.examples.every(validPair)&&Array.isArray(x.links)&&x.links.length<=6&&x.links.every(validLink)&&(x.copy===undefined||str(x.copy,6000));}
 function validQuiz(x:unknown,finished:boolean):x is Quiz{if(!obj(x)||!time(x.at)||!Array.isArray(x.ids)||x.ids.length!==quizSize||new Set(x.ids).size!==quizSize||!x.ids.every(id=>typeof id==='string'&&practiceById.has(id))||!Array.isArray(x.answers)||x.answers.length>(finished?quizSize:quizSize-1)||(finished&&x.answers.length!==quizSize))return false;if(x.answeredAt!==undefined&&(!Array.isArray(x.answeredAt)||x.answeredAt.length!==x.answers.length||!x.answeredAt.every((a,i,all)=>time(a)&&a>=(x.at as number)&&(i===0||a>=all[i-1]))))return false;if(x.finishedAt!==undefined&&(!finished||!time(x.finishedAt)||x.finishedAt<(x.at as number)||(Array.isArray(x.answeredAt)&&x.finishedAt<(x.answeredAt.at(-1)??0))))return false;const ids=x.ids as string[];return x.answers.every((a,i)=>Number.isInteger(a)&&a>=0&&a<practiceById.get(ids[i])!.options.length);}

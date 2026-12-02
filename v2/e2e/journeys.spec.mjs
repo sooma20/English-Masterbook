@@ -40,7 +40,7 @@ test('placement resume and completion, adaptive plan, local assistant',async({pa
  const step=async()=>{const skip=button(page,'Cannot listen — skip item');if(await skip.isVisible())await skip.click();else{await page.locator('.placement-question .option').first().click();await button(page,'Confirm and continue').click();}};
  for(let i=0;i<3;i++){await expect(page.locator('.placement-heading b')).toHaveText((i+1)+'/30');await step();}
  await page.reload();await expect(page.locator('.placement-heading b')).toHaveText('4/30');for(let i=3;i<30;i++){await expect(page.locator('.placement-heading b')).toHaveText((i+1)+'/30');await step();}
- await expect(page.locator('.placement-result')).toContainText('Question bank v2');await expect.poll(async()=> (await data(page,'em-placement-v1'))?.history?.length).toBe(1);
+ await expect(page.locator('.placement-result')).toContainText('Question bank v3');await expect.poll(async()=> (await data(page,'em-placement-v1'))?.history?.length).toBe(1);
  await open(page,'learning-plan','My learning plan');if(await button(page,'Edit').isVisible())await button(page,'Edit').click();await button(page,'10 min').click();await page.getByRole('group',{name:'Study days'}).getByRole('button',{name:'7',exact:true}).click();await button(page,'Activate plan').click();await expect(page.locator('.lp-task').first()).toBeVisible();await expect.poll(async()=> (await data(page,'em-learning-plan-v1'))?.enabled).toBe(true);await page.locator('.lp-task button').first().click();await expect(page).not.toHaveURL(/#\/learning-plan$/);
  await open(page,'assistant','Learning assistant');await page.getByRole('textbox',{name:'Request text'}).fill('She have finished.');await button(page,'Show answer').click();await expect(page.locator('.assistant-copy')).toHaveText('She has finished.');
  await page.getByRole('button',{name:'Personalized quiz',exact:true}).click();await button(page,'Start personalized quiz').click();for(let i=0;i<5;i++){await expect.poll(async()=> (await data(page,'em-assistant-v1'))?.quiz?.answers.length).toBe(i);await page.locator('.assistant-page .option').first().click();}await expect(page.getByText(/Latest result:/)).toBeVisible();await expect.poll(async()=> (await data(page,'em-assistant-v1'))?.results.length).toBe(1);
@@ -62,6 +62,7 @@ test('production offline cold lazy routes, persisted data and local text safety'
   await open(page,'settings','Settings',base);await writer(page);await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const cached=await page.evaluate(async()=>{const names=await caches.keys();const out=[];for(const n of names.filter(n=>n.startsWith('english-masterbook-pwa-')))out.push(...(await (await caches.open(n)).keys()).map(r=>r.url));return out;});
   expect(cached.some(url=>/AssistantPage-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>url.endsWith('/index.html'))).toBe(true);
+  await page.evaluate(async()=>{for(const n of (await caches.keys()).filter(n=>n.startsWith('english-masterbook-pwa-'))){const c=await caches.open(n),target=(await c.keys()).find(r=>/AssistantPage-.*\.js$/.test(r.url));if(target)await c.delete(target);}window.dispatchEvent(new Event('online'));});await expect(page.getByText('Offline storage is not ready yet. Open the app while online.',{exact:true})).toBeVisible();await button(page,'Repair offline files').click();await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();
   // WebKit setOffline can reject requests before the SW sees them (Playwright #42775).
   // Stop the actual isolated origin in BOTH browsers; the server sets no-store.
   await server.stop();await expect(fetch(base,{signal:AbortSignal.timeout(3000)})).rejects.toThrow();
@@ -86,4 +87,21 @@ test('service worker upgrade requires consent and preserves saved data on projec
 });
 test('production CSP and startup timing on a clean browser',async({page},testInfo)=>{
  const start=Date.now();await open(page,'home','Your English journey');const elapsed=Date.now()-start;expect(elapsed).toBeLessThan(15000);const meta=await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');expect(meta).toContain("script-src 'self'");expect(meta).toContain("object-src 'none'");const perf=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {domContentLoaded:n?.domContentLoadedEventEnd,load:n?.loadEventEnd,viewport:innerWidth,resources:performance.getEntriesByType('resource').length};});await testInfo.attach('startup-measurement',{body:JSON.stringify({elapsed,...perf},null,2),contentType:'application/json'});
+});
+
+test('five simultaneous windows cannot overwrite the writer or export a stale backup',async({context,page})=>{await open(page,'lesson?lesson=verbs-0-1','Study lesson');await writer(page);const readers=await Promise.all(Array.from({length:4},()=>context.newPage()));for(const p of readers){await open(p,'lesson?lesson=verbs-0-1','Study lesson');await expect(p.getByText(/Read-only window:/)).toBeVisible();}await button(page,'Save').click();for(const p of readers){await button(p,'Save').click();await open(p,'backup','Data protection');await button(p,'Download JSON backup').click();await expect(p.getByText(/Could not export data/)).toBeVisible();await p.close();}await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});});
+
+test('grammar learning and activity roll back together after injected storage failure',async({page})=>{
+ await open(page,'grammar?lesson=be','English grammar');await writer(page);
+ const keys=['em-grammar-v1','em-learning-activity-v1'];
+ const before=await page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),keys);
+ await page.evaluate(()=>{const original=Storage.prototype.setItem;let failed=false;Storage.prototype.setItem=function(key,value){if(!failed&&key==='em-learning-activity-v1'){failed=true;throw new DOMException('Injected quota failure','QuotaExceededError');}return original.call(this,key,value);};});
+ await button(page,'Studied — start practice').click();
+ await expect.poll(()=>page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),keys)).toEqual(before);
+ await expect.poll(()=>data(page,'em-pending-transaction-v1')).toBeNull();
+ await page.reload();await writer(page);
+ await expect.poll(()=>page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),keys)).toEqual(before);
+ await button(page,'Studied — start practice').click();
+ await expect.poll(async()=> (await data(page,'em-grammar-v1'))?.be?.studied).toBe(true);
+ await expect.poll(async()=> (await data(page,'em-learning-activity-v1'))?.events?.some(e=>e.kind==='grammar'&&e.id==='be')).toBe(true);
 });

@@ -1,3 +1,4 @@
+import {MAX_STORED_TIME} from '../calendar.ts';
 import {units,levels,type CEFR} from '../curriculum/catalog.ts';
 import {dayKey,lessonStats,type StudyEvent} from '../curriculum/progress.ts';
 import type {Attempt} from '../exercises/engine.ts';
@@ -25,7 +26,7 @@ const lessonById=new Map(lessons.map(x=>[x.lesson.id,x]));
 const active=new Set(lessons.flatMap(x=>x.lesson.entryIds));
 const object=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min:number,max:number)=>typeof x==='number'&&Number.isInteger(x)&&x>=min&&x<=max;
-const timestamp=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=Date.now()+86400000*2;
+const timestamp=(x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=MAX_STORED_TIME;
 export function validPreferences(x:unknown):x is Preferences{
  return object(x)&&durations.some(n=>n===x.minutes)&&frequencies.some(n=>n===x.days)&&focuses.some(f=>f===x.focus)&&(x.level==='auto'||levels.some(l=>l===x.level));
 }
@@ -54,7 +55,7 @@ export function profile(p:Preferences,e:Evidence,now:number):{level:CEFR;weak:Sk
  const base=p.level==='auto'?(result?.level??'A1'):p.level;
  const estimates=result?.rows.filter(r=>r.level!==null).slice().sort((a,b)=>levels.indexOf(a.level!)-levels.indexOf(b.level!)||(a.accuracy??0)-(b.accuracy??0))??[];
  const recent=e.attempts.filter(a=>a.at<=now&&a.at>=now-7*86400000);
- const currentModuleEvidence:SkillEvidence[]=[...Object.entries(e.grammar).flatMap(([id,g])=>g.answers.map((choice,i)=>({skill:'grammar' as const,correct:choice===grammarById.get(id)?.questions[i]?.answer,at:g.updatedAt}))),...Object.entries(e.conversations).flatMap(([id,c])=>(['role0','role1','quiz'] as const).flatMap(mode=>c[mode].answers.map((choice,i)=>({skill:mode==='quiz'?'reading' as const:'communication' as const,correct:choice===questionsFor(id,mode)[i]?.answer,at:c.updatedAt}))))];
+ const currentModuleEvidence:SkillEvidence[]=[...Object.entries(e.grammar).flatMap(([id,g])=>g.answers.flatMap((choice,i)=>{const at=g.answeredAt?.[i];return at==null?[]:[{skill:'grammar' as const,correct:choice===grammarById.get(id)?.questions[i]?.answer,at}];})),...Object.entries(e.conversations).flatMap(([id,c])=>(['role0','role1','quiz'] as const).flatMap(mode=>c[mode].answers.flatMap((choice,i)=>{const at=c[mode].answeredAt?.[i];return at==null?[]:[{skill:mode==='quiz'?'reading' as const:'communication' as const,correct:choice===questionsFor(id,mode)[i]?.answer,at}];})))];
  const practice=[...(e.skillPractice??[]),...currentModuleEvidence].filter(a=>a.at<=now&&a.at>=now-7*86400000);
  const modeSkill=(m:Attempt['mode']):Skill=>m==='listening'||m==='dictation'?'listening':m==='choice'||m==='translation'?'vocabulary':m==='situation'?'communication':'grammar';
  const buckets=skills.map(skill=>({skill,rows:[...recent.filter(a=>modeSkill(a.mode)===skill),...practice.filter(a=>a.skill===skill)]}));
@@ -123,8 +124,8 @@ export function weeklyReport(s:LearningPlanState,e:Evidence,now:number){
  return {days,...totals};
 }
 export function nextWeek(p:Preferences,now:number){return Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);return {day:dayKey(d),scheduled:scheduled(d,p),minutes:scheduled(d,p)?p.minutes:0};});}
-export function taskRoute(t:Task):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading';scope:string;id:string;ar:string;en:string;mode?:Task['mode']}{
- if(t.kind==='review')return {tab:'review',scope:'',id:'',ar:'المراجعة الذكية',en:'Smart review'};
+export function taskRoute(t:Task,day?:string):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading';scope:string;id:string;ar:string;en:string;mode?:Task['mode'];reviewDay?:string}{
+ if(t.kind==='review')return {tab:'review',scope:'',id:'',ar:'المراجعة الذكية',en:'Smart review',...(day?{reviewDay:day}:{})};
  if(t.kind==='grammar'){const g=grammarById.get(t.id)!;return {tab:'grammar',scope:'',id:t.id,ar:g.ar,en:g.en};}
  if(t.kind==='reading'){const c=conversationById.get(t.id)!;return {tab:'reading',scope:'',id:t.id,ar:c.ar,en:c.en};}
  if(t.kind==='conversation'){const c=conversationById.get(t.id)!;return {tab:'conversations',scope:'',id:t.id,ar:c.ar,en:c.en};}

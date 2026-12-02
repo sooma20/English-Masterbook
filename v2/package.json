@@ -1,14 +1,17 @@
 {
   "name": "english-masterbook-v2",
   "private": true,
-  "version": "2.5.5",
+  "version": "2.5.7",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/pwa-build.mjs && node scripts/pwa-verify.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:e2e": "playwright test",
-    "test:budget": "node scripts/release-budget.mjs"
+    "test:budget": "node scripts/release-budget.mjs",
+    "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test tests/*.test.mjs",
+    "test:graph": "node scripts/check-imports.mjs",
+    "test:mutation": "node scripts/mutation-check.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -21,6 +24,7 @@
     "typescript": "^5.7.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@playwright/test": "1.58.2"
+    "@playwright/test": "1.58.2",
+    "axe-core": "4.10.3"
   }
 }

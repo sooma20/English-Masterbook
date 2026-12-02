@@ -9,7 +9,7 @@ export function usePlayback(accent:string,rate:number){
   const controller=createPlayback({
    cancel:()=>{if(supported)window.speechSynthesis.cancel();},
    speak:(text,end,error)=>{if(!supported){error();return;}const u=new SpeechSynthesisUtterance(text);u.lang=accent;u.rate=rate;u.onend=end;u.onerror=error;window.speechSynthesis.speak(u);}
-  },s=>{if(live)S(s);});
+  },s=>{if(live)S(s);},60000);
   ref.current=controller;
   const hide=()=>{if(document.hidden)controller.stop();};
   document.addEventListener('visibilitychange',hide);

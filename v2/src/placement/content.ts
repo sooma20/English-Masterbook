@@ -2468,8 +2468,10 @@ export const questions:PlacementQuestion[]=[
     "answer": 1
   }
 ];
-export type BankVersion=1|2;
-export const placementBanks:Record<BankVersion,PlacementQuestion[]>={1:questionsV1,2:questions};
+export const questionsV3:PlacementQuestion[]=questions.map(q=>({...q,options:q.id==='c1-reading-3'?['Meeting the deadline versus reducing the scope of the rollout','Increasing workload versus reducing implementation costs','Meeting the deadline versus preserving confidence in future reliability']:[...q.options]}));
+export type BankVersion=1|2|3;
+export const placementBanks:Record<BankVersion,PlacementQuestion[]>={1:questionsV1,2:questions,3:questionsV3};
 export const questionById=new Map(questions.map(q=>[q.id,q]));
 const legacyById=new Map(questionsV1.map(q=>[q.id,q]));
-export function bankQuestion(bank:BankVersion,id:string){return (bank===1?legacyById:questionById).get(id);}
+const v3ById=new Map(questionsV3.map(q=>[q.id,q]));
+export function bankQuestion(bank:BankVersion,id:string){return (bank===1?legacyById:bank===3?v3ById:questionById).get(id);}
