@@ -34,7 +34,7 @@ test('visual comparison to immutable v2.5.5 baseline for navigation and Learning
    for(const c of [old,next])await c.addInitScript(({lang,theme})=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(theme));}},{lang,theme});
    const a=await old.newPage(),b=await next.newPage();
    await a.goto('/#/learn');await b.goto('/#/learn');
-   for(const [p,version] of [[a,'v2.5.5'],[b,'v2.6.0']]){
+   for(const [p,version] of [[a,'v2.5.5'],[b,'v2.6.1']]){
     await expect(p.locator('.ui-feature-grid')).toBeVisible();await expect(p.locator('html')).toHaveAttribute('data-theme',theme);await expect(p.locator('html')).toHaveAttribute('lang',lang);await expect(p.locator('.app-nav button[aria-current=page]')).toHaveText(lang==='ar'?'تعلّم':'Learn');await expect(p.locator('.brand-copy small')).toHaveText(version);
     await p.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
    }
@@ -42,9 +42,14 @@ test('visual comparison to immutable v2.5.5 baseline for navigation and Learning
     const x=await geometry(a,selector),y=await geometry(b,selector);expect(y.length).toBe(x.length);
     for(let i=0;i<x.length;i++){for(const field of ['x','y','width','height'])expect(Math.abs(x[i][field]-y[i][field]),lang+' '+theme+' '+selector+' '+field).toBeLessThanOrEqual(0.25);for(const field of ['text','ariaCurrent','display','background','color','font'])expect(y[i][field]).toEqual(x[i][field]);}
    }
-   // Capture the full page rather than a mobile off-screen locator crop.
-   // The version label is explicitly asserted above and is the only mask.
-   const capture=p=>p.screenshot({fullPage:true,animations:'disabled',caret:'hide',mask:[p.locator('.brand-copy small')],maskColor:'#ff00ff'});
+   // Intentional branding change: verify new artwork independently, mask only the
+   // logo and version label in the strict unchanged-layout comparison.
+   const oldMark=await a.locator('.brand-mark').boundingBox(),newMark=await b.locator('.brand-mark').boundingBox();
+   expect(newMark).toEqual(oldMark);
+   const logo=b.locator('.brand-mark img');await expect(logo).toHaveAttribute('src','./brand/masterbook-mark.png');
+   await expect.poll(()=>logo.evaluate(el=>el.complete&&el.naturalWidth===192&&el.naturalHeight===192)).toBe(true);
+   await testInfo.attach(lang+'-'+theme+'-approved-logo',{body:await logo.screenshot(),contentType:'image/png'});
+   const capture=p=>p.screenshot({fullPage:true,animations:'disabled',caret:'hide',mask:[p.locator('.brand-copy small'),p.locator('.brand-mark')],maskColor:'#ff00ff'});
    const x=await capture(a),y=await capture(b);
    await testInfo.attach(lang+'-'+theme+'-baseline',{body:x,contentType:'image/png'});await testInfo.attach(lang+'-'+theme+'-candidate',{body:y,contentType:'image/png'});
    const diff=await compare(decoder,x,y);
