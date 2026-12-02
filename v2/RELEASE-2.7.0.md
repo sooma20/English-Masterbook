@@ -1,0 +1,7 @@
+# v2.7.0 — Responsive concept redesign (draft)
+Based on approved v2.6.1 branding, PR #6. Design reference is the user's desktop/mobile concept.
+- Full purple header with approved mark, live XP and streak, search shortcut, due-review count and settings. Desktop side navigation plus original mobile bottom navigation.
+- Responsive hero with local SVG learning artwork; seven quick destinations; three-column desktop dashboard with live progress ring, weekly vocabulary target, actual flight-change dialogue preview with inline speech, and four genuine local voice choices with separate sample buttons.
+- Existing home study plan, resume, quick practice, daily word, all 19 routes, protected assessment audio, storage, backup, PWA and language/theme remain. No account or cloud notification service is fabricated. The design illustration's photographic hero, fictional profile, fixed 72%, names and speech duration are replaced by vector artwork and actual available data. The listening progress counts spoken lines, not invented seconds.
+- Intentional design changes invalidate old pixel equality on changed shell/home/learning pages; replace that visual assertion with bilingual light/dark responsive geometry, route checks and immutable baseline/candidate screenshots. The immutable baseline is retained for performance. A reviewed new visual baseline must be captured before final release.
+- CI, physical iPhone review and user design approval required. This branch is not a production deployment.
