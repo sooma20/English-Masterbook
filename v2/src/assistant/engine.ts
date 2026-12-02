@@ -70,10 +70,10 @@ export function answerAssistant(mode:AssistantMode,input:string,e:Evidence,p:Pre
 }
 export function makeAssistantQuiz(e:Evidence,p:Preferences,now:number,previous:readonly Quiz[]=[]):Quiz{
  const pr=profile(p,e,now),errors=errorSummary(e,now),wrongWords=new Set(errors.words.map(w=>w[0])),wrongGrammar=new Set(errors.grammar.map(g=>g.id)),seen=new Set(previous.slice(-2).flatMap(q=>q.ids));
- const wrong=(q:typeof practiceQuestions[number])=>Number(q.entryId!==undefined&&wrongWords.has(q.entryId)||q.topicId!==undefined&&wrongGrammar.has(q.topicId));
+ const wrong=(q:typeof currentPractice[number])=>Number(q.entryId!==undefined&&wrongWords.has(q.entryId)||q.topicId!==undefined&&wrongGrammar.has(q.topicId));
  const ordered=currentPractice.slice().sort((a,b)=>wrong(b)-wrong(a)||Number(b.skill===pr.weak)-Number(a.skill===pr.weak)||Number(seen.has(a.id))-Number(seen.has(b.id))||Math.abs(levels.indexOf(a.level)-levels.indexOf(pr.skillLevel(a.skill)))-Math.abs(levels.indexOf(b.level)-levels.indexOf(pr.skillLevel(b.skill)))||a.id.localeCompare(b.id));
  const chosen:typeof currentPractice=[];
- const add=(q:typeof practiceQuestions[number]|undefined)=>{if(q&&chosen.length<quizSize&&!chosen.some(x=>x.id===q.id))chosen.push(q);};
+ const add=(q:typeof currentPractice[number]|undefined)=>{if(q&&chosen.length<quizSize&&!chosen.some(x=>x.id===q.id))chosen.push(q);};
  if(pr.weak){ordered.filter(q=>q.skill===pr.weak).slice(0,2).forEach(add);}
  ordered.filter(q=>wrong(q)>0).slice(0,2).forEach(add);
  for(const skill of skills){if(!chosen.some(q=>q.skill===skill))add(ordered.find(q=>q.skill===skill));}
