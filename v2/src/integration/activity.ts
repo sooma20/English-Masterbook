@@ -38,6 +38,17 @@ export function projectActivity(s:ActivityState,e:Evidence,assistant:AssistantSt
  for(const d of plan.days){const p=dailyProgress(d,e,now);if(d.from<=now&&p.total>0&&p.completed===p.total)rows.push({kind:'plan',id:'plan',day:d.day,done:true});}
  return mergeActivity(s,rows);
 }
+export type TimelineKind=ActivityKind|'study'|'review'|'exercise'|'quiz';
+export function activityTimeline(s:ActivityState,e:Evidence,legacy:LegacyEvent[],now:number){
+ const today=dayKey(new Date(now)),groups=new Map<string,{day:string;kind:TimelineKind;count:number;completed:number}>();
+ const add=(day:string,kind:TimelineKind,completed=false)=>{if(day>today)return;const k=day+':'+kind,g=groups.get(k)??{day,kind,count:0,completed:0};g.count++;g.completed+=Number(completed);groups.set(k,g);};
+ for(const a of e.study)if(a.at<=now)add(dayKey(new Date(a.at)),'study');
+ for(const a of e.reviews)if(a.at<=now)add(dayKey(new Date(a.at)),'review');
+ for(const a of e.attempts)if(a.at<=now)add(dayKey(new Date(a.at)),'exercise',a.correct);
+ for(const a of legacy)add(a.day,a.kind==='card'?'review':'quiz',a.correct);
+ for(const a of s.events)add(a.day,a.kind,a.done);
+ return [...groups.values()].sort((a,b)=>b.day.localeCompare(a.day)||a.kind.localeCompare(b.kind));
+}
 export function integratedStats(s:ActivityState,e:Evidence,legacy:LegacyEvent[],oldXP:number,now:number){
  const date=new Date(now),today=dayKey(date),events=s.events.filter(x=>x.day<=today);
  const days=new Set([...legacy.filter(x=>x.day<=today).map(x=>x.day),...[...e.study,...e.reviews,...e.attempts].filter(x=>x.at<=now).map(x=>dayKey(new Date(x.at))),...events.map(x=>x.day)]);
@@ -48,5 +59,5 @@ export function integratedStats(s:ActivityState,e:Evidence,legacy:LegacyEvent[],
  const studied=new Set(e.study.filter(x=>x.at<=now&&active.has(x.id)).map(x=>x.id));
  const breakdown={legacy:oldXP,study:studied.size*2,grammar:grammar.size*25,conversation:conversation.size*30,placement:done('placement').length?15:0,assistant:new Set(done('assistant').map(x=>x.day)).size*20,plan:new Set(done('plan').map(x=>x.day)).size*30,reading:readings.size*10};
  const xp=Object.values(breakdown).reduce((a,b)=>a+b,0);
- return {xp,level:1+Math.floor(xp/100),streak:streak([...days],date),days,breakdown,grammar:grammar.size,conversation:conversation.size,reading:readings.size,assistantDays:new Set(done('assistant').map(x=>x.day)).size,planDays:new Set(done('plan').map(x=>x.day)).size,placement:done('placement').length>0,events:events.slice().sort((a,b)=>b.day.localeCompare(a.day))};
+ return {xp,level:1+Math.floor(xp/100),streak:streak([...days],date),days,breakdown,grammar:grammar.size,conversation:conversation.size,reading:readings.size,assistantDays:new Set(done('assistant').map(x=>x.day)).size,planDays:new Set(done('plan').map(x=>x.day)).size,placement:done('placement').length>0,events:events.slice().sort((a,b)=>b.day.localeCompare(a.day)),timeline:activityTimeline(s,e,legacy,now)};
 }

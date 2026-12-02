@@ -8,5 +8,5 @@ export function readingCorrect(a:ReadingAttempt){return conversationById.get(a.i
 export function validReading(a:unknown):a is ReadingAttempt{if(!a||typeof a!=='object')return false;const v=a as ReadingAttempt,q=conversationById.get(v.id)?.questions[0];return !!q&&Number.isInteger(v.choice)&&v.choice>=0&&v.choice<q.options.length&&Number.isFinite(v.at)&&v.at>=0&&v.at<=Date.now()+86400000;}
 export function skillEvidence(assistant:AssistantState,reading:readonly ReadingAttempt[],now:number):SkillEvidence[]{
  const quizzes=[...assistant.results,...(assistant.quiz?[assistant.quiz]:[])];
- return [...quizzes.flatMap(q=>q.answers.flatMap((a,i)=>{const item=practiceById.get(q.ids[i]),at=q.answeredAt?.[i]??q.finishedAt??q.at;return item&&at<=now?[{skill:item.skill,correct:a===item.answer,at,entryId:item.entryId,topicId:item.topicId}]:[];})),...reading.filter(a=>a.at<=now).map(a=>({skill:'reading' as const,correct:readingCorrect(a),at:a.at}))];
+ return [...quizzes.flatMap(q=>q.answers.flatMap((a,i)=>{const item=practiceById.get(q.ids[i]),at=q.answeredAt?.[i]??q.at;return item&&at<=now?[{skill:item.skill,correct:a===item.answer,at,entryId:item.entryId,topicId:item.topicId}]:[];})),...reading.filter(a=>a.at<=now).map(a=>({skill:'reading' as const,correct:readingCorrect(a),at:a.at}))];
 }
