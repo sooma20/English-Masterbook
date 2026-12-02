@@ -1,10 +1,11 @@
 import {test,expect} from '@playwright/test';
-const open=async(page,route,title)=>{await page.goto('/#/'+route);await expect(page.locator('#page-title')).toHaveText(title);await expect(page.locator('.app-content > .empty-state[role=status]')).toHaveCount(0);};
+import {releaseServer} from './release-server.mjs';
+const open=async(page,route,title,base='/')=>{await page.goto(base+'#/'+route);await expect(page.locator('#page-title')).toHaveText(title);await expect(page.locator('.app-content > .empty-state[role=status]')).toHaveCount(0);};
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 const data=async(page,key)=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)||'null'),key);
 const writer=async(page)=>{await expect(page.getByText(/Read-only window:|Local storage is unavailable/)).toHaveCount(0);};
 test.beforeEach(async({context,page})=>{
- await context.addInitScript(()=>{if(localStorage.getItem('em-language')===null)localStorage.setItem('em-language',JSON.stringify('en'));});
+ await context.addInitScript(()=>{if(!['http:','https:'].includes(location.protocol))return;try{if(localStorage.getItem('em-language')===null)localStorage.setItem('em-language',JSON.stringify('en'));}catch{}});
  const errors=[];context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));page.on('pageerror',e=>errors.push(e.message));page.__errors=errors;
 });
 test.afterEach(async({page})=>{expect(page.__errors).toEqual([]);});
@@ -54,11 +55,34 @@ test('cross-window single writer and corruption recovery',async({context,page})=
  await open(page,'lesson?lesson=verbs-0-1','Study lesson');await writer(page);const second=await context.newPage();await open(second,'lesson?lesson=verbs-0-1','Study lesson');await expect(second.getByText(/Read-only window:/)).toBeVisible();await button(second,'Save').click();expect(await data(second,'masterbook-known')).toBeNull();await button(page,'Save').click();await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});await page.close();await second.reload();await expect(second.getByText(/Read-only window:/)).toHaveCount(0);await button(second,'Save').click();await expect.poll(()=>data(second,'masterbook-known')).toEqual({'0':false});
  await second.evaluate(()=>localStorage.setItem('em-study-v1','BROKEN'));await second.reload();await expect(second.getByText(/Invalid data detected/)).toBeVisible();await button(second,'Mark as studied').click();await expect(second.getByText(/Cannot save: invalid data/)).toBeVisible();expect(await second.evaluate(()=>localStorage.getItem('em-study-v1'))).toBe('BROKEN');await second.close();
 });
-test('production offline cold lazy routes, persisted data and local text safety',async({context,page})=>{
- const external=[];page.on('request',req=>{if(!req.url().startsWith('http://127.0.0.1:4173')&&!req.url().startsWith('blob:')&&!req.url().startsWith('data:'))external.push(req.url());});
- await open(page,'settings','Settings');await writer(page);await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
- await context.setOffline(true);await open(page,'assistant','Learning assistant');await page.getByRole('textbox',{name:'Request text'}).fill('<img src=x onerror=alert(1)>');await button(page,'Show answer').click();await expect(page.locator('.assistant-user')).toContainText('<img src=x onerror=alert(1)>');await expect(page.locator('.assistant-user img')).toHaveCount(0);
- await open(page,'grammar?lesson=be','English grammar');await expect(page.locator('.grammar-rule')).toBeVisible();await open(page,'lesson?lesson=verbs-0-1','Study lesson');await button(page,'Save').click();await page.reload();await expect(page.locator('#page-title')).toHaveText('Study lesson');await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});await open(page,'reading?lesson=coffee','Reading practice');await expect(page.locator('.reading-page')).toBeVisible();expect(external).toEqual([]);await context.setOffline(false);
+test('production offline cold lazy routes, persisted data and local text safety',async({context,page,browserName})=>{
+ const server=await releaseServer();
+ const base=server.base,external=[];page.on('request',req=>{if(!req.url().startsWith(server.origin)&&!req.url().startsWith('blob:')&&!req.url().startsWith('data:'))external.push(req.url());});
+ try{
+  await open(page,'settings','Settings',base);await writer(page);await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  const cached=await page.evaluate(async()=>{const names=await caches.keys();const out=[];for(const n of names.filter(n=>n.startsWith('english-masterbook-pwa-')))out.push(...(await (await caches.open(n)).keys()).map(r=>r.url));return out;});
+  expect(cached.some(url=>/AssistantPage-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>url.endsWith('/index.html'))).toBe(true);
+  // WebKit setOffline can reject requests before the SW sees them (Playwright #42775).
+  // Stop the actual isolated origin in BOTH browsers; the server sets no-store.
+  await server.stop();await expect(fetch(base,{signal:AbortSignal.timeout(3000)})).rejects.toThrow();
+  if(browserName==='chromium')await context.setOffline(true);
+  await open(page,'assistant','Learning assistant',base);await page.getByRole('textbox',{name:'Request text'}).fill('<img src=x onerror=alert(1)>');await button(page,'Show answer').click();await expect(page.locator('.assistant-user')).toContainText('<img src=x onerror=alert(1)>');await expect(page.locator('.assistant-user img')).toHaveCount(0);
+  await open(page,'grammar?lesson=be','English grammar',base);await expect(page.locator('.grammar-rule')).toBeVisible();
+  await open(page,'lesson?lesson=verbs-0-1','Study lesson',base);await button(page,'Save').click();await page.reload();await expect(page.locator('#page-title')).toHaveText('Study lesson');await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});
+  await open(page,'reading?lesson=coffee','Reading practice',base);await expect(page.locator('.reading-page')).toBeVisible();expect(external).toEqual([]);
+ }finally{if(browserName==='chromium')await context.setOffline(false);await server.stop();}
+});
+test('service worker upgrade requires consent and preserves saved data on project subpath',async({page})=>{
+ const server=await releaseServer();const base=server.base;
+ try{
+  await open(page,'lesson?lesson=verbs-0-1','Study lesson',base);await writer(page);await button(page,'Save').click();await open(page,'settings','Settings',base);await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  const old=await page.evaluate(async()=> (await caches.keys()).filter(x=>x.startsWith('english-masterbook-pwa-')));expect(old).toHaveLength(1);
+  server.upgrade();await button(page,'Check for updates').click();await expect(button(page,'Update now')).toBeVisible();
+  await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});
+  const loaded=page.waitForEvent('load',{timeout:20000});await button(page,'Update now').click();await loaded;await expect(page.locator('#page-title')).toHaveText('Settings');await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();await writer(page);
+  await expect.poll(()=>page.evaluate(async()=> (await caches.keys()).filter(x=>x.startsWith('english-masterbook-pwa-')).length)).toBe(2);
+  await open(page,'favorites','Favorites',base);await expect(page.locator('.word-card')).toContainText('Check');expect(await data(page,'masterbook-known')).toEqual({'0':true});
+ }finally{await server.stop();}
 });
 test('production CSP and startup timing on a clean browser',async({page},testInfo)=>{
  const start=Date.now();await open(page,'home','Your English journey');const elapsed=Date.now()-start;expect(elapsed).toBeLessThan(15000);const meta=await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');expect(meta).toContain("script-src 'self'");expect(meta).toContain("object-src 'none'");const perf=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {domContentLoaded:n?.domContentLoadedEventEnd,load:n?.loadEventEnd,viewport:innerWidth,resources:performance.getEntriesByType('resource').length};});await testInfo.attach('startup-measurement',{body:JSON.stringify({elapsed,...perf},null,2),contentType:'application/json'});
