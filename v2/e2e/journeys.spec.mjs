@@ -90,3 +90,18 @@ test('production CSP and startup timing on a clean browser',async({page},testInf
 });
 
 test('five simultaneous windows cannot overwrite the writer or export a stale backup',async({context,page})=>{await open(page,'lesson?lesson=verbs-0-1','Study lesson');await writer(page);const readers=await Promise.all(Array.from({length:4},()=>context.newPage()));for(const p of readers){await open(p,'lesson?lesson=verbs-0-1','Study lesson');await expect(p.getByText(/Read-only window:/)).toBeVisible();}await button(page,'Save').click();for(const p of readers){await button(p,'Save').click();await open(p,'backup','Data protection');await button(p,'Download JSON backup').click();await expect(p.getByText(/Could not export data/)).toBeVisible();await p.close();}await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});});
+
+test('grammar learning and activity roll back together after injected storage failure',async({page})=>{
+ await open(page,'grammar?lesson=be','English grammar');await writer(page);
+ const keys=['em-grammar-v1','em-learning-activity-v1'];
+ const before=await page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),keys);
+ await page.evaluate(()=>{const original=Storage.prototype.setItem;let failed=false;Storage.prototype.setItem=function(key,value){if(!failed&&key==='em-learning-activity-v1'){failed=true;throw new DOMException('Injected quota failure','QuotaExceededError');}return original.call(this,key,value);};});
+ await button(page,'Studied — start practice').click();
+ await expect.poll(()=>page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),keys)).toEqual(before);
+ await expect.poll(()=>data(page,'em-pending-transaction-v1')).toBeNull();
+ await page.reload();await writer(page);
+ await expect.poll(()=>page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),keys)).toEqual(before);
+ await button(page,'Studied — start practice').click();
+ await expect.poll(async()=> (await data(page,'em-grammar-v1'))?.be?.studied).toBe(true);
+ await expect.poll(async()=> (await data(page,'em-learning-activity-v1'))?.events?.some(e=>e.kind==='grammar'&&e.id==='be')).toBe(true);
+});

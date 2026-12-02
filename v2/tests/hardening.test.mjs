@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DataStore,transactionKey} from '../src/storage.ts';
 import {keys,parseBackup} from '../src/backup.ts';
-import {metrics,cardsFrom,Rating} from '../src/review.ts';
+import {metrics,cardsFrom,queue,newReviewsToday,Rating} from '../src/review.ts';
 import {analytics} from '../src/curriculum/progress.ts';
 const make=(initial={})=>{const data=new Map(Object.entries(initial));return {data,getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};};
 const initial={'em-language':'"en"','em-rate':'1','masterbook-known':'{"0":true}',other:'keep'};
@@ -17,3 +17,31 @@ test('schema one backups preserve reward calendar and reject invalid zones',()=>
 test('50 isolated backup and restore cycles preserve keys and data',()=>{const s=make(initial),d=new DataStore(s,true),b=d.export();for(let i=0;i<50;i++){d.write('em-rate',.7);d.restore(b);assert.deepEqual(d.export().data,b.data);assert.equal(s.getItem(transactionKey),null);assert.equal(s.getItem('other'),'keep');}});
 
 test('backup consistency warning preserves historical award without pretending source exists',async()=>{const {backupConsistencyWarnings}=await import('../src/backup.ts'),b=parseBackup({format:'english-masterbook',schema:1,createdAt:new Date().toISOString(),data:{'em-learning-activity-v1':{events:[{kind:'grammar',id:'be',day:'2026-01-01',done:true}],reading:[]}}});assert.deepEqual(backupConsistencyWarnings(b),['grammar:be']);assert.equal(b.data['em-learning-activity-v1'].events[0].done,true);});
+
+test('future same-day reviews do not consume the new-card allowance or affect mastery and XP',()=>{
+ const now=Date.UTC(2026,11,2,9),zone='Asia/Riyadh',past=now-60000,future=now+60000;
+ const event=(id,at)=>({id,at,grade:Rating.Good});
+ const log=[event(0,past),event(0,future),event(1,future),event(2,past-86400000),event(2,past)];
+ const s=make({'em-reviews-v1':JSON.stringify(log)}),stored=new DataStore(s,true).read('em-reviews-v1',[]);
+ assert.deepEqual(stored,log);assert.equal(newReviewsToday(stored,now,zone),1);
+ assert.equal(cardsFrom(stored,now).has(1),false);
+ assert.equal(queue(Array.from({length:20},(_,i)=>i),cardsFrom(stored,now),now,10-newReviewsToday(stored,now,zone)).fresh.length,9);
+ assert.equal(metrics([],stored,now,zone).xp,15);
+ assert.equal(newReviewsToday(stored,future,zone),2);
+ assert.equal(cardsFrom(stored,future).has(1),true);
+ assert.deepEqual(JSON.parse(s.getItem('em-reviews-v1')),log);
+});
+test('stored review and study data survive plus/minus 48h and DST with unchanged raw values',()=>{
+ const at=Date.UTC(2026,10,1,5,30),events=[{id:0,at,grade:Rating.Good},{id:0,at:at+3600000,grade:Rating.Good}],study=[{id:0,at}];
+ const initial={'em-reviews-v1':JSON.stringify(events),'em-study-v1':JSON.stringify(study),'em-calendar-zone-v1':'"America/New_York"'};
+ const s=make(initial);
+ for(const now of [at-172800000,at,at+172800000]){
+  const d=new DataStore(s,true);assert.deepEqual(d.read('em-reviews-v1',[]),events);assert.deepEqual(d.read('em-study-v1',[]),study);assert.equal(cardsFrom(events,now).size,now<at?0:1);assert.equal(metrics([],events,new Date(now),'America/New_York').xp,now<at?0:5);
+ }
+ assert.deepEqual(Object.fromEntries(s.data),initial);
+});
+test('zone-aware backups preserve reward days across DST and restore to a different host timezone',()=>{
+ const zone='America/New_York',at=Date.UTC(2026,10,1,5,30),events=[{id:0,at,grade:Rating.Good},{id:0,at:at+3600000,grade:Rating.Good}],now=at+86400000;
+ const source=new DataStore(make({'em-reviews-v1':JSON.stringify(events),'em-calendar-zone-v1':JSON.stringify(zone)}),true),backup=source.export(),old=process.env.TZ;
+ try{for(const tz of ['Asia/Riyadh','Pacific/Auckland','UTC']){process.env.TZ=tz;const dest=new DataStore(make(),true);dest.restore(backup);const restored=dest.export().data;assert.equal(restored['em-calendar-zone-v1'],zone);assert.deepEqual(restored['em-reviews-v1'],events);assert.equal(metrics([],restored['em-reviews-v1'],new Date(now),restored['em-calendar-zone-v1']).xp,5);}}finally{if(old===undefined)delete process.env.TZ;else process.env.TZ=old;}
+});

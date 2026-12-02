@@ -20,6 +20,14 @@ export function queue(ids:number[],cards:Map<number,Card>,now:number,newLimit=10
  const fresh=ids.filter(id=>!cards.has(id)).slice(0,Math.max(0,newLimit));
  return {due,fresh,all:[...due,...fresh]};
 }
+// Only elapsed reviews consume the daily new-card allowance. Keep future events in storage.
+export function newReviewsToday(log:readonly ReviewEvent[],now:number,zone?:string){
+ const first=new Map<number,number>();
+ for(const e of log){if(e.at>now)continue;const at=first.get(e.id);if(at===undefined||e.at<at)first.set(e.id,e.at);}
+ const day=rewardDay(new Date(now),zone);
+ let count=0;for(const at of first.values())if(rewardDay(new Date(at),zone)===day)count++;
+ return count;
+}
 export function localDay(d:Date=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 export function streak(days:string[],now=new Date(),zone?:string){
  const set=new Set(days);let day=rewardDay(now,zone),n=0;if(!set.has(day))day=shiftDay(day,-1);
