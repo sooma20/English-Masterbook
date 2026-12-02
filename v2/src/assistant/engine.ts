@@ -6,7 +6,7 @@ import {units,levels,type CEFR} from '../curriculum/catalog.ts';
 import {grammarTopics} from '../grammar/content.ts';
 import {conversations} from '../conversations/content.ts';
 import {skillNames,skills} from '../placement/content.ts';
-import {practiceQuestions,practiceById} from './practice.ts';
+import {currentPractice,practiceById} from './practice.ts';
 import {placementResult} from '../placement/engine.ts';
 import {profile,type Evidence,type Preferences} from '../learning-plan/engine.ts';
 import {normalizeRoute,type Tab} from '../design/navigation.ts';
@@ -33,6 +33,13 @@ function correction(input:string):Reply{
  if(g)return reply(pair('تصحيح من المنهج','Curriculum correction'),pair(g.mistake.ar,g.mistake.en),[{en:g.mistake.right,ar:'الجملة المصححة / Corrected sentence'}],[link('grammar',pair(g.ar,g.en),'',g.id)],g.mistake.right);
  // Deliberately narrow, whole-sentence rules. Do not rewrite ambiguous free text.
  const rules:{rx:RegExp;fix:(m:RegExpMatchArray)=>string;ar:string;en:string;id:string}[]=[
+ {rx:/^(he|she|it) have (finished|sent|completed|received|checked|arrived)([.!]?)$/i,fix:m=>m[1]+' has '+m[2]+(m[3]||'.'),ar:'نستخدم has مع he/she/it في المضارع التام.',en:'Use has with he/she/it in the present perfect.',id:'present-perfect'},
+ {rx:/^(I|you|we|they) has (finished|sent|completed|received|checked|arrived)([.!]?)$/i,fix:m=>m[1]+' have '+m[2]+(m[3]||'.'),ar:'نستخدم have مع I/you/we/they.',en:'Use have with I/you/we/they.',id:'present-perfect'},
+ {rx:/^(I|you|we|they|he|she|it) (am|is|are) (work|wait|check|test|read|eat) now([.!]?)$/i,fix:m=>m[1]+' '+(/^i$/i.test(m[1])?'am':/^(he|she|it)$/i.test(m[1])?'is':'are')+' '+m[3]+'ing now'+(m[4]||'.'),ar:'نستخدم be مع الفعل المنتهي بـ ing لوصف نشاط جارٍ.',en:'Use be plus the -ing form for an activity in progress.',id:'present-continuous'},
+ {rx:/^(I|we|you|they|he|she) (am|are|is) (a) (engineer|accountant|architect|operator)([.!]?)$/i,fix:m=>m[1]+' '+(/^i$/i.test(m[1])?'am':/^(he|she)$/i.test(m[1])?'is':'are')+' an '+m[4]+(m[5]||'.'),ar:'نستخدم an قبل الصوت الصائت.',en:'Use an before a vowel sound.',id:'articles'},
+ {rx:/^Please send (I|he|she|we|they) the file([.!]?)$/i,fix:m=>'Please send '+({i:'me',he:'him',she:'her',we:'us',they:'them'} as Record<string,string>)[m[1].toLowerCase()]+' the file'+(m[2]||'.'),ar:'نستخدم ضمير المفعول بعد send.',en:'Use the object pronoun after send.',id:'pronouns'},
+ {rx:/^(This|That) (room|device|server) is more (fast|small|large|cheap) than (that|this) one([.!]?)$/i,fix:m=>m[1]+' '+m[2]+' is '+({fast:'faster',small:'smaller',large:'larger',cheap:'cheaper'} as Record<string,string>)[m[3].toLowerCase()]+' than '+m[4]+' one'+(m[5]||'.'),ar:'نستخدم صيغة المقارنة er مع هذه الصفات القصيرة.',en:'Use the -er comparative for these short adjectives.',id:'comparatives'},
+
  {rx:/^(I|you|we|they) (is) (ready|busy|here|late|available|at work)([.!?]?)$/i,fix:m=>m[1]+' '+(/^i$/i.test(m[1])?'am':'are')+' '+m[3]+(m[4]||'.'),ar:'نستخدم am مع I وare مع you/we/they.',en:'Use am with I and are with you/we/they.',id:'be'},
  {rx:/^(he|she|it) are (ready|busy|here|late|available|at work)([.!?]?)$/i,fix:m=>m[1]+' is '+m[2]+(m[3]||'.'),ar:'نستخدم is مع المفرد الغائب.',en:'Use is with he, she or it.',id:'be'},
  {rx:/^(the issue|the problem) (still )?persist([.!]?)$/i,fix:m=>m[1]+' '+(m[2]??'')+'persists'+(m[3]||'.'),ar:'الفاعل مفرد، لذا نضيف s في المضارع البسيط.',en:'The subject is singular, so add -s in the present simple.',id:'present-simple'},
@@ -52,7 +59,7 @@ export function errorSummary(e:Evidence,now:number){
 }
 export function answerAssistant(mode:AssistantMode,input:string,e:Evidence,p:Preferences,now:number):Reply{
  if(mode==='correct')return correction(input);
- if(mode==='word'){const found=findText(vocab,input,x=>[x.english,x.arabic]);const v=found[0],s=v?studyEntry(v.id):undefined;if(!s)return reply(pair('لا توجد كلمة مطابقة','No matching word'),pair('ابحث عن كلمة أو عبارة موجودة في المكتبة.','Search for a word or phrase in the library.'),[],[link('library',pair('المكتبة','Library'))]);const loc=lessonByEntry.get(s.id)!;return reply(pair(s.english,s.english),pair(s.arabic+' · '+s.wordType,s.arabic+' · '+s.wordType),s.examples,[link('lesson',pair(loc.u.ar,loc.u.en),loc.u.category,loc.l.id)],s.english);}
+ if(mode==='word'){const found=findText(vocab,input,x=>[x.english,x.arabic]);const v=found[0],s=v?studyEntry(v.id):undefined;if(!s)return reply(pair('لا توجد كلمة مطابقة','No matching word'),pair('ابحث عن كلمة أو عبارة موجودة في المكتبة.','Search for a word or phrase in the library.'),[],[link('library',pair('المكتبة','Library'))]);const exact=found.filter(x=>norm(x.english)===norm(input));if(exact.length>1){const senses=exact.map(x=>studyEntry(x.id)!);return reply(pair(s.english,s.english),pair('للكلمة أكثر من سياق في المنهج. اختر المعنى المناسب.','This word has more than one curriculum context. Choose the appropriate sense.'),senses.map(x=>({en:x.context?.en??x.english,ar:x.arabic+' · '+(x.context?.ar??x.category)})),senses.map(x=>{const loc=lessonByEntry.get(x.id)!;return link('lesson',pair(x.context?.ar??loc.u.ar,x.context?.en??loc.u.en),loc.u.category,loc.l.id);}),s.english);}const loc=lessonByEntry.get(s.id)!;return reply(pair(s.english,s.english),pair(s.arabic+' · '+s.wordType,s.arabic+' · '+s.wordType),s.examples,[link('lesson',pair(loc.u.ar,loc.u.en),loc.u.category,loc.l.id)],s.english);}
  if(mode==='grammar'){const g=findText(grammarTopics,input,x=>[x.id.replace(/-/g,' '),x.en,x.ar])[0];if(!g)return reply(pair('اختر قاعدة من المنهج','Choose a grammar topic'),pair('اكتب اسم القاعدة بالعربية أو الإنجليزية.','Enter a grammar topic in Arabic or English.'),[],[link('grammar',pair('جميع القواعد','All grammar topics'))]);return reply(pair(g.ar,g.en),pair(g.explainAr+'\n'+g.formula,g.explainEn+'\n'+g.formula),g.examples,[link('grammar',pair(g.ar,g.en),'',g.id)]);}
  if(mode==='writing'){const x=templateRows.find(x=>x.id===input);if(!x)return reply(pair('اختر نوع المراسلة','Select a writing template'),pair('اختر قالباً جاهزاً، ثم استبدل الحقول بين الأقواس بتفاصيلك الحقيقية.','Choose a template, then replace bracketed fields with your actual details.'));return reply(x.label,pair(x.ar,'Editable template. Replace all bracketed fields and verify facts before sending.'),[],[],'Subject: '+x.subject+'\n\n'+x.body);}
  if(mode==='conversation'){const c=findText(conversations,input,x=>[x.en,x.ar,x.id.replace(/-/g,' ')])[0];if(!c)return reply(pair('اختر محادثة','Choose a conversation'),pair('يمكنك اختيار سيناريو من المحادثات الموجودة.','Select an existing dialogue scenario.'),[],[link('conversations',pair('المحادثات','Conversations'))]);return reply(pair(c.ar,c.en),pair('استمع إلى نموذج الحوار ثم جرّب أحد الأدوار في الدرس.','Listen to the model dialogue, then practice either role in the lesson.'),c.lines.map(l=>({en:l.en,ar:l.ar})),[link('conversations',pair(c.ar,c.en),'',c.id)]);}
@@ -64,8 +71,8 @@ export function answerAssistant(mode:AssistantMode,input:string,e:Evidence,p:Pre
 export function makeAssistantQuiz(e:Evidence,p:Preferences,now:number,previous:readonly Quiz[]=[]):Quiz{
  const pr=profile(p,e,now),errors=errorSummary(e,now),wrongWords=new Set(errors.words.map(w=>w[0])),wrongGrammar=new Set(errors.grammar.map(g=>g.id)),seen=new Set(previous.slice(-2).flatMap(q=>q.ids));
  const wrong=(q:typeof practiceQuestions[number])=>Number(q.entryId!==undefined&&wrongWords.has(q.entryId)||q.topicId!==undefined&&wrongGrammar.has(q.topicId));
- const ordered=practiceQuestions.slice().sort((a,b)=>wrong(b)-wrong(a)||Number(b.skill===pr.weak)-Number(a.skill===pr.weak)||Number(seen.has(a.id))-Number(seen.has(b.id))||Math.abs(levels.indexOf(a.level)-levels.indexOf(pr.skillLevel(a.skill)))-Math.abs(levels.indexOf(b.level)-levels.indexOf(pr.skillLevel(b.skill)))||a.id.localeCompare(b.id));
- const chosen:typeof practiceQuestions=[];
+ const ordered=currentPractice.slice().sort((a,b)=>wrong(b)-wrong(a)||Number(b.skill===pr.weak)-Number(a.skill===pr.weak)||Number(seen.has(a.id))-Number(seen.has(b.id))||Math.abs(levels.indexOf(a.level)-levels.indexOf(pr.skillLevel(a.skill)))-Math.abs(levels.indexOf(b.level)-levels.indexOf(pr.skillLevel(b.skill)))||a.id.localeCompare(b.id));
+ const chosen:typeof currentPractice=[];
  const add=(q:typeof practiceQuestions[number]|undefined)=>{if(q&&chosen.length<quizSize&&!chosen.some(x=>x.id===q.id))chosen.push(q);};
  if(pr.weak){ordered.filter(q=>q.skill===pr.weak).slice(0,2).forEach(add);}
  ordered.filter(q=>wrong(q)>0).slice(0,2).forEach(add);
