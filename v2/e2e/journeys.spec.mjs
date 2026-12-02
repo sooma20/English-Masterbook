@@ -5,7 +5,7 @@ const data=async(page,key)=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)|
 const writer=async(page)=>{await expect(page.getByText(/Read-only window:|Local storage is unavailable/)).toHaveCount(0);};
 test.beforeEach(async({context,page})=>{
  await context.addInitScript(()=>{if(localStorage.getItem('em-language')===null)localStorage.setItem('em-language',JSON.stringify('en'));});
- const errors=[];page.on('pageerror',e=>errors.push(e.message));page.__errors=errors;
+ const errors=[];context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));page.on('pageerror',e=>errors.push(e.message));page.__errors=errors;
 });
 test.afterEach(async({page})=>{expect(page.__errors).toEqual([]);});
 test('navigation, all 19 destinations, search, responsive layout and theme',async({page})=>{
