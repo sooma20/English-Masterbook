@@ -9,9 +9,9 @@ export const learningDestinations=[
  {id:'assistant',ar:'مساعد التعلم',en:'Learning assistant',descriptionAr:'شرح وتصحيح ومراسلات',descriptionEn:'Explanations and writing'},
  {id:'favorites',ar:'المفضلة',en:'Favorites',descriptionAr:'الكلمات التي حفظتها',descriptionEn:'Your saved words'}
 ] as const satisfies readonly {id:Tab;ar:string;en:string;descriptionAr:string;descriptionEn:string}[];
-export function planStatus(enabled:boolean,total:number|undefined,completed:number|undefined){
+export function planStatus(enabled:boolean,total:number|undefined,completed:number|undefined,scheduledToday=true){
  if(!enabled)return 'inactive';
- if(total===undefined)return 'pending';
- if(total===0)return 'rest';
+ if(total===undefined)return scheduledToday?'pending':'rest';
+ if(total===0)return 'empty';
  return (completed??0)>=total?'complete':'active';
 }
