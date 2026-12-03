@@ -12,7 +12,7 @@ test('responsive concept layout, original reference and new screenshots across l
   try{
    for(const c of [old,next])await c.addInitScript(({lang,theme})=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(theme));}},{lang,theme});
    const a=await old.newPage(),b=await next.newPage();await a.goto('/#/home');await b.goto('/#/home');
-   await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v2.7.1');
+   await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v2.7.2');
    await expect(b.locator('html')).toHaveAttribute('data-theme',theme);await expect(b.locator('html')).toHaveAttribute('lang',lang);
    await expect(b.locator('.welcome-hero')).toBeVisible();await expect(b.locator('.dashboard-feature')).toHaveCount(7);
    for(const selector of ['.dashboard-progress','.dashboard-week','.dashboard-listening','.dashboard-voices','.today-panel','.resume-panel'])await expect(b.locator(selector)).toBeVisible();
@@ -23,7 +23,7 @@ test('responsive concept layout, original reference and new screenshots across l
    await expect(b.locator(desktop?'.desktop-nav':'.app-nav')).toBeVisible();await expect(b.locator(desktop?'.app-nav':'.desktop-nav')).toBeHidden();
    await expect(b.locator(desktop?'.desktop-nav button[aria-current=page]':'.app-nav button[aria-current=page]')).toHaveText(lang==='ar'?'الرئيسية':'Home');
    for(const route of ['home','learn','settings','lesson?lesson=verbs-0-1']){
-    await b.goto('/#/'+route);await expect(b.locator('#page-title')).toBeVisible();
+    await b.goto('/#/'+route);await expect(b.locator('#page-title')).toHaveCount(1);await expect(b.locator(route==='home'?'.welcome-hero h2':'#page-title')).toBeVisible();
     await b.locator('.app-content .empty-state[role=status]').waitFor({state:'detached'});
     await expect.poll(()=>b.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
     if(route==='learn')await expect(b.locator('.ui-feature-grid .ui-feature')).toHaveCount(9);
