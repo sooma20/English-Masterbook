@@ -18,7 +18,7 @@ test('inline audio stays on its original button, highlights text, pauses, resume
  await btn.click();await expect(btn).toHaveAttribute('data-audio-phase','playing');
  await page.evaluate(()=>window.__audioTest.end());await expect(btn).toHaveText('Listen');await expect(page.locator('.lesson-card h2 mark')).toHaveCount(0);
  await btn.click();await expect(btn).toHaveAttribute('data-audio-phase','playing');
- await page.getByRole('button',{name:'Home',exact:true}).first().click();await expect(page.locator('#page-title')).toHaveText('Your English journey');await noPanel(page);expect(await page.evaluate(()=>window.__audioTest.text())).toBe('');
+ await page.getByRole('button',{name:'Home',exact:true}).first().click();await expect(page.locator('#page-title')).toHaveText('Learn English the smart, engaging way');await noPanel(page);expect(await page.evaluate(()=>window.__audioTest.text())).toBe('');
 });
 test('dictation inline button does not reveal spoken answer or add a player',async({page})=>{
  await page.goto('/#/exercise?lesson=verbs-0-1&mode=dictation');await expect(page.locator('#page-title')).toHaveText('Interactive exercises');

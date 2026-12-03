@@ -1,20 +1,26 @@
 import {test,expect} from '@playwright/test';
-test('modern header keeps logo, search and action targets contained across five widths and RTL',async({page})=>{
+test('modern header keeps logo, search and action targets contained full-width and LTR across both languages and seven widths',async({page})=>{
  await page.addInitScript(()=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify('ar'));localStorage.setItem('em-theme-v1',JSON.stringify('light'));}});
  await page.goto('/#/home');await expect(page.locator('.modern-layout')).toBeVisible();
- for(const width of [320,390,768,1024,1440]){
+ for(const language of ['ar','en']){
+  await page.evaluate(lang=>localStorage.setItem('em-language',JSON.stringify(lang)),language);await page.reload();await expect(page.locator('html')).toHaveAttribute('dir',language==='ar'?'rtl':'ltr');
+  await expect(page.locator('.app-header')).toHaveAttribute('dir','ltr');await expect(page.locator('.shell-page-title')).toHaveCount(0);await expect(page.locator('.welcome-hero h1#page-title')).toBeVisible();
+  await expect(page.getByText(language==='ar'?'رحلتك مع الإنجليزية':'Your English journey',{exact:true})).toHaveCount(0);
+ for(const width of [320,390,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:900});
   await expect(page.locator('.brand-home')).toBeVisible();
   await expect(page.locator('.brand-copy strong')).toHaveText('English Masterbook');
   await expect(page.locator('.brand-mark img')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>{
    const h=document.querySelector('.app-header').getBoundingClientRect(),items=[...document.querySelectorAll('.app-header button')].filter(b=>b.getBoundingClientRect().width>0);
-   return h.left>=-2&&h.right<=innerWidth+2&&items.every(b=>{const r=b.getBoundingClientRect();return r.left>=h.left-1&&r.right<=h.right+1&&r.width>=44&&r.height>=44;})&&document.documentElement.scrollWidth<=innerWidth+2;
+   const logo=document.querySelector('.brand-mark').getBoundingClientRect(),brand=document.querySelector('.brand-copy').getBoundingClientRect(),settings=document.querySelector('.header-actions button:last-child').getBoundingClientRect();
+   return Math.abs(h.left)<=2&&Math.abs(h.right-document.documentElement.clientWidth)<=2&&getComputedStyle(document.querySelector('.app-header')).direction==='ltr'&&logo.right<=brand.left+2&&brand.right<=settings.left+2&&items.every(b=>{const r=b.getBoundingClientRect();return r.left>=h.left-1&&r.right<=h.right+1&&r.width>=44&&r.height>=44;})&&document.documentElement.scrollWidth<=innerWidth+2;
   })).toBe(true);
   await expect(page.locator(width>=1024?'.desktop-search':'.mobile-search')).toBeVisible();
   await expect(page.locator(width>=1024?'.mobile-search':'.desktop-search')).toBeHidden();
   await expect(page.locator(width>=1024?'.desktop-nav':'.app-nav')).toBeVisible();
   await expect(page.locator(width>=1024?'.app-nav':'.desktop-nav')).toBeHidden();
+ }
  }
  await page.locator('.desktop-search').click();await expect(page).toHaveURL(/#\/search/);
  await expect(page.locator('.page-masthead #page-title')).toBeVisible();

@@ -12,7 +12,7 @@ test('responsive concept layout, original reference and new screenshots across l
   try{
    for(const c of [old,next])await c.addInitScript(({lang,theme})=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(theme));}},{lang,theme});
    const a=await old.newPage(),b=await next.newPage();await a.goto('/#/home');await b.goto('/#/home');
-   await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v2.7.1');
+   await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v2.7.2');
    await expect(b.locator('html')).toHaveAttribute('data-theme',theme);await expect(b.locator('html')).toHaveAttribute('lang',lang);
    await expect(b.locator('.welcome-hero')).toBeVisible();await expect(b.locator('.dashboard-feature')).toHaveCount(7);
    for(const selector of ['.dashboard-progress','.dashboard-week','.dashboard-listening','.dashboard-voices','.today-panel','.resume-panel'])await expect(b.locator(selector)).toBeVisible();
