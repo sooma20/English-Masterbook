@@ -27,7 +27,7 @@ const pageInfo:Record<Exclude<Tab,'home'>,readonly [string,string,typeof House]>
  backup:['احمِ بيانات التعلم بالنسخ الاحتياطي','Protect your learning records with backups',Settings]
 };
 function PageMasthead({tab,t,go}:{tab:Tab;t:Translate;go:(tab:Tab)=>void}){
- if(tab==='home')return null;
+ if(tab==='home')return <h1 className="home-accessible-title" id="page-title" tabIndex={-1}>{t('تعلّم اللغة الإنجليزية بطريقة ذكية وممتعة','Learn English the smart, engaging way')}</h1>;
  const [ar,en,Icon]=pageInfo[tab];
  return <div className="page-masthead"><div className="page-breadcrumb"><button type="button" onClick={()=>go('home')} aria-label={t('العودة إلى الرئيسية','Return to home')}><House size={15} aria-hidden="true"/>{t('الرئيسية','Home')}</button><span aria-hidden="true">/</span><span>{t(...titles[tab])}</span></div><div className="page-masthead-main"><span className="page-masthead-icon"><Icon size={26} aria-hidden="true"/></span><div><h1 className="shell-page-title" id="page-title" tabIndex={-1}>{t(...titles[tab])}</h1><p>{t(ar,en)}</p></div></div></div>;
 }

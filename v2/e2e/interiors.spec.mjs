@@ -1,10 +1,10 @@
 import {test,expect} from '@playwright/test';
 test('modern header keeps logo, search and action targets contained full-width and LTR across both languages and seven widths',async({page})=>{
- await page.addInitScript(()=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify('ar'));localStorage.setItem('em-theme-v1',JSON.stringify('light'));}});
+ await page.addInitScript(()=>{if(location.protocol==='http:'){if(!localStorage.getItem('em-language'))localStorage.setItem('em-language',JSON.stringify('ar'));localStorage.setItem('em-theme-v1',JSON.stringify('light'));}});
  await page.goto('/#/home');await expect(page.locator('.modern-layout')).toBeVisible();
  for(const language of ['ar','en']){
   await page.evaluate(lang=>localStorage.setItem('em-language',JSON.stringify(lang)),language);await page.reload();await expect(page.locator('html')).toHaveAttribute('dir',language==='ar'?'rtl':'ltr');
-  await expect(page.locator('.app-header')).toHaveAttribute('dir','ltr');await expect(page.locator('.shell-page-title')).toHaveCount(0);await expect(page.locator('.welcome-hero h1#page-title')).toBeVisible();
+  await expect(page.locator('.app-header')).toHaveAttribute('dir','ltr');await expect(page.locator('.shell-page-title')).toHaveCount(0);await expect(page.locator('#page-title')).toHaveCount(1);await expect(page.locator('.home-accessible-title')).toHaveCSS('clip-path','inset(50%)');await expect(page.locator('.welcome-hero h2')).toBeVisible();
   await expect(page.getByText(language==='ar'?'رحلتك مع الإنجليزية':'Your English journey',{exact:true})).toHaveCount(0);
  for(const width of [320,390,768,1024,1280,1440,1920]){
   await page.setViewportSize({width,height:900});
@@ -23,13 +23,13 @@ test('modern header keeps logo, search and action targets contained full-width a
  }
  }
  await page.locator('.desktop-search').click();await expect(page).toHaveURL(/#\/search/);
- await expect(page.locator('.page-masthead #page-title')).toBeVisible();
+ await expect(page.locator('#page-title')).toHaveCount(1);await expect(page.locator('.page-masthead #page-title')).toBeVisible();
 });
 test('modern interior pages share contextual masthead and stay within viewport',async({page},testInfo)=>{
  await page.addInitScript(()=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify('en'));localStorage.setItem('em-theme-v1',JSON.stringify('dark'));}});
  const routes=['learn','library','favorites','search','conversations','conversations?lesson=coffee','reading','grammar','grammar?lesson=be','exercise','review','quiz','path?scope='+encodeURIComponent('الأفعال'),'lesson?lesson=verbs-0-1','learning-plan','placement','assistant','progress','settings','backup'];
  for(const route of routes){
-  await page.goto('/#/'+route);await expect(page.locator('.page-masthead #page-title')).toBeVisible();
+  await page.goto('/#/'+route);await expect(page.locator('#page-title')).toHaveCount(1);await expect(page.locator('.page-masthead #page-title')).toBeVisible();
   await expect(page.locator('.page-masthead-icon')).toBeVisible();
   await expect(page.locator('.page-masthead-main p')).not.toBeEmpty();
   await page.locator('.app-content .empty-state[role=status]').waitFor({state:'detached'});
