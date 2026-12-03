@@ -1,0 +1,36 @@
+import {test,expect} from '@playwright/test';
+test('modern header keeps logo, search and action targets contained across five widths and RTL',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify('ar'));localStorage.setItem('em-theme-v1',JSON.stringify('light'));}});
+ await page.goto('/#/home');await expect(page.locator('.modern-layout')).toBeVisible();
+ for(const width of [320,390,768,1024,1440]){
+  await page.setViewportSize({width,height:900});
+  await expect(page.locator('.brand-home')).toBeVisible();
+  await expect(page.locator('.brand-copy strong')).toHaveText('English Masterbook');
+  await expect(page.locator('.brand-mark img')).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>{
+   const h=document.querySelector('.app-header').getBoundingClientRect(),items=[...document.querySelectorAll('.app-header button')].filter(b=>b.getBoundingClientRect().width>0);
+   return h.left>=-2&&h.right<=innerWidth+2&&items.every(b=>{const r=b.getBoundingClientRect();return r.left>=h.left-1&&r.right<=h.right+1&&r.width>=44&&r.height>=44;})&&document.documentElement.scrollWidth<=innerWidth+2;
+  })).toBe(true);
+  await expect(page.locator(width>=1024?'.desktop-search':'.mobile-search')).toBeVisible();
+  await expect(page.locator(width>=1024?'.mobile-search':'.desktop-search')).toBeHidden();
+  await expect(page.locator(width>=1024?'.desktop-nav':'.app-nav')).toBeVisible();
+  await expect(page.locator(width>=1024?'.app-nav':'.desktop-nav')).toBeHidden();
+ }
+ await page.locator('.desktop-search').click();await expect(page).toHaveURL(/#\/search/);
+ await expect(page.locator('.page-masthead #page-title')).toBeVisible();
+});
+test('modern interior pages share contextual masthead and stay within viewport',async({page},testInfo)=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify('en'));localStorage.setItem('em-theme-v1',JSON.stringify('dark'));}});
+ const routes=['learn','library','favorites','search','conversations','conversations?lesson=coffee','reading','grammar','grammar?lesson=be','exercise','review','quiz','path?scope='+encodeURIComponent('الأفعال'),'lesson?lesson=verbs-0-1','learning-plan','placement','assistant','progress','settings','backup'];
+ for(const route of routes){
+  await page.goto('/#/'+route);await expect(page.locator('.page-masthead #page-title')).toBeVisible();
+  await expect(page.locator('.page-masthead-icon')).toBeVisible();
+  await expect(page.locator('.page-masthead-main p')).not.toBeEmpty();
+  await page.locator('.app-content .empty-state[role=status]').waitFor({state:'detached'});
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
+  if(['library','conversations','review','settings','progress'].includes(route))await testInfo.attach(route+'-modern-interior',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'});
+ }
+ await page.goto('/#/settings');await page.getByRole('button',{name:'Classic design',exact:true}).click();
+ await expect(page.locator('.classic-layout')).toBeVisible();await expect(page.locator('.page-masthead')).toHaveCount(0);
+ await page.getByRole('button',{name:'New design',exact:true}).click();await expect(page.locator('.page-masthead')).toBeVisible();
+});

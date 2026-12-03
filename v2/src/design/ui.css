@@ -202,3 +202,118 @@
 @media(prefers-reduced-motion:reduce){:where(.modern-layout) .featured-audio-track i{animation:none!important}}
 
 .layout-options{display:flex;gap:8px;flex-wrap:wrap}.layout-options button{flex:1;min-height:44px}.layout-preference p{color:var(--muted);font-size:14px}
+
+/* v2.7.1 unified interior design. Only modern mode is affected. */
+.modern-layout.app-layout{--ui-gap:14px;--ui-radius:18px;--ui-pad:18px;--interior-shadow:0 3px 12px var(--concept-header-shadow)}
+/* Header: reserve fixed touch targets, allow the title and search to shrink. */
+.app-layout.modern-layout .app-header{min-width:0;box-sizing:border-box;isolation:isolate}
+.app-layout.modern-layout .app-header .app-header-top{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.app-layout.modern-layout .brand-home{width:auto;min-width:0;max-width:100%;gap:8px;overflow:hidden}
+.app-layout.modern-layout .brand-copy{min-width:0;max-width:100%;overflow:hidden}
+.app-layout.modern-layout .brand-copy strong{display:block;font-size:clamp(12px,3.2vw,16px);line-height:1.2;overflow-wrap:normal;word-break:normal}
+.app-layout.modern-layout .brand-copy small{white-space:nowrap;line-height:1.2}
+.app-layout.modern-layout .app-header .header-actions{flex:none;gap:3px;min-width:0}
+.app-layout.modern-layout .app-header .shell-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0}
+.app-layout.modern-layout .review-notice>span{pointer-events:none;inset-inline-end:1px;top:1px}
+.app-layout.modern-layout .app-header .shell-icon:focus-visible,.app-layout.modern-layout .brand-home:focus-visible{outline-color:var(--concept-white);outline-offset:2px}
+.app-layout.modern-layout .header-summary{gap:8px}
+.app-layout.modern-layout .header-summary>span{border:1px solid var(--line);background:var(--surface);padding:8px 6px;border-radius:13px;justify-content:center}
+.app-layout.modern-layout .header-summary>span svg{color:var(--brand)}
+.app-layout.modern-layout .app-header .desktop-search{min-width:0}
+.app-layout.modern-layout .app-header .desktop-search svg{flex:none}
+.modern-layout .page-masthead{margin:12px 0 16px;min-width:0;padding:12px 16px 16px;border:1px solid var(--line);border-radius:var(--ui-radius);background:linear-gradient(135deg,var(--surface),var(--brand-soft));box-shadow:var(--shadow-card)}
+.modern-layout .page-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;font-size:12px;color:var(--muted);margin-bottom:7px}
+.modern-layout .page-breadcrumb button{display:inline-flex;align-items:center;gap:5px;background:transparent;color:var(--brand);padding:3px 4px;border:0;min-height:44px;font-size:12px}
+.modern-layout .page-breadcrumb>span:last-child{min-width:0;overflow-wrap:anywhere}
+.modern-layout .page-masthead-main{display:flex;align-items:center;gap:14px;min-width:0}
+.modern-layout .page-masthead-main>div{min-width:0;flex:1}
+.modern-layout .page-masthead-icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:15px;background:var(--brand-dark);color:var(--on-brand)}
+.app-layout.modern-layout .page-masthead .shell-page-title{margin:0;font-size:clamp(20px,2.4vw,29px);line-height:1.3;overflow-wrap:anywhere}
+.modern-layout .page-masthead p{font-size:13px;color:var(--muted);margin:5px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.modern-layout .app-content{min-width:0}
+.modern-layout .app-content :is(.page-intro,.ui-panel,.library-controls,.study,.grammar-page>section,.conversation-page>section,.placement-page>section,.learning-plan-page>section,.assistant-page>section,.settings-page>section,.backup-panel,.layout-preference,.progress-dashboard>section,.reading-page>section){background:var(--surface);border:1px solid var(--line);border-radius:var(--ui-radius);box-shadow:var(--shadow-card);min-width:0}
+.modern-layout .app-content :is(.page-intro,.library-controls,.grammar-page>section:first-child,.conversation-page>section:first-child,.placement-page>section:first-child,.assistant-page>section:first-child,.reading-page>section:first-child){background:linear-gradient(135deg,var(--surface) 50%,var(--brand-soft));padding:var(--ui-pad)}
+.modern-layout .app-content :is(.page-intro,.grammar-page,.conversation-page,.placement-page,.learning-plan-page,.assistant-page,.settings-page,.reading-page,.progress-dashboard) h2{font-size:clamp(17px,1.8vw,21px);line-height:1.4}
+.modern-layout .app-content :is(.back-path,.ui-text-action,.dashboard-text-link){font-weight:700}
+.modern-layout .app-content .back-path{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:44px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--brand);white-space:normal}
+.modern-layout .app-content .primary{border-radius:13px;min-height:46px;font-weight:750}
+.modern-layout .app-content :is(.quick-action,.option,.grammar-topic,.conversation-topic,.reading-link,.search-result){border-radius:13px;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.modern-layout .app-content :is(.quick-action,.grammar-topic,.conversation-topic,.reading-link,.search-result){border:1px solid var(--line);background:var(--surface-raised)}
+.modern-layout .app-content .option:not(.right):not(.wrong){background:var(--surface-raised);border-color:var(--line);color:var(--ink)}
+.modern-layout .app-content :is(.grammar-levels,.conversation-filters,.exercise-modes,.lp-options,.assistant-options,.library-tabs){gap:8px}
+.modern-layout .app-content :is(.grammar-levels,.conversation-filters,.exercise-modes,.lp-options,.assistant-options,.library-tabs) button{border-radius:12px;min-height:44px}
+.modern-layout .app-content :is(.library-controls,.conversation-page,.grammar-page,.learning-plan-page,.assistant-page,.settings-page,.placement-page,.reading-page){min-width:0}
+.modern-layout .app-content :is(.search-field,.conversation-search) input{min-width:0;width:100%;border-radius:12px;background:var(--surface);border-color:var(--line)}
+.modern-layout .app-content .word-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;margin:0;padding:14px;min-width:0;box-shadow:var(--shadow-card)}
+.modern-layout .app-content .word-card h3{font-size:19px;line-height:1.3;color:var(--ink)}
+.modern-layout .app-content .word-card .icon-button{flex:none;min-width:44px;min-height:44px;border-radius:12px}
+.modern-layout .app-content .library-page{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.modern-layout .app-content .library-page>section{margin:0}
+.modern-layout .app-content .library-examples{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.modern-layout .app-content .library-example,.modern-layout .app-content .grammar-example{border:1px solid var(--line);background:var(--surface-raised);border-radius:12px;padding:12px}
+.modern-layout .app-content .study{padding:clamp(18px,3vw,34px);min-height:250px;text-align:center}
+.modern-layout .app-content .study h2[lang=en]{font-size:clamp(26px,4vw,40px);line-height:1.25}
+.modern-layout .app-content .lesson-examples{background:var(--surface-raised);border-radius:14px;padding:12px}
+.modern-layout .app-content .grades{gap:10px}.modern-layout .app-content .grades button{min-height:52px;border-radius:12px}
+.modern-layout .app-content .voice-option{border-radius:13px}
+.modern-layout .app-content .voice-option[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft)}
+.modern-layout .app-content .lp-task{border-radius:14px}
+.modern-layout .app-content .settings-page{gap:14px}
+.modern-layout .app-content .settings-page h2{margin:4px 0 8px}
+.modern-layout .app-content .settings-page .setting-row{padding-block:3px}
+.modern-layout .layout-preference{padding:var(--ui-pad)}
+.modern-layout .app-content .metrics .metric{border:1px solid var(--line);background:var(--surface-raised);border-radius:14px;min-height:110px}
+.modern-layout .app-content .metric svg{color:var(--brand)}
+.modern-layout .app-content .progress-dashboard{gap:14px}
+.modern-layout .app-content .progress-dashboard>section{margin:0}
+.modern-layout .app-content .ui-feature{box-shadow:var(--shadow-card);border-radius:16px}
+.modern-layout .app-content .ui-feature .ui-icon{border-radius:12px}
+.modern-layout .app-content .paths-list .path-card{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-card)}
+.modern-layout .app-content .empty-state{border-radius:var(--ui-radius)}
+/* Restore home dashboard's intentionally dark plan panel despite shared surfaces. */
+.modern-layout .app-content .home-dashboard .today-panel{background:var(--brand-dark);color:var(--on-brand);border:0}
+@media(max-width:639px){
+ .modern-layout.app-layout{--ui-pad:14px;padding-top:max(6px,env(safe-area-inset-top))}
+ .app-layout.modern-layout .app-header{border-radius:15px;padding:8px;margin-bottom:10px}
+ .app-layout.modern-layout .app-header .app-header-top{gap:4px}
+ .app-layout.modern-layout .brand-home{gap:6px}
+ .app-layout.modern-layout .brand-mark{width:36px;height:36px}
+ .app-layout.modern-layout .app-header .header-actions{gap:0}
+ .app-layout.modern-layout .brand-copy strong{font-size:13px;white-space:normal;max-width:100%}
+ .app-layout.modern-layout .brand-copy small{font-size:10px}
+ .modern-layout .page-masthead{padding:9px 12px 13px;margin:10px 0 12px}
+ .modern-layout .page-masthead-icon{width:43px;height:43px;border-radius:12px}
+ .modern-layout .page-masthead-main{gap:10px}
+ .modern-layout .page-masthead-main p{font-size:12px}
+ .modern-layout .page-breadcrumb{margin-bottom:2px}
+ .modern-layout .app-content .word-card{padding:10px;gap:5px}
+ .modern-layout .app-content .grades{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:359px){.app-layout.modern-layout .brand-copy strong{font-size:12px}.app-layout.modern-layout .brand-mark{width:32px;height:32px}.app-layout.modern-layout .brand-home{gap:5px}.app-layout.modern-layout .app-header{padding-inline:6px}}
+@media(min-width:640px){
+ .modern-layout .app-content .library-page{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modern-layout .app-content .library-page>:not(.word-card){grid-column:1/-1}
+ .modern-layout .app-content .settings-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .modern-layout .app-content .settings-page>section{margin:0}
+ .modern-layout .app-content .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .modern-layout .app-content .metrics .metric{padding:12px}
+}
+@media(min-width:1024px){
+ .app-layout.modern-layout .app-header{padding:12px 16px;min-height:72px}
+ .app-layout.modern-layout .app-header .app-header-top{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:14px}
+ .app-layout.modern-layout .app-header .mobile-search{display:none}
+ .app-layout.modern-layout .app-header .brand-copy strong{font-size:16px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .app-layout.modern-layout .desktop-search kbd{display:none}
+ .app-layout.modern-layout .desktop-stat{max-width:110px;overflow:hidden}
+ .app-layout.modern-layout .desktop-nav{top:100px}
+ .modern-layout .page-masthead{padding:14px 20px 20px}
+ .modern-layout .app-content .conversation-page:has(> .conversation-topic){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .modern-layout .app-content .conversation-page:has(> .conversation-topic)>:not(.conversation-topic){grid-column:1/-1}
+ .modern-layout .app-content .conversation-topic{margin:0;min-height:84px}
+ .modern-layout .app-content .reading-page:has(> .reading-link){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .modern-layout .app-content .reading-page:has(> .reading-link)>:not(.reading-link){grid-column:1/-1}
+ .modern-layout .app-content .reading-page .reading-link{margin:0}
+ .modern-layout:is([data-route=lesson],[data-route=review],[data-route=exercise],[data-route=quiz],[data-route=placement]) .app-content{max-width:900px;margin-inline:auto;width:100%}
+}
+@media(min-width:1024px) and (max-width:1199px){.app-layout.modern-layout .desktop-stat{display:none}}
+@media(min-width:1280px){.app-layout.modern-layout .desktop-search kbd{display:block}.modern-layout .app-content .library-page{grid-template-columns:repeat(3,minmax(0,1fr))}}
