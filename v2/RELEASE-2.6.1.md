@@ -1,0 +1,6 @@
+# v2.6.1 — Approved Concept 2 branding
+- Replace graduation-cap header artwork with the user-approved purple EM / open book / audio / gold arrow mark. Source is a 192×192 optimized indexed PNG derived from the approved logo pack, not a new design. Original high-resolution artwork remains in the user pack.
+- Derive favicon (32), Apple touch icon (180), installable icons (192, 512) and a separately padded 512 maskable icon from the same approved source. Larger deployment icons are resampled from the optimized 192px asset, not native-resolution masters.
+- Preserve name, header footprint, theme, navigation, manifest id/start URL/scope, learning data, audio and storage schemas. The existing service worker precaches the brand and generated icons with content digests; no external image host.
+- Build verifies SHA-256 of the approved source and manifest/cache inclusion. Visual acceptance explicitly validates logo dimensions/geometry and masks only intentional logo and version changes while preserving all other strict pixel checks. Existing installed iOS home-screen icons may require removal and re-addition to refresh system artwork; do not clear learning data.
+- Await CI before monitored production deployment.
