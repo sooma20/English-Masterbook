@@ -1,0 +1,8 @@
+# v2.7.3 — Data-first responsive presentation
+User requested better alignment of the homepage and internal pages with the displayed information. Production v2.7.2 CI #211 succeeded. Backup ref: backup/pre-v2.7.3-production.
+- Modern home: compact welcome, prioritize due reviews, vocabulary goal, estimated level, daily plan and last lesson. Keep seven tools with live review/plan/course indicators; balanced mobile grid. Group progress, listening, voices and daily word separately. All existing actions remain.
+- Correct the home lesson completion ring to use current completed lessons (same source as Progress), not historical earned achievements. Label the rolling weekly vocabulary window as last seven days and show remaining entries or achieved.
+- Progress: show core dashboard first, then module summaries; maintain classic ordering. Existing metrics and definitions remain. Responsive sections, achievements and activity cards.
+- Library: retain original search result count, add visible/total vocabulary count and state/level styling. No changes to search, bookmarks, audio, curriculum or storage. Classic mode hides the new counter. Modern CSS refinements for learning hub, conversations, grammar, review, learning plan and settings; no new fake metrics.
+- Header and accessible page-title behavior from v2.7.2 retained. Classic layout remains selectable; previous exact production reference available for global rollback.
+- New browser regression checks for home ordering, agreement between home and progress, pagination and stored favorite across layout switching. Existing strict classic pixel check and performance gate retained. Visual device review and CI pending.
