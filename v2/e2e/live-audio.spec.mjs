@@ -5,7 +5,7 @@ test.beforeEach(async({context})=>{await context.addInitScript(()=>{
  let current=null;
  class FakeUtterance{constructor(text){this.text=text;this.lang='';this.rate=1;}}
  Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:FakeUtterance});
- Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak(u){current=u;u.onstart?.();},cancel(){const old=current;current=null;old?.onerror?.({error:'canceled'});},pause(){},resume(){}}});
+ Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{voiceURI:'local-fixture',name:'Local test voice',lang:'en-US',localService:true,default:true}],speak(u){current=u;u.onstart?.();},cancel(){const old=current;current=null;old?.onerror?.({error:'canceled'});},pause(){},resume(){}}});
  window.__audioTest={boundary(i,n){current?.onboundary?.({name:'word',charIndex:i,charLength:n});},end(){const u=current;current=null;u?.onend?.();},text(){return current?.text??'';},fail(){const u=current;current=null;u?.onerror?.({error:'synthesis-failed'});}};
 });});
 const noPanel=async page=>{await expect(page.locator('.live-audio-player,.live-audio-dock,.audio-dock-open,[data-testid="audio-transcript"]')).toHaveCount(0);await expect(page.getByRole('region',{name:'Live listening player'})).toHaveCount(0);};

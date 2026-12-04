@@ -444,3 +444,6 @@
  .modern-layout .progress-primary .progress-dashboard>.learning-goals{grid-template-columns:repeat(2,minmax(0,1fr))}
  .modern-layout .progress-primary .progress-dashboard>.learning-goals>h2{grid-column:1/-1}
 }
+
+/* Hybrid voice cards share real country flags and explicit source status. */
+.voice-flag{display:block;flex:none;width:32px;height:22px;object-fit:cover;border:1px solid var(--line);border-radius:4px;box-sizing:border-box}.voice-option:disabled,.dashboard-voice-select:disabled{opacity:.68;cursor:not-allowed}.dashboard-voice-select{min-height:44px}.dashboard-voice-row.missing{padding:4px}.voice-options .voice-option{min-height:88px}.voice-option[data-voice-source=local][aria-pressed=true],.dashboard-voice-row[data-voice-source=local].selected{border-color:var(--brand)}@media(max-width:420px){.voice-options{grid-template-columns:1fr}}

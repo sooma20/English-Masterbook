@@ -1,8 +1,8 @@
 import {test,expect} from '@playwright/test';
 test.beforeEach(async({context})=>{await context.addInitScript(()=>{
  if(location.protocol!=='http:')return;localStorage.setItem('em-language','"en"');
- const voice=(id,name,lang)=>({voiceURI:id,name,lang,localService:true,default:false});
- const voices=[voice('us-1','Ava Enhanced','en-US'),voice('us-2','Alex','en-US'),voice('gb-1','Daniel Enhanced','en-GB'),voice('gb-2','Kate Premium','en-GB')];let current=null;
+ const voice=(id,name,lang,localService=true)=>({voiceURI:id,name,lang,localService,default:false});
+ const voices=[voice('us-1','Ava Enhanced','en-US'),voice('us-2','Alex','en-US',false),voice('gb-1','Daniel Enhanced','en-GB',false),voice('gb-2','Kate Premium','en-GB',false)];let current=null;
  class FakeUtterance{constructor(text){this.text=text;this.lang='';this.rate=1;}}
  const synth=new EventTarget();Object.assign(synth,{getVoices:()=>voices,speak(u){current=u;u.onstart?.();},cancel(){const old=current;current=null;old?.onerror?.({error:'canceled'});},pause(){},resume(){}});
  Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:FakeUtterance});Object.defineProperty(window,'speechSynthesis',{configurable:true,value:synth});

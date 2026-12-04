@@ -35,8 +35,8 @@ export function InlineAudioButton({text,t,label,ariaLabel,className='audio',size
  const accessible=phase==='playing'?t('إيقاف مؤقت','Pause'):phase==='paused'?t('استئناف','Resume'):phase==='loading'?t('إيقاف','Stop'):phase==='error'?status:ariaLabel??idleLabel;
  function click(){if(!player)return;if(phase==='playing'){player.pause();return;}if(phase==='paused'){player.resume();return;}if(phase==='loading'){player.stop();return;}if(local){if(onPlay)onPlay();else player.play([text]);}else{ctx?.claim(id);player.play([text]);}}
  const Icon=phase==='paused'?Play:phase==='loading'?Square:phase==='error'?RotateCcw:playIcon?Play:Volume2;
- return <button type="button" className={className+(busy?' inline-audio-active':'')} data-audio-phase={phase} aria-label={accessible} onClick={click}>
+ return <button type="button" className={className+(busy?' inline-audio-active':'')} data-audio-phase={phase} data-audio-source={busy&&player?.fallback?'local-fallback':undefined} title={busy&&player?.fallback?t('الصوت المحلي الاحتياطي','Local fallback voice'):undefined} aria-label={accessible} onClick={click}>
  {phase==='playing'?<span className="inline-wave" aria-hidden="true" style={{width:size,height:size}}>{Array.from({length:5},(_,i)=><i key={i}/>)}</span>:<Icon size={size} aria-hidden="true"/>}
- {!iconOnly&&<span>{status}</span>}
+ {!iconOnly&&<span>{status}{busy&&player?.fallback?' · '+t('محلي','Local'):''}</span>}
  </button>;
 }
