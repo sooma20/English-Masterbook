@@ -1,5 +1,6 @@
 import type {AudioDriver,SpeechEvents} from './controller';
 import type {KokoroVoice} from './kokoroCatalog';
+import {clipKey,readClip,saveClip} from './generatedClipCache';
 let worker:Worker|undefined,sequence=0;
 let pending:{id:number;reject:(e:Error)=>void;resolve:(b:Blob)=>void}|undefined;
 function reset(){worker?.terminate();worker=undefined;const p=pending;pending=undefined;p?.reject(Error('Synthesis cancelled'));}
@@ -53,8 +54,19 @@ export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
     unlock.connect(ctx.destination);unlock.onended=()=>unlock.disconnect();unlock.start();
    }
    void ready.then(()=>console.debug('[Kokoro] audio-unlocked'),()=>{});
-   request=synthesize(text,voice,rate);
-   void request.promise.then(async blob=>{
+   void (async()=>{
+    let key:string|undefined;
+    try{key=await clipKey(text,voice,rate);}catch{/* Storage is optional. */}
+    if(!current())return;
+    let blob=key?await readClip(key):undefined;
+    if(!current())return;
+    if(blob){console.debug('[Kokoro] clip-cache-hit');}
+    else{
+     request=synthesize(text,voice,rate);
+     blob=await request.promise;
+     if(!current())return;
+     if(key)void saveClip(key,blob).catch(()=>{});
+    }
     if(!current())return;request=undefined;
     console.debug('[Kokoro] decoding');
     const buffer=await ctx.decodeAudioData(await blob.arrayBuffer());
@@ -68,7 +80,7 @@ export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
     if(ctx.state!=='running')throw Error('Audio context suspended');
     const node=ctx.createBufferSource();source=node;node.buffer=buffer;node.connect(ctx.destination);
     node.onended=()=>finish(false);node.start();console.debug('[Kokoro] playing');events.start();
-   }).catch(e=>{console.debug('[Kokoro] playback-error: '+String(e?.message??e));finish(true);});
+   })().catch(e=>{console.debug('[Kokoro] playback-error: '+String(e?.message??e));finish(true);});
   }catch{finish(true);}
  }
  return {speak,cancel,pause:()=>{if(context&&source){const run=generation;void context.suspend().catch(()=>{if(run===generation)fail?.();});}},resume:()=>{if(context&&source){const run=generation;void context.resume().catch(()=>{if(run===generation)fail?.();});}}};
