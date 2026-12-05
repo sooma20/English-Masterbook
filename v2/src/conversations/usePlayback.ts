@@ -20,7 +20,7 @@ export function usePlayback(accent:string,rate:number,voiceURI='',previewOnly=fa
    resume:()=>{if(owner===controller){if(remoteActive)neural?.resume();else if(supported)window.speechSynthesis.resume();}},
    speak:(text,speed,events)=>{if(owner!==controller){events.error();return;}
     let voices:SpeechSynthesisVoice[]=[];try{if(supported)voices=window.speechSynthesis.getVoices?.()??[];}catch{}
-    const voice=resolveHybridVoice(voices,voiceURI,accent,navigator.onLine!==false,previewOnly);
+    const voice=settings?resolveVoice(voices,voiceURI,accent):resolveHybridVoice(voices,voiceURI,accent,navigator.onLine!==false,previewOnly);
     const local=resolveVoice(voices,'',accent);
     function speakWith(chosen:SpeechSynthesisVoice,allowFallback:boolean){
      if(!live||owner!==controller)return;
