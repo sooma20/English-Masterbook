@@ -21,3 +21,11 @@ GitHub Pages is static and cannot execute this module. Host a separate HTTPS ser
 Reference: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech
 
 Run adapter tests from v2: node --test tests/neural-speech.test.mjs
+
+## Phase 2 — client integration (disabled until authenticated bootstrap)
+
+The client now contains a neural MP3 driver, a gated four-slot catalog in Settings and Dashboard, and a single-owner playback integration. No external request occurs in the default browser mode. A future authenticated bootstrap must call configureNeuralSpeech with a trusted HTTPS endpoint and a callback returning a short-lived per-user access token. Do not supply a shared or provider key; do not persist access tokens. This configuration must be installed before mounting the app; on logout or identity change, unmount the app to cancel audio and clear driver memory caches, then clear/reconfigure the integration before remounting. The API must validate issuer, audience, expiration and quota.
+
+Optional cache is per driver and memory-only (24 clips / 8 MiB; individual response limit 2 MiB). It defaults to off, disappears on unmount, and is not a persistent offline download feature. Real MP3 playing/ended events drive sentence highlighting; no fabricated word timings. Actual mobile autoplay acceptance, token acquisition, authenticated hosting, persistent opt-in cache, and end-to-end cloud synthesis remain release blockers.
+
+Client unit tests: node --experimental-strip-types --test tests/neural-client.test.mjs
