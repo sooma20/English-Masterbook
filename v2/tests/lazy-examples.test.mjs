@@ -5,8 +5,9 @@ import {examples,studyEntry,hasExamples} from '../src/curriculum/examples.ts';
 import {entries} from '../src/data.ts';
 import {filterEntries} from '../src/design/library.ts';
 test('all original example pairs preserve their exact released text and order',()=>{
- assert.equal(Object.keys(examples).length,466);assert.equal(Object.values(examples).flat().length,932);
- let h=2166136261;for(const c of JSON.stringify(examples))h=Math.imul(h^c.charCodeAt(0),16777619);
+ const original=Object.fromEntries(Object.entries(examples).filter(([id])=>Number(id)<546));
+ assert.equal(Object.keys(original).length,466);assert.equal(Object.values(original).flat().length,932);assert.equal(Object.keys(examples).length,514);
+ let h=2166136261;for(const c of JSON.stringify(original))h=Math.imul(h^c.charCodeAt(0),16777619);
  assert.equal((h>>>0).toString(16),'9d5ddac8');
  for(const e of entries){assert.equal(hasExamples(e.id),!!examples[e.id]);assert.deepEqual(studyEntry(e.id).examples,examples[e.id]??[]);}
  assert.ok(filterEntries({query:'Please check the connection',category:'',level:'',state:'',favorites:false,saved:{},stateOf:()=> 'new'}).some(e=>e.id===0));
@@ -24,7 +25,7 @@ test('cold startup validates historical data without examples and loads the comp
  assert.deepEqual(parseBackup({format:'english-masterbook',schema:1,createdAt:new Date().toISOString(),data:{'em-exercises-v1':[attempt]}}).data['em-exercises-v1'],[attempt]);
  assert.equal(examplesReady(),false);
  const a=loadExamples(),b=loadExamples();assert.equal(a,b);await a;
- assert.equal(examplesReady(),true);assert.equal(Object.keys(examples).length,466);assert.equal(studyEntry(0).examples[0].en,'Please check the connection.');
+ assert.equal(examplesReady(),true);assert.equal(Object.keys(examples).length,514);assert.equal(studyEntry(0).examples[0].en,'Please check the connection.');
  `;
  const run=spawnSync(process.execPath,['--experimental-strip-types','--input-type=module','-e',script],{encoding:'utf8',timeout:30000});
  assert.equal(run.status,0,run.stdout+'\n'+run.stderr);

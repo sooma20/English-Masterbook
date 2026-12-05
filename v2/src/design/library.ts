@@ -2,7 +2,7 @@ import {entries} from '../data.ts';
 import {units,type CEFR} from '../curriculum/catalog.ts';
 import {studyEntry} from '../curriculum/examples.ts';
 export type LearningState='new'|'learning'|'established';
-const pathNames:Record<string,string>={'الأفعال':'Essential Verbs الأفعال الأساسية','الدعم الفني':'Technical Support','الشبكات':'Networking الشبكات والاتصالات','المشاريع':'Project Management إدارة المشاريع','المراسلات':'Business Correspondence المراسلات المهنية','الروابط اللغوية':'English Connectors','البرمجة':'Programming البرمجة والتطوير','السفر والحياة':'Travel & Daily Life السفر والحياة اليومية','الجمل العملية':'Practical Sentences'};
+const pathNames:Record<string,string>={'الأفعال':'Essential Verbs الأفعال الأساسية','الدعم الفني':'Technical Support','الشبكات':'Networking الشبكات والاتصالات','المشاريع':'Project Management إدارة المشاريع','المراسلات':'Business Correspondence المراسلات المهنية','الروابط اللغوية':'English Connectors','البرمجة':'Programming البرمجة والتطوير','السفر والحياة':'Travel & Daily Life السفر والحياة اليومية','الجمل العملية':'Practical Sentences',"المحادثة اليومية":"Daily Conversation المحادثة اليومية","إنجليزية السفر":"Travel English إنجليزية السفر","مقابلات العمل":"Job Interviews مقابلات العمل","كتابة البريد المهني":"Professional Email Writing كتابة البريد المهني"};
 const entryUnits=new Map(units.flatMap(u=>u.lessons.flatMap(l=>l.entryIds.map(id=>[id,u] as const))));
 export const normalize=(v:string)=>v.normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').trim();
 export const matches=(text:string,query:string)=>{const haystack=normalize(text);return normalize(query).split(/\s+/).every(w=>haystack.includes(w));};

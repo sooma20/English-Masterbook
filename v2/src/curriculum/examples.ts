@@ -1,7 +1,8 @@
+import {practicalEntries} from './practical-expansion.ts';
 import {qualityEntries} from './quality-expansion.ts';
 import {legacyWordTypes,contextLabels} from './word-metadata.ts';
 import {expansion} from './expansion.ts';
-const newTypes=new Map([...expansion,...qualityEntries].map(e=>[e.id,e.wordType]));
+const newTypes=new Map([...expansion,...qualityEntries,...practicalEntries].map(e=>[e.id,e.wordType]));
 import {entries} from '../data.ts';
 import {examplesFor} from './examples-data.ts';
 export {examples,hasExamples,loadExamples,examplesReady,type Example} from './examples-data.ts';
