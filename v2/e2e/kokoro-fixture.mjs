@@ -13,13 +13,16 @@ export async function installKokoroFixture(context){
    terminate(){this.dead=true;request=null;}
   }
   window.Worker=function(url,options){return String(url).includes('kokoro-worker.js')?new FakeWorker():new NativeWorker(url,options);};
-  class FakeAudio{
-   play(){current=this;this.onplaying?.();return Promise.resolve();}
-   pause(){}
-   removeAttribute(){if(current===this){current=null;request=null;}}
-   load(){}
+  class FakeAudioContext{
+   constructor(){this.state='suspended';this.destination={};}
+   resume(){this.state='running';return Promise.resolve();}
+   suspend(){this.state='suspended';return Promise.resolve();}
+   decodeAudioData(){return Promise.resolve({});}
+   createBufferSource(){
+    return {connect(){},disconnect(){},start(){current=this;},stop(){if(current===this){current=null;request=null;}}};
+   }
   }
-  window.Audio=FakeAudio;
+  window.AudioContext=FakeAudioContext;
   window.__kokoroTest={voice:()=>request?.voice??null,text:()=>request?.text??'',end(){current?.onended?.();},fail(){failNext=true;},current:()=>!!current};
  });
 }
