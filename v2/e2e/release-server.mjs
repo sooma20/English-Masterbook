@@ -8,12 +8,12 @@ export async function releaseServer(){
  const server=createServer(async(req,res)=>{
   try{
    const pathname=new URL(req.url,'http://localhost').pathname;
-   if(req.method!=='GET'||!pathname.startsWith(prefix)){res.writeHead(404);res.end();return;}
+   if(!['GET','HEAD'].includes(req.method)||!pathname.startsWith(prefix)){res.writeHead(404);res.end();return;}
    const relative=decodeURIComponent(pathname.slice(prefix.length))||'index.html',file=resolve(root,relative);
    if(!file.startsWith(root+sep)){res.writeHead(404);res.end();return;}
    let bytes=await readFile(file);
    if(relative==='sw.js'&&revision===2){const text=bytes.toString('utf8').replace(/const CACHE=PREFIX\+'([a-f0-9]+)';/,"const CACHE=PREFIX+'$1-test-upgrade';");bytes=Buffer.from(text);}
-   res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream','Cache-Control':'no-store'});res.end(bytes);
+   res.writeHead(200,{'Content-Type':mime[extname(file)]??'application/octet-stream','Cache-Control':'no-store','Content-Length':bytes.length});res.end(req.method==='HEAD'?undefined:bytes);
   }catch{res.writeHead(404);res.end();}
  });
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
