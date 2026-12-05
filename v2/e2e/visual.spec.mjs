@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+const candidateVersion=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const digest=b=>createHash('sha256').update(b).digest('hex');
 // The user explicitly requested a new visual identity and desktop layout. The
 // old pixel-equality reference is intentionally obsolete for this redesign.
@@ -12,7 +14,7 @@ test('responsive concept layout, original reference and new screenshots across l
   try{
    for(const c of [old,next])await c.addInitScript(({lang,theme})=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(theme));}},{lang,theme});
    const a=await old.newPage(),b=await next.newPage();await a.goto('/#/home');await b.goto('/#/home');
-   await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v2.7.4');
+   await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v'+candidateVersion);
    await expect(b.locator('html')).toHaveAttribute('data-theme',theme);await expect(b.locator('html')).toHaveAttribute('lang',lang);
    await expect(b.locator('.welcome-hero')).toBeVisible();await expect(b.locator('.dashboard-feature')).toHaveCount(7);
    for(const selector of ['.dashboard-progress','.dashboard-week','.dashboard-listening','.dashboard-voices','.today-panel','.resume-panel'])await expect(b.locator(selector)).toBeVisible();
