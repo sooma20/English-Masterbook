@@ -1,9 +1,9 @@
 // Use the upstream Kokoro bundle with its own matched ONNX runtime.
-const pack=new URL('./kokoro-pack/v4/',self.location.href);
-const cacheName='em-kokoro-pack-v4-'+encodeURIComponent(new URL('./',self.location.href).pathname);
+const pack=new URL('./kokoro-pack/v5/',self.location.href);
+const cacheName='em-kokoro-pack-v5-'+encodeURIComponent(new URL('./',self.location.href).pathname);
 const modelId='onnx-community/Kokoro-82M-v1.0-ONNX';
 const upstream='https://huggingface.co/'+modelId+'/resolve/main/';
-const allowed=new Set(['config.json','tokenizer.json','tokenizer_config.json','onnx/model_quantized.onnx','voices/af_heart.bin','voices/am_michael.bin','voices/bf_emma.bin','voices/bm_george.bin']);
+const allowed=new Set(['config.json','tokenizer.json','tokenizer_config.json','onnx/model_quantized.onnx','onnx/model_uint8.onnx','voices/af_heart.bin','voices/am_michael.bin','voices/bf_emma.bin','voices/bm_george.bin']);
 const originalFetch=self.fetch.bind(self);
 self.fetch=async(input,options)=>{
  let url=new URL(typeof input==='string'||input instanceof URL?input:input.url,self.location.href);
@@ -43,22 +43,28 @@ self.onmessage=async ({data})=>{
      transformersEnv.backends.onnx.wasm.proxy=false;
      transformersEnv.useBrowserCache=false;
     }
-    progress(webkit?'cpu-runtime':'upstream-runtime');
+    progress(webkit?'cpu-runtime-uint8':'upstream-runtime-q8');
     progress('model-load');
-    return KokoroTTS.from_pretrained(modelId,{dtype:'q8',device:'wasm',progress_callback:info=>{
+    return KokoroTTS.from_pretrained(modelId,{dtype:webkit?'uint8':'q8',device:'wasm',progress_callback:info=>{
      if(info?.status==='initiate'||info?.status==='done'||info?.status==='ready')self.postMessage({id,stage:'model-'+info.status,asset:typeof info.file==='string'?info.file.split('/').at(-1).slice(0,100):undefined});
     }});
    })();
   }
   const tts=await model;
   progress('generate');
-  const audio=await tts.generate(text,{voice,speed});
+  // Measure phonemization/tokenization separately from the expensive ONNX call.
+  const generateIds=tts.generate_from_ids;
+  let audio;
+  if(typeof generateIds==='function'){
+   tts.generate_from_ids=function(...args){progress('inference');return generateIds.apply(this,args);};
+   try{audio=await tts.generate(text,{voice,speed});}finally{tts.generate_from_ids=generateIds;}
+  }else audio=await tts.generate(text,{voice,speed});
   const blob=audio.toBlob();
   if(!blob.size||blob.size>16*1024*1024)throw Error('Invalid audio');
   self.postMessage({id,blob,stage:'generated'});
  }catch(e){
   model=undefined;
-  const detail=stage==='generate'?'Inference failed':String(e?.message??e).slice(0,500);
+  const detail=(stage==='generate'||stage==='inference')?'Inference failed':String(e?.message??e).slice(0,500);
   self.postMessage({id,error:true,stage,detail});
  }
  finally{busy=false;}

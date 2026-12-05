@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {releaseServer} from './release-server.mjs';
 
-test('real Kokoro generates all four voices and regenerates offline after reload',async({page,context})=>{
+test('real Kokoro generates all four voices and regenerates offline after reload',async({page,context,browserName})=>{
  test.setTimeout(900000);
  const server=await releaseServer();
  const diagnostics=[];
@@ -36,6 +36,8 @@ test('real Kokoro generates all four voices and regenerates offline after reload
   const panel=page.getByTestId('speech-pack');
   await panel.getByRole('button',{name:'Download voices for offline use'}).click();
   await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:240000});
+  const modelFiles=await page.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith('em-kokoro-pack-v5-'));if(!name)return [];return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname.split('/').at(-1)).filter(n=>n.endsWith('.onnx'));});
+  expect(modelFiles).toEqual([browserName==='webkit'?'model_uint8.onnx':'model_quantized.onnx']);
   const ids=['af_heart','am_michael','bf_emma','bm_george'];
   async function generateAll(){
    const group=page.getByRole('group',{name:'Choose pronunciation voice'});
