@@ -1,0 +1,81 @@
+import {test,expect} from '@playwright/test';
+import {releaseServer} from './release-server.mjs';
+
+test('real Kokoro generates all four voices and regenerates offline after reload',async({page,context,browserName})=>{
+ test.setTimeout(900000);
+ const server=await releaseServer();
+ const diagnostics=[];
+ page.on('console',m=>{if(m.text().startsWith('[Kokoro]')){diagnostics.push(m.text());console.log(m.text());}});
+ page.on('pageerror',e=>diagnostics.push('Page error: '+e.message));
+ await context.addInitScript(()=>{
+  if(location.protocol!=='http:')return;
+  localStorage.setItem('em-language','"en"');
+  // Observe real native Worker traffic without replacing or mocking synthesis.
+  const NativeWorker=window.Worker;
+  window.__realKokoro=[];
+  window.Worker=class extends NativeWorker{
+   constructor(url,options){
+    super(url,options);
+    if(!String(url).includes('kokoro-worker.js'))return;
+    this.__voices=new Map();
+    this.addEventListener('message',async({data})=>{
+     if(!data?.blob)return;
+     const bytes=new Uint8Array(await data.blob.arrayBuffer());
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+     window.__realKokoro.push({voice:this.__voices.get(data.id),size:bytes.length,magic:String.fromCharCode(...bytes.slice(0,4)),hash,nonzero:bytes.slice(44).some(x=>x!==0)});
+    });
+   }
+   postMessage(data,...rest){if(this.__voices&&data?.voice)this.__voices.set(data.id,data.voice);return super.postMessage(data,...rest);}
+  };
+ });
+ try{
+  await page.goto(server.base+'#/settings');
+  await expect(page.locator('#page-title')).toHaveText('Settings');
+  await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible({timeout:60000});
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller),{timeout:30000}).toBe(true);
+  const panel=page.getByTestId('speech-pack');
+  await panel.getByRole('button',{name:'Download voices for offline use'}).click();
+  await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:240000});
+  const ids=['af_heart','am_michael','bf_emma','bm_george'];
+  async function generateAll(){
+   const group=page.getByRole('group',{name:'Choose pronunciation voice'});
+   const preview=page.locator('.quick-action[data-audio-phase]');
+   for(let i=0;i<ids.length;i++){
+    const voice=ids[i];
+    console.log('Real inline synthesis: '+voice);
+    await group.locator('[data-voice-slot='+voice+']').click();
+    await expect(preview).toBeVisible();
+    // Record transitions so a short clip cannot finish between polling intervals.
+    await preview.evaluate(el=>{
+     window.__audioPhases=[];
+     const observer=new MutationObserver(()=>window.__audioPhases.push(el.dataset.audioPhase));
+     observer.observe(el,{attributes:true,attributeFilter:['data-audio-phase']});
+     window.__stopAudioObserver=()=>observer.disconnect();
+    });
+    await preview.click();
+    await expect.poll(()=>page.evaluate(()=>window.__audioPhases.includes('playing')||window.__audioPhases.includes('error')),{timeout:185000}).toBe(true);
+    expect(await page.evaluate(()=>window.__audioPhases.includes('playing')),'Actual playback for '+voice).toBe(true);
+    await expect(preview).toHaveAttribute('data-audio-phase','completed',{timeout:30000});
+    await expect.poll(()=>page.evaluate(()=>window.__realKokoro.length),{timeout:15000}).toBe(i+1);
+    await page.evaluate(()=>window.__stopAudioObserver());
+   }
+   const results=await page.evaluate(()=>window.__realKokoro);
+   expect(results.map(x=>x.voice)).toEqual(ids);
+   for(const result of results){expect(result.magic).toBe('RIFF');expect(result.size).toBeGreaterThan(4800);expect(result.nonzero).toBe(true);}
+   expect(new Set(results.map(x=>x.hash)).size).toBe(4);
+   await expect(page.locator('.live-audio-dock,.live-audio-player')).toHaveCount(0);
+  }
+  await generateAll();
+  if(browserName==='webkit')expect(diagnostics.some(s=>s.includes('phonemizer-ready')),'Actual eSpeak initialization in WebKit').toBe(true);
+  // An isolated no-store origin is stopped, rather than using browser-specific
+  // offline emulation that may block service-worker requests before interception.
+  await server.stop();
+  await expect(fetch(server.base,{signal:AbortSignal.timeout(3000)})).rejects.toThrow();
+  await page.reload({timeout:60000});
+  await expect(page.locator('#page-title')).toHaveText('Settings',{timeout:60000});
+  await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:60000});
+  await generateAll();
+  if(browserName==='webkit')expect(diagnostics.filter(s=>s.includes('phonemizer-ready')).length,'Cold offline eSpeak initialization').toBeGreaterThanOrEqual(2);
+ }catch(e){console.error('Kokoro stages: '+diagnostics.join(' | '));throw e;}
+ finally{await server.stop();}
+});

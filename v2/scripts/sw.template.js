@@ -3,6 +3,8 @@ const scopePath=new URL(scope).pathname;
 // Keep the original canonical prefix for compatibility, but never share new caches with another scope.
 const PREFIX=scopePath==='/English-Masterbook/'?'english-masterbook-pwa-':'english-masterbook-scope-'+encodeURIComponent(scopePath)+'-';
 const CACHE=PREFIX+'__BUILD_ID__';
+const speechPack=new URL('kokoro-pack/v6/',scope).href;
+const speechCache='em-kokoro-pack-v6-'+encodeURIComponent(scopePath);
 const FILES=__PRECACHE__;
 const DIGESTS=__DIGESTS__;
 const urls=FILES.map(p=>new URL(p,scope).href),shell=new URL('index.html',scope).href,marker=new URL('.em-cache-manifest',scope).href;
@@ -17,6 +19,7 @@ async function repair(cache){for(const [i,url] of urls.entries()){if(await cache
 self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')event.waitUntil(self.skipWaiting());else if(['CHECK_CACHE','REPAIR_CACHE'].includes(event.data?.type)&&event.ports?.[0]){const port=event.ports[0];event.waitUntil((async()=>{try{const cache=await caches.open(CACHE);port.postMessage({ready:event.data.type==='REPAIR_CACHE'?await repair(cache):await ready(cache)});}catch{port.postMessage({ready:false});}})());}});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keep=new Set([CACHE,...await previous()]);for(const n of await caches.keys())if(n.startsWith(PREFIX)&&!keep.has(n)&&await owns(await caches.open(n)))await caches.delete(n);await self.clients.claim();})());});
 self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||!url.href.startsWith(scope))return;
+if(url.href.startsWith(speechPack)&&!url.search&&!req.headers.has('range')){event.respondWith((async()=>{const cache=await caches.open(speechCache);const saved=await cache.match(req);if(saved)return saved;return fetch(req);})());return;}
 if(req.mode==='navigate'){event.respondWith((async()=>{const cache=await caches.open(CACHE);return (await cache.match(shell))||fetch(req);})());return;}
 if(urls.includes(url.href)){event.respondWith((async()=>{const cache=await caches.open(CACHE);return (await cache.match(req))||fetch(req);})());return;}
 if(url.href.startsWith(new URL('assets/',scope).href)&&/\.(js|css)$/.test(url.pathname)){event.respondWith((async()=>{for(const n of await previous()){const cached=await (await caches.open(n)).match(req);if(cached)return cached;}return fetch(req);})());}

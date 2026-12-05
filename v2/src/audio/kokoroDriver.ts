@@ -1,0 +1,75 @@
+import type {AudioDriver,SpeechEvents} from './controller';
+import type {KokoroVoice} from './kokoroCatalog';
+let worker:Worker|undefined,sequence=0;
+let pending:{id:number;reject:(e:Error)=>void;resolve:(b:Blob)=>void}|undefined;
+function reset(){worker?.terminate();worker=undefined;const p=pending;pending=undefined;p?.reject(Error('Synthesis cancelled'));}
+function synthesize(text:string,voice:KokoroVoice,speed:number){
+ if(pending)reset();
+ if(!worker){
+  worker=new Worker(new URL('./kokoro-worker.js',document.baseURI),{type:'module'});
+  worker.onmessage=({data})=>{
+   const p=pending;if(!p||data.id!==p.id)return;
+   if(data.stage)console.debug('[Kokoro] worker '+data.stage+(data.asset?' '+data.asset:''));
+   if(!data.error&&!(data.blob instanceof Blob))return; // Stage-only messages are not terminal.
+   pending=undefined;
+   if(data.error){console.debug('[Kokoro] worker error '+(data.stage??'unknown')+': '+(data.detail??'No detail'));reset();p.reject(Error('Synthesis failed at '+(data.stage??'unknown')));}else p.resolve(data.blob);
+  };
+  worker.onerror=reset;
+ }
+ const id=++sequence;
+ const promise=new Promise<Blob>((resolve,reject)=>{pending={id,resolve,reject};worker!.postMessage({id,text,voice,speed});});
+ return {promise,cancel:()=>{if(pending?.id===id)reset();}};
+}
+// Resume Web Audio synchronously from the user gesture before model inference starts.
+// Reuse one context; only the active driver owns a source.
+let audioContext:AudioContext|undefined;
+function getContext(){
+ if(!audioContext||audioContext.state==='closed'){
+  const Ctor=window.AudioContext??(window as Window&{webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
+  if(!Ctor)throw Error('Web Audio unavailable');
+  audioContext=new Ctor();
+ }
+ return audioContext;
+}
+export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
+ let generation=0,request:ReturnType<typeof synthesize>|undefined,source:AudioBufferSourceNode|undefined,context:AudioContext|undefined;
+ let fail:(()=>void)|undefined;
+ function cancel(){
+  ++generation;request?.cancel();request=undefined;fail=undefined;
+  if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=undefined;}
+  context=undefined;
+ }
+ function speak(text:string,rate:number,events:SpeechEvents){
+  cancel();const run=generation;const current=()=>generation===run;
+  const finish=(error:boolean)=>{if(!current())return;cancel();if(error)events.error();else events.end();};
+  fail=()=>finish(true);
+  try{
+   const ctx=getContext();context=ctx;
+   // Call resume in the original click stack, not after awaiting download.
+   const ready=ctx.resume();
+   // Start a silent frame in the initiating gesture to unlock Web Audio on mobile.
+   if(typeof ctx.createBuffer==='function'){
+    const unlock=ctx.createBufferSource();unlock.buffer=ctx.createBuffer(1,1,ctx.sampleRate);
+    unlock.connect(ctx.destination);unlock.onended=()=>unlock.disconnect();unlock.start();
+   }
+   void ready.then(()=>console.debug('[Kokoro] audio-unlocked'),()=>{});
+   request=synthesize(text,voice,rate);
+   void request.promise.then(async blob=>{
+    if(!current())return;request=undefined;
+    console.debug('[Kokoro] decoding');
+    const buffer=await ctx.decodeAudioData(await blob.arrayBuffer());
+    if(!current())return;
+    // Do not block decoding on a resume promise which Firefox can leave pending.
+    if(ctx.state!=='running'){
+     console.debug('[Kokoro] awaiting audio output');
+     await Promise.race([Promise.all([ready,ctx.resume()]),new Promise((_,reject)=>setTimeout(()=>reject(Error('Audio output unavailable')),10000))]);
+    }
+    if(!current())return;
+    if(ctx.state!=='running')throw Error('Audio context suspended');
+    const node=ctx.createBufferSource();source=node;node.buffer=buffer;node.connect(ctx.destination);
+    node.onended=()=>finish(false);node.start();console.debug('[Kokoro] playing');events.start();
+   }).catch(e=>{console.debug('[Kokoro] playback-error: '+String(e?.message??e));finish(true);});
+  }catch{finish(true);}
+ }
+ return {speak,cancel,pause:()=>{if(context&&source){const run=generation;void context.suspend().catch(()=>{if(run===generation)fail?.();});}},resume:()=>{if(context&&source){const run=generation;void context.resume().catch(()=>{if(run===generation)fail?.();});}}};
+}
