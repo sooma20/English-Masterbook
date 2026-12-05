@@ -1,4 +1,4 @@
-import {mkdtemp,mkdir,readFile,writeFile,copyFile,readdir,rm,stat} from 'node:fs/promises';
+import {mkdtemp,mkdir,readFile,writeFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -35,7 +35,17 @@ try{
  const runtime=await unpack('onnxruntime-web@'+ort,'ort');
  await add('kokoro.web.js',await readFile(join(kokoro,'dist/kokoro.web.js')));
  await add('KOKORO-LICENSE.txt',await readFile(join(kokoro,'LICENSE')));
- await add('ORT-LICENSE.txt',await readFile(join(runtime,'LICENSE')));
+ // Some onnxruntime-web npm distributions omit the root LICENSE file.
+ // Preserve the upstream MIT license even when it is absent from the tarball.
+ // Source: https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+ const ortPackage=JSON.parse(await readFile(join(runtime,'package.json'),'utf8'));
+ if(ortPackage.name!=='onnxruntime-web'||ortPackage.version!==ort||ortPackage.license!=='MIT')throw Error('Unexpected ONNX runtime identity or license');
+ const ortRoot=await readdir(runtime);
+ const ortLicense=ortRoot.find(name=>/^licen[cs]e(?:\.(?:txt|md))?$/i.test(name));
+ const license=ortLicense?await readFile(join(runtime,ortLicense)):Buffer.from("MIT License\n\nCopyright (c) Microsoft Corporation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",'utf8');
+ await add('ORT-LICENSE.txt',license);
+ console.log('ONNX license:',ortLicense??'bundled upstream MIT license');
+ for(const notice of ortRoot.filter(name=>/^(?:third[-_ ]?party[-_ ]?notices?|notices?)(?:\.(?:txt|md))?$/i.test(name)))await add('ORT-'+notice,await readFile(join(runtime,notice)));
  const files=(await readdir(join(runtime,'dist'))).filter(name=>/^ort-wasm-simd-threaded.*\.(mjs|wasm)$/.test(name));
  if(!files.some(x=>x.endsWith('.wasm'))||!files.some(x=>x.endsWith('.mjs')))throw Error('Matching ORT assets missing');
  for(const file of files)await add('wasm/'+file,await readFile(join(runtime,'dist',file)));
