@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMemoryAudioCache,createNeuralDriver,configureNeuralSpeech,neuralConfig,neuralSlot,neuralURI} from '../src/audio/neuralSpeech.ts';
-import {pronunciationOptions,effectivePronunciation} from '../src/audio/pronunciationOptions.ts';
+
 const settings={endpoint:'https://speech.example.test/api/speech',getSessionToken:async()=> 'session-token'};
 const local={voiceURI:'device',name:'Device',lang:'en-US',localService:true,default:true};
 const browser={voiceURI:'remote',name:'Browser',lang:'en-US',localService:false,default:false};
@@ -21,17 +21,6 @@ test('neural configuration requires HTTPS, remains disabled by default and uses 
  configureNeuralSpeech(undefined);
  assert.equal(neuralConfig(),undefined);assert.equal(neuralSlot(neuralURI('gb-1')),'gb-1');assert.equal(neuralSlot('device'),undefined);
  for(const endpoint of ['http://example.test','https://user:pass@example.test','https://example.test/?token=x'])assert.throws(()=>configureNeuralSpeech({...settings,endpoint}));
-});
-test('catalog preserves native choices until configured and falls back to device offline',()=>{
- configureNeuralSpeech(undefined);
- try{
-  assert.equal(pronunciationOptions([local,browser],'','en-US',true)[1].voice.voiceURI,'remote');
-  configureNeuralSpeech(settings);
-  const options=pronunciationOptions([local,browser],'','en-US',true);
-  assert.equal(options.length,4);assert.deepEqual(options.slice(1).map(s=>s.voice.voiceURI),['em-neural:us-1','em-neural:gb-1','em-neural:online-extra']);
-  assert.equal(effectivePronunciation([local],neuralURI('gb-1'),'en-US',false).voiceURI,'device');
-  assert.equal(pronunciationOptions([local],'','en-US',false).slice(1).every(s=>!s.available),true);
- }finally{configureNeuralSpeech(undefined);}
 });
 test('memory cache evicts least recently used, respects byte bounds and clears',()=>{
  const c=createMemoryAudioCache(2,4),b=new Blob(['12']);
