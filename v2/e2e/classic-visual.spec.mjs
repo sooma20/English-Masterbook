@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+const candidateVersion='v'+JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const digest=b=>createHash('sha256').update(b).digest('hex');
 // Decode PNGs on a dedicated blank page (no app CSP or storage is modified).
 // Only per-channel rounding of up to 2/255 is accepted, with a small total
@@ -34,7 +36,7 @@ test('classic rollback retains immutable navigation and Learning Hub geometry an
    for(const c of [old,next])await c.addInitScript(({lang,theme})=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(theme));localStorage.setItem('em-layout-mode-v1','classic');}},{lang,theme});
    const a=await old.newPage(),b=await next.newPage();
    await a.goto('/#/learn');await b.goto('/#/learn');
-   for(const [p,version] of [[a,'v2.5.5'],[b,'v2.7.4']]){
+   for(const [p,version] of [[a,'v2.5.5'],[b,candidateVersion]]){
     await expect(p.locator('.ui-feature-grid')).toBeVisible();await expect(p.locator('html')).toHaveAttribute('data-theme',theme);await expect(p.locator('html')).toHaveAttribute('lang',lang);await expect(p.locator('.app-nav button[aria-current=page]')).toHaveText(lang==='ar'?'تعلّم':'Learn');await expect(p.locator('.brand-copy small')).toHaveText(version);
     await p.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
    }
