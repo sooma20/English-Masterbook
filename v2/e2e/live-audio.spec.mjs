@@ -29,3 +29,14 @@ test('conversation uses original dialogue and line buttons without a separate pl
  await expect(page.locator('[data-audio-phase="playing"]')).toHaveCount(1);await noPanel(page);
  await page.evaluate(()=>window.__kokoroTest.end());await expect(page.locator('[data-audio-phase="playing"]')).toHaveCount(0);
 });
+
+test('dictation checks actual spoken text, reveals comparison only after submission',async({page})=>{
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=dictation');
+ const card=page.locator('.exercise-card'),btn=card.locator('button.audio');await btn.click();await expect(btn).toHaveAttribute('data-audio-phase','playing');
+ const spoken=await page.evaluate(()=>window.__kokoroTest.text());expect(spoken.length).toBeGreaterThan(0);
+ await expect(card).not.toContainText(spoken);await expect(card.locator('.dictation-feedback')).toHaveCount(0);
+ await card.getByRole('textbox',{name:'Answer in English'}).fill(spoken+' unrelated');await card.getByRole('button',{name:'Check',exact:true}).click();
+ await expect(card.locator('.exercise-result')).toContainText(spoken);await expect(card.locator('.dictation-feedback')).toContainText('Extra word');
+ await expect(card.getByRole('textbox')).toBeDisabled();await expect(card.getByRole('button',{name:'Check',exact:true})).toBeDisabled();
+ await card.getByRole('button',{name:'Next question'}).click();await expect(card.locator('.dictation-feedback')).toHaveCount(0);await expect(card.getByRole('textbox')).toHaveValue('');
+});
