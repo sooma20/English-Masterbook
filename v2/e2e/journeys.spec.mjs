@@ -22,14 +22,14 @@ test('vocabulary study, favorites, review, quiz and scoped exercises persist',as
  await open(page,'favorites','Favorites');await expect(page.locator('.word-card').filter({has:page.getByRole('heading',{name:'Check',exact:true})})).toBeVisible();
  await open(page,'review?lesson=verbs-0-1','Smart review');await button(page,'Reveal meaning').click();await button(page,'Good').click();await expect.poll(async()=> (await data(page,'em-reviews-v1'))?.length).toBe(1);
  await open(page,'quiz','Meaning quiz');await page.locator('.quiz-card .option').first().click();await expect.poll(async()=> (await data(page,'em-events-v2'))?.length).toBe(1);
- await open(page,'exercise?lesson=support-50-2&mode=translation','Interactive exercises');await expect(button(page,'Translation')).toHaveAttribute('aria-pressed','true');await page.getByRole('textbox',{name:'Answer in English'}).fill('Incident');await button(page,'Check').click();await expect(page.locator('.exercise-result')).toContainText('Correct');await expect.poll(()=>data(page,'em-exercises-v1')).toEqual([expect.objectContaining({id:56,correct:true,lessonId:'support-50-2',version:2})]);
+ await open(page,'exercise?lesson=support-50-2&mode=translation','Interactive exercises');await expect(button(page,'Translation')).toHaveAttribute('aria-pressed','true');await page.getByRole('textbox',{name:'Answer in English'}).fill('Incident');await button(page,'Check').click();await expect(page.locator('.exercise-result')).toContainText('Correct');await expect.poll(()=>data(page,'em-exercises-v1')).toEqual([expect.objectContaining({id:56,correct:true,lessonId:'support-50-2',version:3})]);
  for(const mode of ['Multiple choice','Fill in the blank','Sentence order','Listening','Dictation','Context phrase selection']){await button(page,mode).click();await expect(page.locator('.exercise-card')).toBeVisible();}
  await page.reload();await expect.poll(async()=> (await data(page,'em-exercises-v1'))?.length).toBe(1);
 });
 test('grammar, conversation, reading and integrated XP',async({page})=>{
  await open(page,'grammar?lesson=be','English grammar');await writer(page);await button(page,'Studied — start practice').click();
- for(const [i,answer] of ['am','Is','are'].entries())await page.locator('.grammar-question').nth(i).getByRole('button',{name:answer,exact:true}).click();
- await expect(page.getByText('Well done, lesson completed!',{exact:false})).toBeVisible();await expect.poll(async()=> (await data(page,'em-grammar-v1'))?.be?.best).toBe(3);
+ for(const [i,answer] of ["am","Is","are","are","is","are","Am","are"].entries())await page.locator('.grammar-question').nth(i).getByRole('button',{name:answer,exact:true}).click();
+ await expect(page.getByText('Well done, lesson completed!',{exact:false})).toBeVisible();await expect.poll(async()=> (await data(page,'em-grammar-v1'))?.be?.best).toBe(8);
  await open(page,'conversations?lesson=coffee','English conversations');await button(page,'Mark dialogue studied').click();await page.getByRole('button',{name:/Role Customer/}).click();for(const answer of ['Hello. Can I have a small coffee, please?','Yes, please. How much is it?','Here is my card.'])await page.locator('.conversation-question').getByRole('button',{name:answer,exact:true}).click();await button(page,'Go to quiz').click();await button(page,'A small coffee').click();await button(page,'have').click();await expect(page.locator('.conversation-heading')).toContainText('Completed');
  await open(page,'reading?lesson=coffee','Reading practice');await button(page,'A small coffee').click();await expect.poll(async()=> (await data(page,'em-learning-activity-v1'))?.reading?.length).toBe(1);
  await open(page,'progress','Progress');await expect(page.getByText('Unified learning activity',{exact:true})).toBeVisible();await expect(page.locator('.header-summary')).toContainText('65 XP');await expect(page.locator('.header-summary')).toContainText('1');
@@ -61,7 +61,7 @@ test('production offline cold lazy routes, persisted data and local text safety'
  try{
   await open(page,'settings','Settings',base);await writer(page);await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const cached=await page.evaluate(async()=>{const names=await caches.keys();const out=[];for(const n of names.filter(n=>n.startsWith('english-masterbook-pwa-')))out.push(...(await (await caches.open(n)).keys()).map(r=>r.url));return out;});
-  expect(cached.some(url=>/AssistantPage-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>url.endsWith('/index.html'))).toBe(true);
+  expect(cached.some(url=>/AssistantPage-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>/examples-bank-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>url.endsWith('/index.html'))).toBe(true);
   await page.evaluate(async()=>{for(const n of (await caches.keys()).filter(n=>n.startsWith('english-masterbook-pwa-'))){const c=await caches.open(n),target=(await c.keys()).find(r=>/AssistantPage-.*\.js$/.test(r.url));if(target)await c.delete(target);}window.dispatchEvent(new Event('online'));});await expect(page.getByText('Offline storage is not ready yet. Open the app while online.',{exact:true})).toBeVisible();await button(page,'Repair offline files').click();await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();
   // WebKit setOffline can reject requests before the SW sees them (Playwright #42775).
   // Stop the actual isolated origin in BOTH browsers; the server sets no-store.
@@ -69,7 +69,7 @@ test('production offline cold lazy routes, persisted data and local text safety'
   if(browserName==='chromium')await context.setOffline(true);
   await open(page,'assistant','Learning assistant',base);await page.getByRole('textbox',{name:'Request text'}).fill('<img src=x onerror=alert(1)>');await button(page,'Show answer').click();await expect(page.locator('.assistant-user')).toContainText('<img src=x onerror=alert(1)>');await expect(page.locator('.assistant-user img')).toHaveCount(0);
   await open(page,'grammar?lesson=be','English grammar',base);await expect(page.locator('.grammar-rule')).toBeVisible();
-  await open(page,'lesson?lesson=verbs-0-1','Study lesson',base);await button(page,'Save').click();await page.reload();await expect(page.locator('#page-title')).toHaveText('Study lesson');await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});
+  await open(page,'lesson?lesson=verbs-0-1','Study lesson',base);await expect(page.locator('.lesson-examples')).toContainText('Please check the connection.');await button(page,'Save').click();await page.reload();await expect(page.locator('#page-title')).toHaveText('Study lesson');await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});
   await open(page,'reading?lesson=coffee','Reading practice',base);await expect(page.locator('.reading-page')).toBeVisible();expect(external).toEqual([]);
  }finally{if(browserName==='chromium')await context.setOffline(false);await server.stop();}
 });

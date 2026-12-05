@@ -4,25 +4,54 @@ import {clipKey,readClip,saveClip} from './generatedClipCache';
 class SynthesisFailure extends Error{constructor(readonly stage:string){super('Synthesis failed at '+stage);}}
 let worker:Worker|undefined,sequence=0;
 let pending:{id:number;reject:(e:Error)=>void;resolve:(b:Blob)=>void}|undefined;
-function reset(){worker?.terminate();worker=undefined;const p=pending;pending=undefined;p?.reject(Error('Synthesis cancelled'));}
-// Explicitly release the large ONNX session on navigation/reload. The
-// generated clips remain in Cache Storage; a new page gets a fresh session.
+type Preparation={id:number;resolve:()=>void;reject:(e:Error)=>void;promise:Promise<void>};
+let preparation:Preparation|undefined;
+function reset(){
+ worker?.terminate();worker=undefined;
+ const p=pending;pending=undefined;p?.reject(Error('Synthesis cancelled'));
+ const warm=preparation;preparation=undefined;warm?.reject(Error('Preparation cancelled'));
+}
 if(typeof window!=='undefined')window.addEventListener('pagehide',reset);
-function synthesize(text:string,voice:KokoroVoice,speed:number){
- if(pending)reset();
- if(!worker){
-  worker=new Worker(new URL('./kokoro-worker.js',document.baseURI),{type:'module'});
-  worker.onmessage=({data})=>{
-   const p=pending;if(!p||data.id!==p.id)return;
-   if(data.stage)console.debug('[Kokoro] worker '+data.stage+(data.asset?' '+data.asset:''));
-   if(!data.error&&!(data.blob instanceof Blob))return; // Stage-only messages are not terminal.
-   pending=undefined;
-   if(data.error){console.debug('[Kokoro] worker error '+(data.stage??'unknown')+': '+(data.detail??'No detail'));reset();p.reject(new SynthesisFailure(data.stage??'unknown'));}else p.resolve(data.blob);
-  };
-  worker.onerror=reset;
- }
+function ensureWorker(){
+ if(worker)return worker;
+ worker=new Worker(new URL('./kokoro-worker.js',document.baseURI),{type:'module'});
+ worker.onmessage=({data})=>{
+  const warm=preparation;
+  if(warm&&data.id===warm.id){
+   if(data.stage)console.debug('[Kokoro] preparation '+data.stage);
+   if(data.error){preparation=undefined;reset();warm.reject(new SynthesisFailure(data.stage??'unknown'));}
+   else if(data.prepared===true){preparation=undefined;warm.resolve();}
+   return;
+  }
+  const p=pending;if(!p||data.id!==p.id)return;
+  if(data.stage)console.debug('[Kokoro] worker '+data.stage+(data.asset?' '+data.asset:''));
+  if(!data.error&&!(data.blob instanceof Blob))return;
+  pending=undefined;
+  if(data.error){console.debug('[Kokoro] worker error '+(data.stage??'unknown')+': '+(data.detail??'No detail'));reset();p.reject(new SynthesisFailure(data.stage??'unknown'));}else p.resolve(data.blob);
+ };
+ worker.onerror=reset;
+ return worker;
+}
+export function prepareKokoro(){
+ if(pending)return {promise:Promise.reject(Error('Audio is busy')),cancel:()=>{}};
+ if(preparation){const {id,promise}=preparation;return {promise,cancel:()=>{if(preparation?.id===id)reset();}};}
  const id=++sequence;
- const promise=new Promise<Blob>((resolve,reject)=>{pending={id,resolve,reject};worker!.postMessage({id,text,voice,speed});});
+ let resolve!:()=>void,reject!:(e:Error)=>void;
+ const promise=new Promise<void>((a,b)=>{resolve=a;reject=b;});
+ preparation={id,resolve,reject,promise};
+ try{ensureWorker().postMessage({id,prepare:true});}
+ catch(e){preparation=undefined;reset();reject(e instanceof Error?e:Error('Preparation failed'));}
+ return {promise,cancel:()=>{if(preparation?.id===id)reset();}};
+}
+function synthesize(text:string,voice:KokoroVoice,speed:number){
+ // Foreground playback wins if optional preparation is still running.
+ // Once preparation completes, reuse its initialized worker.
+ if(pending||preparation)reset();
+ const id=++sequence;
+ const promise=new Promise<Blob>((resolve,reject)=>{
+  try{const w=ensureWorker();pending={id,resolve,reject};w.postMessage({id,text,voice,speed});}
+  catch(e){pending=undefined;reset();reject(e);}
+ });
  return {promise,cancel:()=>{if(pending?.id===id)reset();}};
 }
 // Resume Web Audio synchronously from the user gesture before model inference starts.
