@@ -28,8 +28,8 @@ test('vocabulary study, favorites, review, quiz and scoped exercises persist',as
 });
 test('grammar, conversation, reading and integrated XP',async({page})=>{
  await open(page,'grammar?lesson=be','English grammar');await writer(page);await button(page,'Studied — start practice').click();
- for(const [i,answer] of ['am','Is','are'].entries())await page.locator('.grammar-question').nth(i).getByRole('button',{name:answer,exact:true}).click();
- await expect(page.getByText('Well done, lesson completed!',{exact:false})).toBeVisible();await expect.poll(async()=> (await data(page,'em-grammar-v1'))?.be?.best).toBe(3);
+ for(const [i,answer] of ["am","Is","are","are","is","are","Am","are"].entries())await page.locator('.grammar-question').nth(i).getByRole('button',{name:answer,exact:true}).click();
+ await expect(page.getByText('Well done, lesson completed!',{exact:false})).toBeVisible();await expect.poll(async()=> (await data(page,'em-grammar-v1'))?.be?.best).toBe(8);
  await open(page,'conversations?lesson=coffee','English conversations');await button(page,'Mark dialogue studied').click();await page.getByRole('button',{name:/Role Customer/}).click();for(const answer of ['Hello. Can I have a small coffee, please?','Yes, please. How much is it?','Here is my card.'])await page.locator('.conversation-question').getByRole('button',{name:answer,exact:true}).click();await button(page,'Go to quiz').click();await button(page,'A small coffee').click();await button(page,'have').click();await expect(page.locator('.conversation-heading')).toContainText('Completed');
  await open(page,'reading?lesson=coffee','Reading practice');await button(page,'A small coffee').click();await expect.poll(async()=> (await data(page,'em-learning-activity-v1'))?.reading?.length).toBe(1);
  await open(page,'progress','Progress');await expect(page.getByText('Unified learning activity',{exact:true})).toBeVisible();await expect(page.locator('.header-summary')).toContainText('65 XP');await expect(page.locator('.header-summary')).toContainText('1');
