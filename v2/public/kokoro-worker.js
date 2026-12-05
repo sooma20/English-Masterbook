@@ -86,7 +86,9 @@ self.onmessage=async ({data})=>{
   self.postMessage({id,blob,stage:'generated'});
  }catch(e){
   model=undefined;
-  const detail=(stage==='generate'||stage==='inference')?'Inference failed':String(e?.message??e).slice(0,500);
+  // Preserve the actual runtime diagnostic while redacting the requested text.
+  const raw=String(e?.message??e);
+  const detail=(typeof text==='string'&&text?raw.split(text).join('[speech text]'):raw).slice(0,500);
   self.postMessage({id,error:true,stage,detail});
  }
  finally{busy=false;}

@@ -1,9 +1,13 @@
 import type {AudioDriver,SpeechEvents} from './controller';
 import type {KokoroVoice} from './kokoroCatalog';
 import {clipKey,readClip,saveClip} from './generatedClipCache';
+class SynthesisFailure extends Error{constructor(readonly stage:string){super('Synthesis failed at '+stage);}}
 let worker:Worker|undefined,sequence=0;
 let pending:{id:number;reject:(e:Error)=>void;resolve:(b:Blob)=>void}|undefined;
 function reset(){worker?.terminate();worker=undefined;const p=pending;pending=undefined;p?.reject(Error('Synthesis cancelled'));}
+// Explicitly release the large ONNX session on navigation/reload. The
+// generated clips remain in Cache Storage; a new page gets a fresh session.
+if(typeof window!=='undefined')window.addEventListener('pagehide',reset);
 function synthesize(text:string,voice:KokoroVoice,speed:number){
  if(pending)reset();
  if(!worker){
@@ -13,7 +17,7 @@ function synthesize(text:string,voice:KokoroVoice,speed:number){
    if(data.stage)console.debug('[Kokoro] worker '+data.stage+(data.asset?' '+data.asset:''));
    if(!data.error&&!(data.blob instanceof Blob))return; // Stage-only messages are not terminal.
    pending=undefined;
-   if(data.error){console.debug('[Kokoro] worker error '+(data.stage??'unknown')+': '+(data.detail??'No detail'));reset();p.reject(Error('Synthesis failed at '+(data.stage??'unknown')));}else p.resolve(data.blob);
+   if(data.error){console.debug('[Kokoro] worker error '+(data.stage??'unknown')+': '+(data.detail??'No detail'));reset();p.reject(new SynthesisFailure(data.stage??'unknown'));}else p.resolve(data.blob);
   };
   worker.onerror=reset;
  }
@@ -62,8 +66,14 @@ export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
     if(!current())return;
     if(blob){console.debug('[Kokoro] clip-cache-hit');}
     else{
-     request=synthesize(text,voice,rate);
-     blob=await request.promise;
+     // Recover once from a transient inference failure with the same exact
+     // voice and text. Cancellation or any other error must not retry.
+     try{request=synthesize(text,voice,rate);blob=await request.promise;}
+     catch(e){
+      if(!current()||!(e instanceof SynthesisFailure)||e.stage!=='inference')throw e;
+      console.debug('[Kokoro] inference-retry');
+      request=synthesize(text,voice,rate);blob=await request.promise;
+     }
      if(!current())return;
      if(key)void saveClip(key,blob).catch(()=>{});
     }
