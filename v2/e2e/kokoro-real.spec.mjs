@@ -43,6 +43,8 @@ test('real Kokoro generates all four voices and regenerates offline after reload
    for(let i=0;i<ids.length;i++){
     const voice=ids[i];
     console.log('Real inline synthesis: '+voice);
+    await page.getByRole('group',{name:'Choose accent'}).locator('[data-voice-accent='+ (voice.startsWith('b')?'en-GB':'en-US') +']').click();
+    await expect(group.getByRole('button')).toHaveCount(2);
     await group.locator('[data-voice-slot='+voice+']').click();
     await expect(preview).toBeVisible();
     // Record transitions so a short clip cannot finish between polling intervals.
@@ -66,6 +68,23 @@ test('real Kokoro generates all four voices and regenerates offline after reload
    await expect(page.locator('.live-audio-dock,.live-audio-player')).toHaveCount(0);
   }
   await generateAll();
+  // Repeated preview must play from the generated WAV, not run the model again.
+  const preview=page.locator('.quick-action[data-audio-phase]');
+  const before=diagnostics.filter(s=>s.includes('clip-cache-hit')).length;
+  const started=Date.now();
+  await preview.click();
+  await expect(preview).toHaveAttribute('data-audio-phase','playing',{timeout:2000});
+  console.log('Cached speech startup ms:',Date.now()-started);
+  await expect(preview).toHaveAttribute('data-audio-phase','completed',{timeout:30000});
+  expect(await page.evaluate(()=>window.__realKokoro.length)).toBe(4);
+  expect(diagnostics.filter(s=>s.includes('clip-cache-hit')).length).toBe(before+1);
+  // Keep the independent cold offline inference gate; clear generated clips only.
+  // Check persisted audio after reload first, then explicitly remove the generated cache.
+  await expect.poll(()=>page.evaluate(async()=>{
+   const names=(await caches.keys()).filter(n=>n.startsWith('em-generated-speech-v1-'));
+   const counts=await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).length));
+   return counts.reduce((a,b)=>a+b,0);
+  }),{timeout:15000}).toBe(4);
   if(browserName==='webkit')expect(diagnostics.some(s=>s.includes('phonemizer-ready')),'Actual eSpeak initialization in WebKit').toBe(true);
   // An isolated no-store origin is stopped, rather than using browser-specific
   // offline emulation that may block service-worker requests before interception.
@@ -73,6 +92,13 @@ test('real Kokoro generates all four voices and regenerates offline after reload
   await expect(fetch(server.base,{signal:AbortSignal.timeout(3000)})).rejects.toThrow();
   await page.reload({timeout:60000});
   await expect(page.locator('#page-title')).toHaveText('Settings',{timeout:60000});
+  await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:60000});
+  await preview.click();
+  await expect(preview).toHaveAttribute('data-audio-phase','playing',{timeout:2000});
+  await expect(preview).toHaveAttribute('data-audio-phase','completed',{timeout:30000});
+  expect(await page.evaluate(()=>window.__realKokoro.length)).toBe(0);
+  await page.evaluate(async()=>{for(const n of await caches.keys())if(n.startsWith('em-generated-speech-v1-'))await caches.delete(n);});
+  await page.reload({timeout:60000});
   await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:60000});
   await generateAll();
   if(browserName==='webkit')expect(diagnostics.filter(s=>s.includes('phonemizer-ready')).length,'Cold offline eSpeak initialization').toBeGreaterThanOrEqual(2);

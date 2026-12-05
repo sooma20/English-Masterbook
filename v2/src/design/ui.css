@@ -447,3 +447,11 @@
 
 /* Hybrid voice cards share real country flags and explicit source status. */
 .voice-flag{display:block;flex:none;width:32px;height:22px;object-fit:cover;border:1px solid var(--line);border-radius:4px;box-sizing:border-box}.voice-option:disabled,.dashboard-voice-select:disabled{opacity:.68;cursor:not-allowed}.dashboard-voice-select{min-height:44px}.dashboard-voice-row.missing{padding:4px}.voice-options .voice-option{min-height:88px}.voice-option[data-voice-source=local][aria-pressed=true],.dashboard-voice-row[data-voice-source=local].selected{border-color:var(--brand)}@media(max-width:420px){.voice-options{grid-template-columns:1fr}}
+
+/* One shared accent selector, above the two available gender choices. */
+.voice-accent-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:4px 6px;min-width:0}
+.voice-accent-picker button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:8px 5px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:650;font-size:13px}
+.voice-accent-picker button[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.voice-accent-picker .voice-flag{width:25px;height:17px}.voice-accent-picker button span{min-width:0;overflow-wrap:anywhere}
+.voice-picker .voice-options .voice-option{min-height:66px}.voice-picker .voice-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:360px){.voice-picker .voice-options .voice-option{flex-direction:column;align-items:flex-start;padding:8px}}

@@ -18,7 +18,7 @@ test('responsive concept layout, original reference and new screenshots across l
    await expect(b.locator('html')).toHaveAttribute('data-theme',theme);await expect(b.locator('html')).toHaveAttribute('lang',lang);
    await expect(b.locator('.welcome-hero')).toBeVisible();await expect(b.locator('.dashboard-feature')).toHaveCount(7);
    for(const selector of ['.dashboard-progress','.dashboard-week','.dashboard-listening','.dashboard-voices','.today-panel','.resume-panel'])await expect(b.locator(selector)).toBeVisible();
-   await expect(b.locator('.dashboard-voice-row')).toHaveCount(4);await expect(b.locator('.featured-line')).toHaveCount(2);
+   await expect(b.locator('.dashboard-voice-row')).toHaveCount(2);await expect(b.locator('.featured-line')).toHaveCount(2);
    const logo=b.locator('.brand-mark img');await expect.poll(()=>logo.evaluate(el=>el.complete&&el.naturalWidth===192)).toBe(true);
    await expect.poll(()=>b.locator('.welcome-art').evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
    const desktop=await b.evaluate(()=>innerWidth>=1024);
@@ -29,7 +29,7 @@ test('responsive concept layout, original reference and new screenshots across l
     await b.locator('.app-content .empty-state[role=status]').waitFor({state:'detached'});
     await expect.poll(()=>b.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
     if(route==='learn')await expect(b.locator('.ui-feature-grid .ui-feature')).toHaveCount(9);
-    if(route==='settings')await expect(b.locator('.voice-options .voice-option')).toHaveCount(4);
+    if(route==='settings')await expect(b.locator('.voice-options .voice-option')).toHaveCount(2);
    }
    await b.goto('/#/home');await b.locator('.welcome-hero').waitFor();
    for(const p of [a,b])await p.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});

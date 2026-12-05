@@ -31,7 +31,7 @@ export function InlineAudioButton({text,t,label,ariaLabel,className='audio',size
  const phase=player&&(local?active:ctx?.activeId===id)?player.state.phase:'idle';
  const busy=phase==='playing'||phase==='paused'||phase==='loading';
  const idleLabel=label??t('استمع','Listen');
- const status=phase==='playing'?t('جارٍ الاستماع','Playing'):phase==='paused'?t('استئناف','Resume'):phase==='loading'?t('جارٍ البدء','Starting'):phase==='error'?t('تعذر الصوت، أعد المحاولة','Audio unavailable, retry'):idleLabel;
+ const status=phase==='playing'?t('جارٍ الاستماع','Playing'):phase==='paused'?t('استئناف','Resume'):phase==='loading'?t('جارٍ تجهيز الصوت…','Preparing audio…'):phase==='error'?t('تعذر الصوت، أعد المحاولة','Audio unavailable, retry'):idleLabel;
  const accessible=phase==='playing'?t('إيقاف مؤقت','Pause'):phase==='paused'?t('استئناف','Resume'):phase==='loading'?t('إيقاف','Stop'):phase==='error'?status:ariaLabel??idleLabel;
  function click(){if(!player)return;if(phase==='playing'){player.pause();return;}if(phase==='paused'){player.resume();return;}if(phase==='loading'){player.stop();return;}if(local){if(onPlay)onPlay();else player.play([text]);}else{ctx?.claim(id);player.play([text]);}}
  const Icon=phase==='paused'?Play:phase==='loading'?Square:phase==='error'?RotateCcw:playIcon?Play:Volume2;
