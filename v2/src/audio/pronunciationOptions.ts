@@ -1,20 +1,10 @@
-import {hybridVoiceOptions,resolveHybridVoice,resolveVoice,type DeviceVoice,type VoiceSlot} from './voices.ts';
-import {neuralConfig,neuralURI,neuralSlot} from './neuralSpeech.ts';
-const catalog:readonly DeviceVoice[]=[
- {voiceURI:neuralURI('us-1'),name:'Jenny Neural',lang:'en-US',localService:false,default:false},
- {voiceURI:neuralURI('gb-1'),name:'Sonia Neural',lang:'en-GB',localService:false,default:false},
- {voiceURI:neuralURI('online-extra'),name:'Christopher Neural',lang:'en-US',localService:false,default:false}
-];
-// These are catalog descriptors for the UI, never passed to SpeechSynthesisUtterance.
-export function pronunciationOptions(voices:readonly DeviceVoice[],selected:string,accent:string,connected:boolean):VoiceSlot[]{
- if(!neuralConfig())return hybridVoiceOptions(voices,selected,accent,connected);
- const local=resolveVoice(voices,selected,accent);
- return [
-  {id:'offline',locale:local?.lang??accent,online:false,voice:local,available:!!local},
-  ...catalog.map((voice):VoiceSlot=>({id:neuralSlot(voice.voiceURI)!,locale:voice.lang,online:true,voice,available:connected}))
- ];
+import {kokoroVoices,kokoroURI,kokoroVoice} from './kokoroCatalog.ts';
+import type {DeviceVoice} from './voices.ts';
+export type KokoroSlot={id:string;locale:string;online:boolean;voice:DeviceVoice;available:boolean};
+export function pronunciationOptions(_voices:readonly DeviceVoice[],_selected:string,_accent:string,_connected:boolean):KokoroSlot[]{
+ return kokoroVoices.map(v=>({id:v.id,locale:v.lang,online:false,voice:{voiceURI:kokoroURI(v.id),name:v.label,lang:v.lang,localService:true,default:v.id==='af_heart'},available:typeof Worker!=='undefined'}));
 }
 export function effectivePronunciation(voices:readonly DeviceVoice[],selected:string,accent:string,connected:boolean):DeviceVoice|undefined{
- if(!neuralConfig())return resolveHybridVoice(voices,selected,accent,connected);
- return (connected?catalog.find(voice=>voice.voiceURI===selected):undefined)??resolveVoice(voices,selected,accent);
+ const uri=kokoroURI(kokoroVoice(selected,accent));
+ return pronunciationOptions(voices,selected,accent,connected).find(slot=>slot.voice.voiceURI===uri)?.voice;
 }
