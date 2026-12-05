@@ -4,7 +4,7 @@ test('data-first home, library pagination and progress agree with saved learning
  await page.goto('/#/home');await expect(page.locator('.dashboard-continuation')).toBeVisible();
  await expect(page.locator('.dashboard-continuation .ui-metric')).toHaveCount(3);
  const order=await page.evaluate(()=>{const a=document.querySelector('.dashboard-continuation'),b=document.querySelector('.dashboard-main-grid');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)&&a.getBoundingClientRect().top<b.getBoundingClientRect().top;});expect(order).toBe(true);
- await expect(page.locator('.dashboard-feature')).toHaveCount(7);
+ await expect(page.locator('.dashboard-feature')).toHaveCount(0);await expect(page.locator('.welcome-cta')).toHaveText('Next lesson');
  const completed=await page.locator('.progress-facts>span:last-child b span').innerText();
  const [done,total]=completed.split('/').map(Number);expect(total).toBeGreaterThan(0);
  await expect(page.locator('.progress-ring strong')).toHaveText(Math.round(100*done/total)+'%');
@@ -14,9 +14,9 @@ test('data-first home, library pagination and progress agree with saved learning
  await page.goto('/#/favorites');await expect(page.locator('.word-card')).toHaveCount(1);await expect(page.locator('.modern-data-detail b')).toHaveText('1 / 1');await expect(page.locator('.word-card .word-state')).toBeVisible();
  await page.goto('/#/library');await expect(page.locator('.word-card')).toHaveCount(30);const count=await page.locator('.modern-data-detail b').innerText();expect(Number(count.split('/')[1])).toBeGreaterThan(30);
  await page.getByRole('button',{name:'Show more',exact:true}).click();await expect(page.locator('.word-card')).toHaveCount(60);await expect(page.locator('.modern-data-detail b')).toHaveText('60 / '+count.split('/')[1].trim());
- await page.goto('/#/settings');await page.getByRole('button',{name:'Classic design',exact:true}).click();
- await page.goto('/#/favorites');await expect(page.locator('.word-card')).toHaveCount(1);await expect(page.locator('.modern-data-detail')).toBeHidden();await expect(page.locator('.word-card .bookmark')).toHaveAttribute('aria-pressed','true');
- await page.goto('/#/settings');await page.getByRole('button',{name:'New design',exact:true}).click();
+ await page.evaluate(()=>localStorage.setItem('em-layout-mode-v1','classic'));await page.reload();
+ await page.goto('/#/favorites');await expect(page.locator('.word-card')).toHaveCount(1);await expect(page.locator('.modern-data-detail')).toBeVisible();await expect(page.locator('.word-card .bookmark')).toHaveAttribute('aria-pressed','true');
+ await page.goto('/#/settings');await expect(page.locator('.layout-preference')).toHaveCount(0);
  await page.goto('/#/home');await expect(page.locator('.dashboard-continuation')).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
  await testInfo.attach('data-first-home',{body:await page.screenshot({fullPage:true,animations:'disabled'}),contentType:'image/png'});
 });

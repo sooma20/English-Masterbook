@@ -20,19 +20,18 @@ test('redesigned dashboard uses actual data, routes and inline dialogue and voic
  await expect(page.locator('#page-title')).toHaveText('English conversations');
 });
 
-test('classic layout rollback persists across reload and retains learning records and preferred voice',async({page})=>{
+test('unified layout preserves learning records and preferred voice from a legacy classic preference',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:')localStorage.setItem('em-layout-mode-v1','classic');});
  await page.goto('/#/lesson?lesson=verbs-0-1');await expect(page.locator('#page-title')).toHaveText('Study lesson');
  await expect(page.getByText(/Read-only window:|Local storage is unavailable/)).toHaveCount(0);
  await page.getByRole('button',{name:'Mark as studied',exact:true}).click();await page.getByRole('button',{name:'Save',exact:true}).click();
  const records=()=>page.evaluate(()=>({study:localStorage.getItem('em-study-v1'),saved:localStorage.getItem('masterbook-known'),activity:localStorage.getItem('em-activity-v1')}));
  const prior=await records();expect(JSON.parse(prior.saved)).toMatchObject({'0':true});expect(JSON.parse(prior.study)).toEqual([expect.objectContaining({id:0})]);
  await page.goto('/#/settings');await page.getByRole('group',{name:'Choose accent'}).getByRole('button',{name:'British',exact:true}).click();await page.getByRole('group',{name:'Choose pronunciation voice'}).getByRole('button',{name:/British Male/}).click();
- await page.getByRole('button',{name:'Classic design',exact:true}).click();await expect(page.locator('.classic-layout')).toBeVisible();await expect(page.locator('.desktop-nav')).toHaveCount(0);await expect(page.locator('.app-nav')).toBeVisible();
- await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toHaveCount(0);await expect(page.locator('.today-panel')).toBeVisible();
- await page.reload();await expect(page.locator('.classic-layout')).toBeVisible();expect(await records()).toEqual(prior);
- await page.goto('/#/settings');await expect(page.getByRole('button',{name:'Classic design',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.getByRole('group',{name:'Choose pronunciation voice'}).getByRole('button',{name:/British Male/})).toHaveAttribute('aria-pressed','true');
- await page.getByRole('button',{name:'New design',exact:true}).click();await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();
- expect(await records()).toEqual(prior);
+ await expect(page.locator('.modern-layout')).toBeVisible();await expect(page.locator('.layout-preference')).toHaveCount(0);
+ await page.reload();await expect(page.locator('.modern-layout')).toBeVisible();expect(await records()).toEqual(prior);
+ await expect(page.getByRole('group',{name:'Choose pronunciation voice'}).getByRole('button',{name:/British Male/})).toHaveAttribute('aria-pressed','true');
+ await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();expect(await records()).toEqual(prior);
 });
 
 test('home next lesson opens real curriculum and grouped learning hub keeps five main tabs',async({page})=>{
