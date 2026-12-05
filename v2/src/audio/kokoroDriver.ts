@@ -9,10 +9,10 @@ function synthesize(text:string,voice:KokoroVoice,speed:number){
   worker=new Worker(new URL('./kokoro-worker.js',document.baseURI),{type:'module'});
   worker.onmessage=({data})=>{
    const p=pending;if(!p||data.id!==p.id)return;
-   if(data.stage)console.debug('[Kokoro] worker '+data.stage);
+   if(data.stage)console.debug('[Kokoro] worker '+data.stage+(data.asset?' '+data.asset:''));
    if(!data.error&&!(data.blob instanceof Blob))return; // Stage-only messages are not terminal.
    pending=undefined;
-   if(data.error)p.reject(Error('Synthesis failed at '+(data.stage??'unknown')));else p.resolve(data.blob);
+   if(data.error){console.debug('[Kokoro] worker error '+(data.stage??'unknown')+': '+(data.detail??'No detail'));reset();p.reject(Error('Synthesis failed at '+(data.stage??'unknown')));}else p.resolve(data.blob);
   };
   worker.onerror=reset;
  }
