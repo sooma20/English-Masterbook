@@ -31,7 +31,7 @@ export function SpeakingPractice({lines,t,accent,rate,voiceURI}:Props){
  },[lang]);
  function record(){
   if(busy||!recordingSupported())return;
-  reset();const token=generation.current;const current=()=>mounted.current&&generation.current===token;
+  reset();const token=generation.current;let acceptingRecognition=true;const current=()=>mounted.current&&generation.current===token;
   const capture=createCapture({
    phase:p=>{if(current())P(p);},
    ready:b=>{if(!current())return;const next=URL.createObjectURL(b);urlRef.current=next;U(next);},
@@ -41,14 +41,15 @@ export function SpeakingPractice({lines,t,accent,rate,voiceURI}:Props){
     // explicitly local recognizer may process the same microphone track.
     if(recognition!=='available')return;
     void prepareLocalRecognition(lang).then(r=>{
-     if(!current()||!r||!s.getAudioTracks().some(track=>track.readyState==='live'))return;
+     if(!current()||!acceptingRecognition||!r||!s.getAudioTracks().some(track=>track.readyState==='live'))return;
      recognizer.current=r;
      r.onresult=e=>{if(current())T(Array.from(e.results).filter(x=>x.isFinal).map(x=>x[0].transcript).join(' ').trim().slice(0,500));};
      r.onerror=()=>{if(current())R('failed');};
+     r.onend=()=>{if(current()&&recognizer.current===r)recognizer.current=undefined;};
      try{r.start(s.getAudioTracks()[0]);}catch{R('failed');releaseRecognition();}
     });
    },
-   ending:()=>{const r=recognizer.current;if(r){try{r.stop();}catch{}}}
+   ending:()=>{acceptingRecognition=false;const r=recognizer.current;if(r){try{r.stop();}catch{}}}
   });
   session.current=capture;void capture.start();
  }

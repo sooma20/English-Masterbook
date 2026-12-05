@@ -14,7 +14,7 @@ export function createCapture(events:Events,deps:Dependencies=defaultDeps){
  const release=()=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());stream=undefined;};
  const end=()=>{if(!ending){ending=true;events.ending?.();}};
  function fail(e:unknown){if(!live||finished)return;finished=true;end();release();chunks=[];try{if(rec&&rec.state!=='inactive')rec.stop();}catch{}events.phase('error');events.error(e);}
- function stop(){if(!live||finished||ending)return;if(!rec||rec.state==='inactive'){dispose();return;}end();clearTimeout(timer);events.phase('stopping');try{rec.stop();}catch(e){fail(e);}}
+ function stop(){if(!live||finished||ending)return;if(!rec||rec.state==='inactive'){dispose();return;}end();clearTimeout(timer);events.phase('stopping');try{rec.stop();if(!finished)timer=setTimeout(()=>fail(new Error('recording-stop-timeout')),5000);}catch(e){fail(e);}}
  function dispose(){if(!live)return;live=false;clearTimeout(timer);try{if(rec&&rec.state!=='inactive')rec.stop();}catch{}release();chunks=[];}
  async function start(){
   if(!live||started)return;started=true;events.phase('requesting');
