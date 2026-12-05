@@ -40,7 +40,7 @@ export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
   try{
    const ctx=getContext();context=ctx;
    // Call resume in the original click stack, not after awaiting download.
-   const ready=ctx.state==='running'?Promise.resolve():ctx.resume();
+   const ready=ctx.resume();
    request=synthesize(text,voice,rate);
    void Promise.all([ready,request.promise]).then(async ([,blob])=>{
     if(!current())return;request=undefined;
