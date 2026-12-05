@@ -7,7 +7,13 @@ function synthesize(text:string,voice:KokoroVoice,speed:number){
  if(pending)reset();
  if(!worker){
   worker=new Worker(new URL('./kokoro-worker.js',document.baseURI),{type:'module'});
-  worker.onmessage=({data})=>{const p=pending;if(!p||data.id!==p.id)return;pending=undefined;if(data.error||!(data.blob instanceof Blob))p.reject(Error('Synthesis failed'));else p.resolve(data.blob);};
+  worker.onmessage=({data})=>{
+   const p=pending;if(!p||data.id!==p.id)return;
+   if(data.stage)console.debug('[Kokoro] worker '+data.stage);
+   if(!data.error&&!(data.blob instanceof Blob))return; // Stage-only messages are not terminal.
+   pending=undefined;
+   if(data.error)p.reject(Error('Synthesis failed at '+(data.stage??'unknown')));else p.resolve(data.blob);
+  };
   worker.onerror=reset;
  }
  const id=++sequence;
@@ -41,15 +47,22 @@ export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
    const ctx=getContext();context=ctx;
    // Call resume in the original click stack, not after awaiting download.
    const ready=ctx.resume();
+   // Start a silent frame in the initiating gesture to unlock Web Audio on mobile.
+   if(typeof ctx.createBuffer==='function'){
+    const unlock=ctx.createBufferSource();unlock.buffer=ctx.createBuffer(1,1,ctx.sampleRate);
+    unlock.connect(ctx.destination);unlock.onended=()=>unlock.disconnect();unlock.start();
+   }
+   void ready.then(()=>console.debug('[Kokoro] audio-unlocked'),()=>{});
    request=synthesize(text,voice,rate);
    void Promise.all([ready,request.promise]).then(async ([,blob])=>{
     if(!current())return;request=undefined;
+    console.debug('[Kokoro] decoding');
     const buffer=await ctx.decodeAudioData(await blob.arrayBuffer());
     if(!current())return;
     if(ctx.state!=='running')throw Error('Audio context suspended');
     const node=ctx.createBufferSource();source=node;node.buffer=buffer;node.connect(ctx.destination);
-    node.onended=()=>finish(false);node.start();events.start();
-   }).catch(()=>finish(true));
+    node.onended=()=>finish(false);node.start();console.debug('[Kokoro] playing');events.start();
+   }).catch(()=>{console.debug('[Kokoro] playback-error');finish(true);});
   }catch{finish(true);}
  }
  return {speak,cancel,pause:()=>{if(context&&source){const run=generation;void context.suspend().catch(()=>{if(run===generation)fail?.();});}},resume:()=>{if(context&&source){const run=generation;void context.resume().catch(()=>{if(run===generation)fail?.();});}}};
