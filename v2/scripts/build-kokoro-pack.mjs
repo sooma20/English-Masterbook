@@ -4,7 +4,7 @@ import {join,dirname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
-const root='dist/kokoro-pack/v5';
+const root='dist/kokoro-pack/v6';
 const revision='1939ad2a8e416c0acfeecc08a694d14ef25f2231';
 const model='onnx-community/Kokoro-82M-v1.0-ONNX';
 const ort='1.22.0-dev.20250409-89f8206ba4'; // Upstream kokoro-js 1.2.1 lockfile.
@@ -45,7 +45,7 @@ try{
  const cpu=join(modules,'onnxruntime-web','dist','ort.wasm.min.mjs');
  const transformers=join(modules,'@huggingface','transformers','src','transformers.js');
  const built=await build({
-  stdin:{contents:"export {KokoroTTS,env} from 'kokoro-js'; export {env as transformersEnv} from '@huggingface/transformers';",resolveDir:deps,sourcefile:'kokoro-cpu-entry.js'},
+  stdin:{contents:"export {KokoroTTS,env} from 'kokoro-js'; export {env as transformersEnv} from '@huggingface/transformers'; export {phonemize as probePhonemizer} from 'phonemizer';",resolveDir:deps,sourcefile:'kokoro-cpu-entry.js'},
   bundle:true,platform:'browser',format:'esm',target:'es2022',minify:true,write:false,legalComments:'inline',
   plugins:[{name:'pinned-cpu-runtime',setup(b){
    b.onResolve({filter:/^@huggingface\/transformers$/},()=>({path:transformers}));
@@ -73,7 +73,7 @@ try{
  const files=(await readdir(join(runtime,'dist'))).filter(name=>/^ort-wasm-simd-threaded.*\.(mjs|wasm)$/.test(name));
  if(!files.some(x=>x.endsWith('.wasm'))||!files.some(x=>x.endsWith('.mjs')))throw Error('Matching ORT assets missing');
  for(const file of files)await add('wasm/'+file,await readFile(join(runtime,'dist',file)));
- for(const path of ['config.json','tokenizer.json','tokenizer_config.json','onnx/model_quantized.onnx','onnx/model_uint8.onnx','voices/af_heart.bin','voices/am_michael.bin','voices/bf_emma.bin','voices/bm_george.bin'])await download(path);
- await writeFile(join(root,'manifest.json'),JSON.stringify({version:5,revision,runtime:'kokoro-js@1.2.1',files:entries},null,2));
+ for(const path of ['config.json','tokenizer.json','tokenizer_config.json','onnx/model_quantized.onnx','voices/af_heart.bin','voices/am_michael.bin','voices/bf_emma.bin','voices/bm_george.bin'])await download(path);
+ await writeFile(join(root,'manifest.json'),JSON.stringify({version:6,revision,runtime:'kokoro-js@1.2.1',files:entries},null,2));
  console.log('Kokoro optional asset pack:',entries.length,'files',entries.reduce((a,x)=>a+x.bytes,0),'bytes');
 }finally{await rm(temp,{recursive:true,force:true});}

@@ -36,8 +36,6 @@ test('real Kokoro generates all four voices and regenerates offline after reload
   const panel=page.getByTestId('speech-pack');
   await panel.getByRole('button',{name:'Download voices for offline use'}).click();
   await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:240000});
-  const modelFiles=await page.evaluate(async()=>{const names=await caches.keys();const name=names.find(n=>n.startsWith('em-kokoro-pack-v5-'));if(!name)return [];return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname.split('/').at(-1)).filter(n=>n.endsWith('.onnx'));});
-  expect(modelFiles).toEqual([browserName==='webkit'?'model_uint8.onnx':'model_quantized.onnx']);
   const ids=['af_heart','am_michael','bf_emma','bm_george'];
   async function generateAll(){
    const group=page.getByRole('group',{name:'Choose pronunciation voice'});
@@ -68,6 +66,7 @@ test('real Kokoro generates all four voices and regenerates offline after reload
    await expect(page.locator('.live-audio-dock,.live-audio-player')).toHaveCount(0);
   }
   await generateAll();
+  if(browserName==='webkit')expect(diagnostics.some(s=>s.includes('phonemizer-ready')),'Actual eSpeak initialization in WebKit').toBe(true);
   // An isolated no-store origin is stopped, rather than using browser-specific
   // offline emulation that may block service-worker requests before interception.
   await server.stop();
@@ -76,6 +75,7 @@ test('real Kokoro generates all four voices and regenerates offline after reload
   await expect(page.locator('#page-title')).toHaveText('Settings',{timeout:60000});
   await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:60000});
   await generateAll();
+  if(browserName==='webkit')expect(diagnostics.filter(s=>s.includes('phonemizer-ready')).length,'Cold offline eSpeak initialization').toBeGreaterThanOrEqual(2);
  }catch(e){console.error('Kokoro stages: '+diagnostics.join(' | '));throw e;}
  finally{await server.stop();}
 });
