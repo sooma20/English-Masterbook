@@ -1,0 +1,3 @@
+# Phase 6.1 — resumable local speech pack
+Based on phase 5 f96019f (213 unit and 99 browser tests passed).
+Manifest preview reports the browser-specific actual asset size before installation. Stream progress, 4 MiB persisted checkpoints, pause/resume, remaining size, and file-level SHA-256 verification. Partial assets use a separate cache never read by the synthesis worker. The original verified cache and manifest format remain unchanged. HTTP Range resumes when supported; a 200 response restarts only that incomplete file. No new runtime service, voice, telemetry or upload. Browser eviction/quota and unsupported ranges can limit resume; no promise of background downloading. Unit tests cover interruption, ranges, fallback and corruption. Full CI required.
