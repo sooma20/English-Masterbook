@@ -43,6 +43,8 @@ test('real Kokoro generates all four voices and regenerates offline after reload
    for(let i=0;i<ids.length;i++){
     const voice=ids[i];
     console.log('Real inline synthesis: '+voice);
+    await page.getByRole('group',{name:'Choose accent'}).locator('[data-voice-accent='+ (voice.startsWith('b')?'en-GB':'en-US') +']').click();
+    await expect(group.getByRole('button')).toHaveCount(2);
     await group.locator('[data-voice-slot='+voice+']').click();
     await expect(preview).toBeVisible();
     // Record transitions so a short clip cannot finish between polling intervals.

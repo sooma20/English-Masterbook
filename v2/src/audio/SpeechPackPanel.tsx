@@ -13,7 +13,7 @@ export function SpeechPackPanel({t}:{t:(ar:string,en:string)=>string}){
   finally{if(run.current===c)run.current=null;}
  }
  const pct=progress.total?Math.floor(100*progress.received/progress.total):0;
- return <div className="voice-help" data-testid="speech-pack"><p>{t('حزمة Kokoro الاختيارية للأصوات الأربعة. نزّلها مرة واحدة للاستخدام دون اتصال؛ قد يزيل المتصفح الملفات إذا كانت المساحة منخفضة.','Optional Kokoro pack for all four voices. Download once for offline use; the browser may evict files when storage is low.')}</p>
+ return <div className="voice-help" data-testid="speech-pack"><p>{t('حزمة الأصوات الاختيارية. نزّلها مرة واحدة للاستخدام دون اتصال؛ قد يزيل المتصفح الملفات إذا كانت المساحة منخفضة.','Optional voice pack. Download once for offline use; the browser may evict files when storage is low.')}</p>
  <p role="status">{state==='checking'?t('جارٍ التحقق من الحزمة…','Checking voice pack…'):state==='ready'?t('تم حفظ حزمة الأصوات','Voice pack saved'):state==='downloading'?t('جارٍ التنزيل','Downloading')+' '+pct+'%':state==='error'?t('تعذر تنزيل الحزمة، تحقق من الاتصال والمساحة.','Download failed; check connection and storage.'):t('حزمة الأصوات غير محفوظة بعد','Voice pack not saved yet')}</p>
  {state==='downloading'&&<><progress max={100} value={pct} aria-label={t('تقدم تنزيل الأصوات','Voice download progress')}/><small dir="ltr">{(progress.received/1048576).toFixed(1)} / {(progress.total/1048576).toFixed(1)} MB</small><button type="button" onClick={()=>run.current?.abort()}>{t('إلغاء التنزيل','Cancel download')}</button></>}
  {(state==='missing'||state==='error')&&<button type="button" className="quick-action" onClick={()=>void start()}>{t('تنزيل الأصوات للعمل دون إنترنت','Download voices for offline use')}</button>}
