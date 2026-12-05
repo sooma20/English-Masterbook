@@ -1,3 +1,4 @@
+import {shuffle,vocabularyOptions} from './exercises/distractors';
 import {useDeviceVoice} from './audio/deviceVoice';
 import {usePlayback} from './conversations/usePlayback';
 import {calendarKey,deviceZone,rewardDay} from './calendar';
@@ -30,8 +31,7 @@ export const activeEntries=entries.filter(e=>paths.some(p=>p[0]===e.category));
 export const pool=(scope:string)=>activeEntries.filter(e=>!scope||e.category===scope);
 function read<T,>(key:DataKey,fallback:T):T{return dataStore.read(key,fallback)}
 function oldEvents():LegacyEvent[]{const a=read<unknown>('em-events-v2',[]);return Array.isArray(a)?a.filter(e=>validValue('em-events-v2',[e])):[]}
-function shuffle<T,>(items:T[]){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function question(scope=''){const items=pool(scope),item=shuffle(items.length?items:activeEntries)[0],options=[item];for(const e of shuffle(items)){if(options.length===4)break;if(e.english!==item.english&&!options.some(o=>o.arabic===e.arabic))options.push(e)}return {item,options:shuffle(options)}}
+function question(scope='',rng=Math.random){const items=pool(scope),raw=shuffle(items.length?items:activeEntries,rng)[0],item=studyEntry(raw.id)!;return {item,options:vocabularyOptions(item,rng)}}
 export function useApp(){
  const rewardZone=read(calendarKey,deviceZone());
  const [activity,ActivityValue]=useState<ActivityState>(()=>{const v=read<unknown>(activityKey,null);return validActivity(v)?v:emptyActivity()});const activityRef=useRef(activity);
