@@ -3,8 +3,8 @@ const scopePath=new URL(scope).pathname;
 // Keep the original canonical prefix for compatibility, but never share new caches with another scope.
 const PREFIX=scopePath==='/English-Masterbook/'?'english-masterbook-pwa-':'english-masterbook-scope-'+encodeURIComponent(scopePath)+'-';
 const CACHE=PREFIX+'__BUILD_ID__';
-const speechPack=new URL('kokoro-pack/v1/',scope).href;
-const speechCache='em-kokoro-pack-v1-'+encodeURIComponent(scopePath);
+const speechPack=new URL('kokoro-pack/v2/',scope).href;
+const speechCache='em-kokoro-pack-v2-'+encodeURIComponent(scopePath);
 const FILES=__PRECACHE__;
 const DIGESTS=__DIGESTS__;
 const urls=FILES.map(p=>new URL(p,scope).href),shell=new URL('index.html',scope).href,marker=new URL('.em-cache-manifest',scope).href;
