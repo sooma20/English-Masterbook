@@ -54,15 +54,21 @@ export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
    }
    void ready.then(()=>console.debug('[Kokoro] audio-unlocked'),()=>{});
    request=synthesize(text,voice,rate);
-   void Promise.all([ready,request.promise]).then(async ([,blob])=>{
+   void request.promise.then(async blob=>{
     if(!current())return;request=undefined;
     console.debug('[Kokoro] decoding');
     const buffer=await ctx.decodeAudioData(await blob.arrayBuffer());
     if(!current())return;
+    // Do not block decoding on a resume promise which Firefox can leave pending.
+    if(ctx.state!=='running'){
+     console.debug('[Kokoro] awaiting audio output');
+     await Promise.race([Promise.all([ready,ctx.resume()]),new Promise((_,reject)=>setTimeout(()=>reject(Error('Audio output unavailable')),10000))]);
+    }
+    if(!current())return;
     if(ctx.state!=='running')throw Error('Audio context suspended');
     const node=ctx.createBufferSource();source=node;node.buffer=buffer;node.connect(ctx.destination);
     node.onended=()=>finish(false);node.start();console.debug('[Kokoro] playing');events.start();
-   }).catch(()=>{console.debug('[Kokoro] playback-error');finish(true);});
+   }).catch(e=>{console.debug('[Kokoro] playback-error: '+String(e?.message??e));finish(true);});
   }catch{finish(true);}
  }
  return {speak,cancel,pause:()=>{if(context&&source){const run=generation;void context.suspend().catch(()=>{if(run===generation)fail?.();});}},resume:()=>{if(context&&source){const run=generation;void context.resume().catch(()=>{if(run===generation)fail?.();});}}};

@@ -1,18 +1,18 @@
 type Entry={path:string;bytes:number;sha256:string};
-type Manifest={version:3;revision:string;runtime:string;files:Entry[]};
+type Manifest={version:4;revision:string;runtime:string;files:Entry[]};
 const revision='1939ad2a8e416c0acfeecc08a694d14ef25f2231';
-const base=()=>new URL('./kokoro-pack/v3/',document.baseURI);
-const cacheName=()=> 'em-kokoro-pack-v3-'+encodeURIComponent(new URL('./',document.baseURI).pathname);
+const base=()=>new URL('./kokoro-pack/v4/',document.baseURI);
+const cacheName=()=> 'em-kokoro-pack-v4-'+encodeURIComponent(new URL('./',document.baseURI).pathname);
 const manifestURL=()=>new URL('manifest.json',base()).href;
 function parse(raw:unknown):Manifest{
  const m=raw as Manifest;
- if(!m||m.version!==3||m.revision!==revision||m.runtime!=='kokoro-js@1.2.1'||!Array.isArray(m.files)||m.files.length<10||m.files.length>30)throw Error('Invalid voice pack manifest');
+ if(!m||m.version!==4||m.revision!==revision||m.runtime!=='kokoro-js@1.2.1'||!Array.isArray(m.files)||m.files.length<10||m.files.length>30)throw Error('Invalid voice pack manifest');
  const seen=new Set<string>();let total=0;
  for(const f of m.files){
   if(!f||typeof f.path!=='string'||!/^[-\w.]+(?:\/[-\w.]+)*$/.test(f.path)||f.path.split('/').some(p=>p==='..'||p==='.')||seen.has(f.path)||!Number.isSafeInteger(f.bytes)||f.bytes<=0||f.bytes>150_000_000||!/^[a-f0-9]{64}$/.test(f.sha256))throw Error('Invalid voice pack file');
   seen.add(f.path);total+=f.bytes;
  }
- if(total>250_000_000||!['kokoro.web.js','wasm/ort-wasm-simd-threaded.mjs','wasm/ort-wasm-simd-threaded.wasm','wasm/ort-wasm-simd-threaded.jsep.mjs','wasm/ort-wasm-simd-threaded.jsep.wasm','model/onnx/model_quantized.onnx','model/voices/af_heart.bin','model/voices/am_michael.bin','model/voices/bf_emma.bin','model/voices/bm_george.bin'].every(f=>seen.has(f)))throw Error('Incomplete voice pack');
+ if(total>250_000_000||!['kokoro.web.js','kokoro.cpu.js','wasm/ort-wasm-simd-threaded.mjs','wasm/ort-wasm-simd-threaded.wasm','wasm/ort-wasm-simd-threaded.jsep.mjs','wasm/ort-wasm-simd-threaded.jsep.wasm','model/onnx/model_quantized.onnx','model/voices/af_heart.bin','model/voices/am_michael.bin','model/voices/bf_emma.bin','model/voices/bm_george.bin'].every(f=>seen.has(f)))throw Error('Incomplete voice pack');
  return m;
 }
 async function readManifest(response:Response|undefined){

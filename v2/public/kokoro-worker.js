@@ -1,6 +1,6 @@
 // Use the upstream Kokoro bundle with its own matched ONNX runtime.
-const pack=new URL('./kokoro-pack/v3/',self.location.href);
-const cacheName='em-kokoro-pack-v3-'+encodeURIComponent(new URL('./',self.location.href).pathname);
+const pack=new URL('./kokoro-pack/v4/',self.location.href);
+const cacheName='em-kokoro-pack-v4-'+encodeURIComponent(new URL('./',self.location.href).pathname);
 const modelId='onnx-community/Kokoro-82M-v1.0-ONNX';
 const upstream='https://huggingface.co/'+modelId+'/resolve/main/';
 const allowed=new Set(['config.json','tokenizer.json','tokenizer_config.json','onnx/model_quantized.onnx','voices/af_heart.bin','voices/am_michael.bin','voices/bf_emma.bin','voices/bm_george.bin']);
@@ -33,8 +33,17 @@ self.onmessage=async ({data})=>{
   if(!model){
    model=(async()=>{
     progress('kokoro-import');
-    const {KokoroTTS,env}=await import(new URL('kokoro.web.js',pack).href);
+    // Safari/WebKit uses the CPU-only bundle. Chromium retains its proven bundle.
+    const webkit=/AppleWebKit/i.test(navigator.userAgent)&&!/Chrome|Chromium|Edg\//i.test(navigator.userAgent);
+    const filename=webkit?'kokoro.cpu.js':'kokoro.web.js';
+    const {KokoroTTS,env,transformersEnv}=await import(new URL(filename,pack).href);
     env.wasmPaths=new URL('wasm/',pack).href;
+    if(transformersEnv){
+     transformersEnv.backends.onnx.wasm.numThreads=1;
+     transformersEnv.backends.onnx.wasm.proxy=false;
+     transformersEnv.useBrowserCache=false;
+    }
+    progress(webkit?'cpu-runtime':'upstream-runtime');
     progress('model-load');
     return KokoroTTS.from_pretrained(modelId,{dtype:'q8',device:'wasm',progress_callback:info=>{
      if(info?.status==='initiate'||info?.status==='done'||info?.status==='ready')self.postMessage({id,stage:'model-'+info.status,asset:typeof info.file==='string'?info.file.split('/').at(-1).slice(0,100):undefined});
