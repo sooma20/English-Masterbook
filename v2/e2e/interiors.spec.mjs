@@ -36,7 +36,6 @@ test('modern interior pages share contextual masthead and stay within viewport',
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   if(['library','conversations','review','settings','progress'].includes(route))await testInfo.attach(route+'-modern-interior',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'});
  }
- await page.goto('/#/settings');await page.getByRole('button',{name:'Classic design',exact:true}).click();
- await expect(page.locator('.classic-layout')).toBeVisible();await expect(page.locator('.page-masthead')).toHaveCount(0);
- await page.getByRole('button',{name:'New design',exact:true}).click();await expect(page.locator('.page-masthead')).toBeVisible();
+ await page.evaluate(()=>localStorage.setItem('em-layout-mode-v1','classic'));await page.reload();
+ await expect(page.locator('.modern-layout')).toBeVisible();await expect(page.locator('.page-masthead')).toBeVisible();await expect(page.locator('.layout-preference')).toHaveCount(0);
 });

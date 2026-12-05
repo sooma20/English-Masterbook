@@ -16,7 +16,7 @@ test('responsive concept layout, original reference and new screenshots across l
    const a=await old.newPage(),b=await next.newPage();await a.goto('/#/home');await b.goto('/#/home');
    await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v'+candidateVersion);
    await expect(b.locator('html')).toHaveAttribute('data-theme',theme);await expect(b.locator('html')).toHaveAttribute('lang',lang);
-   await expect(b.locator('.welcome-hero')).toBeVisible();await expect(b.locator('.dashboard-feature')).toHaveCount(7);
+   await expect(b.locator('.welcome-hero')).toBeVisible();await expect(b.locator('.dashboard-feature')).toHaveCount(0);await expect(b.locator('.welcome-cta')).toHaveText(lang==='ar'?'الدرس التالي':'Next lesson');
    for(const selector of ['.dashboard-progress','.dashboard-week','.dashboard-listening','.dashboard-voices','.today-panel','.resume-panel'])await expect(b.locator(selector)).toBeVisible();
    await expect(b.locator('.dashboard-voice-row')).toHaveCount(2);await expect(b.locator('.featured-line')).toHaveCount(2);
    const logo=b.locator('.brand-mark img');await expect.poll(()=>logo.evaluate(el=>el.complete&&el.naturalWidth===192)).toBe(true);
@@ -28,7 +28,7 @@ test('responsive concept layout, original reference and new screenshots across l
     await b.goto('/#/'+route);await expect(b.locator('#page-title')).toHaveCount(1);await expect(b.locator(route==='home'?'.welcome-hero h2':'#page-title')).toBeVisible();
     await b.locator('.app-content .empty-state[role=status]').waitFor({state:'detached'});
     await expect.poll(()=>b.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
-    if(route==='learn')await expect(b.locator('.ui-feature-grid .ui-feature')).toHaveCount(9);
+    if(route==='learn'){await expect(b.locator('.learning-group')).toHaveCount(5);await expect(b.locator('.ui-feature-grid .ui-feature')).toHaveCount(10);}
     if(route==='settings')await expect(b.locator('.voice-options .voice-option')).toHaveCount(2);
    }
    await b.goto('/#/home');await b.locator('.welcome-hero').waitFor();
