@@ -1,3 +1,5 @@
+import {lazy,Suspense,useState} from 'react';
+import {loadExamples} from '../curriculum/examples';
 import {WelcomeHero,DashboardVoices,FeaturedListening,DashboardProgress} from './DashboardWidgets';
 import {InlineAudioButton,InlineSpokenText} from '../audio/LiveAudioPlayer';
 import {BookOpen,RefreshCw,Target,Volume2,Bookmark,CalendarDays,ArrowRight,GraduationCap,Brain} from 'lucide-react';
@@ -8,6 +10,11 @@ import {placementResult} from '../placement/engine';
 import {planStatus} from './ui-model';
 import {Panel,SectionHeader,Meter,Metric} from './Ui';
 import type {AppController} from '../useApp';
+const DailyExample=lazy(async()=>{await loadExamples();return import('./DailyExample').then(m=>({default:m.DailyExample}));});
+function DailyExampleToggle({id,t}:{id:number;t:(ar:string,en:string)=>string}){
+ const [visible,V]=useState(false);
+ return <>{!visible?<button className="quick-action daily-example-toggle" onClick={()=>V(true)}>{t('عرض مثال الاستخدام','Show usage example')}</button>:<Suspense fallback={<p role="status">{t('جارٍ تحميل المثال…','Loading example…')}</p>}><DailyExample id={id} t={t}/></Suspense>}</>;
+}
 export function HomeOverview({app}:{app:AppController}){
  const {t,lastLesson,positions,now,plan,stats,goals,saved,speak,toggle,go,learningPlan,learningEvidence,placement}=app;
  const last=nextLesson(lastLesson,positions,stats.lessons),word=dailyWord(new Date(now)),day=learningPlan.days.find(d=>d.day===dayKey(new Date(now))),daily=day?dailyProgress(day,learningEvidence,now):null;
@@ -25,7 +32,7 @@ export function HomeOverview({app}:{app:AppController}){
  </div>
  <SectionHeader title={t("تقدمك وتدريبك","Progress and practice")}/><div className="dashboard-main-grid"><DashboardProgress app={app}/><FeaturedListening app={app}/><DashboardVoices app={app}/></div>
  <div className="home-practice-group">
- {word&&<Panel className="daily-word"><SectionHeader title={t('كلمة اليوم','Word of the day')}><div className="daily-word-actions"><InlineAudioButton text={word.english} t={t} className="icon-button audio" size={20} iconOnly/><button className="icon-button bookmark" aria-label={t('حفظ الكلمة','Save word')} aria-pressed={!!saved[word.id]} onClick={()=>toggle(word.id)}><Bookmark size={20} fill={saved[word.id]?'currentColor':'none'}/></button></div></SectionHeader><h3 lang="en" dir="ltr"><InlineSpokenText text={word.english}/></h3><p lang="ar" dir="rtl">{word.arabic}</p>{word.examples[0]&&<div className="daily-example"><p lang="en" dir="ltr"><InlineSpokenText text={word.examples[0].en}/></p><p lang="ar" dir="rtl">{word.examples[0].ar}</p><InlineAudioButton text={word.examples[0].en} t={t} size={17} label={t('استمع للمثال','Listen to example')}/></div>}</Panel>}
+ {word&&<Panel className="daily-word"><SectionHeader title={t('كلمة اليوم','Word of the day')}><div className="daily-word-actions"><InlineAudioButton text={word.english} t={t} className="icon-button audio" size={20} iconOnly/><button className="icon-button bookmark" aria-label={t('حفظ الكلمة','Save word')} aria-pressed={!!saved[word.id]} onClick={()=>toggle(word.id)}><Bookmark size={20} fill={saved[word.id]?'currentColor':'none'}/></button></div></SectionHeader><h3 lang="en" dir="ltr"><InlineSpokenText text={word.english}/></h3><p lang="ar" dir="rtl">{word.arabic}</p><DailyExampleToggle key={word.id} id={word.id} t={t}/></Panel>}
  </div><button className="ui-wide-link" onClick={()=>go('learn')}><span className="ui-icon"><BookOpen size={22}/></span><span><strong>{t('مركز التعلم','Learning hub')}</strong><small>{t('القواعد، المحادثات، المساعد والمسارات','Grammar, conversations, assistant and paths')}</small></span><ArrowRight className="directional" size={18}/></button>
  </div>;
 }

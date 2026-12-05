@@ -13,7 +13,9 @@ function visit(key){if(visited.has(key))return;visited.add(key);const chunk=mani
 for(const [key,chunk] of Object.entries(manifest))if(chunk.isEntry)visit(key);
 const lazyAssistant=Object.entries(manifest).find(([key])=>key.endsWith('/AssistantPage.tsx'));
 if(!lazyAssistant||visited.has(lazyAssistant[0])||initial.has(lazyAssistant[1].file))throw Error('Assistant question view must remain lazy');
+const exampleBank=Object.entries(manifest).find(([key])=>key.endsWith('/examples-bank.json'));
+if(!exampleBank||visited.has(exampleBank[0])||initial.has(exampleBank[1].file))throw Error('Curriculum example bank must remain lazy');
 const initialGzip=assets.filter(x=>initial.has('assets/'+x.name)).reduce((n,x)=>n+x.gzip,0);
-const result={budget,totalGzip:sum,largestGzip:largest,initialGzip,assistantViewLazy:true,assets:assets.sort((a,b)=>b.gzip-a.gzip)};
+const result={budget,totalGzip:sum,largestGzip:largest,initialGzip,assistantViewLazy:true,examplesBankLazy:true,assets:assets.sort((a,b)=>b.gzip-a.gzip)};
 console.log(JSON.stringify(result,null,2));await mkdir('release-reports',{recursive:true});await writeFile('release-reports/bundle-budget.json',JSON.stringify(result,null,2));
 if(!assets.length||sum>budget.totalGzip||largest>budget.largestGzip)throw Error('Production bundle exceeds release budget');

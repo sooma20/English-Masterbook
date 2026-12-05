@@ -1,7 +1,7 @@
 import {MAX_STORED_TIME} from '../calendar.ts';
 import {units} from '../curriculum/catalog.ts';
 const lessonEntries=new Map(units.flatMap(u=>u.lessons.map(l=>[l.id,new Set(l.entryIds)] as const)));
-import {studyEntry} from '../curriculum/examples.ts';
+import {studyEntry,hasExamples} from '../curriculum/examples.ts';
 import {makeBlank,scrambledWords,writtenKey} from './written.ts';
 import {shuffle,vocabularyOptions,exampleOptions,optionKey} from './distractors.ts';
 export {shuffle} from './distractors.ts';
@@ -28,4 +28,4 @@ export function makeExercise(ids:number[],mode:Mode,rng=Math.random):Exercise|un
  if(mode==='situation'){const opts=exampleOptions(e,ex,rng);if(opts.length<2)return;return {...base,prompt:ex.ar,answer:ex.en,options:opts};}
  const blank=makeBlank(e,rng);return blank?{...base,...blank}:undefined;
 }
-export function validAttempts(raw:unknown):Attempt[]{return Array.isArray(raw)?raw.filter((v):v is Attempt=>!!v&&Number.isInteger(v.id)&&!!studyEntry(v.id)?.examples.length&&modes.includes(v.mode)&&Number.isFinite(v.at)&&v.at>=0&&v.at<=MAX_STORED_TIME&&typeof v.correct==='boolean'&&(v.version===undefined||v.version===1||v.version===2||v.version===3)&&typeof v.lessonId==='string'&&(v.lessonId===''||lessonEntries.get(v.lessonId)?.has(v.id)===true)):[];}
+export function validAttempts(raw:unknown):Attempt[]{return Array.isArray(raw)?raw.filter((v):v is Attempt=>!!v&&Number.isInteger(v.id)&&hasExamples(v.id)&&modes.includes(v.mode)&&Number.isFinite(v.at)&&v.at>=0&&v.at<=MAX_STORED_TIME&&typeof v.correct==='boolean'&&(v.version===undefined||v.version===1||v.version===2||v.version===3)&&typeof v.lessonId==='string'&&(v.lessonId===''||lessonEntries.get(v.lessonId)?.has(v.id)===true)):[];}

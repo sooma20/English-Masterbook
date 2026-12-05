@@ -61,7 +61,7 @@ test('production offline cold lazy routes, persisted data and local text safety'
  try{
   await open(page,'settings','Settings',base);await writer(page);await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const cached=await page.evaluate(async()=>{const names=await caches.keys();const out=[];for(const n of names.filter(n=>n.startsWith('english-masterbook-pwa-')))out.push(...(await (await caches.open(n)).keys()).map(r=>r.url));return out;});
-  expect(cached.some(url=>/AssistantPage-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>url.endsWith('/index.html'))).toBe(true);
+  expect(cached.some(url=>/AssistantPage-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>/examples-bank-.*\.js$/.test(url))).toBe(true);expect(cached.some(url=>url.endsWith('/index.html'))).toBe(true);
   await page.evaluate(async()=>{for(const n of (await caches.keys()).filter(n=>n.startsWith('english-masterbook-pwa-'))){const c=await caches.open(n),target=(await c.keys()).find(r=>/AssistantPage-.*\.js$/.test(r.url));if(target)await c.delete(target);}window.dispatchEvent(new Event('online'));});await expect(page.getByText('Offline storage is not ready yet. Open the app while online.',{exact:true})).toBeVisible();await button(page,'Repair offline files').click();await expect(page.getByText('App files are ready for offline use.',{exact:true})).toBeVisible();
   // WebKit setOffline can reject requests before the SW sees them (Playwright #42775).
   // Stop the actual isolated origin in BOTH browsers; the server sets no-store.
@@ -69,7 +69,7 @@ test('production offline cold lazy routes, persisted data and local text safety'
   if(browserName==='chromium')await context.setOffline(true);
   await open(page,'assistant','Learning assistant',base);await page.getByRole('textbox',{name:'Request text'}).fill('<img src=x onerror=alert(1)>');await button(page,'Show answer').click();await expect(page.locator('.assistant-user')).toContainText('<img src=x onerror=alert(1)>');await expect(page.locator('.assistant-user img')).toHaveCount(0);
   await open(page,'grammar?lesson=be','English grammar',base);await expect(page.locator('.grammar-rule')).toBeVisible();
-  await open(page,'lesson?lesson=verbs-0-1','Study lesson',base);await button(page,'Save').click();await page.reload();await expect(page.locator('#page-title')).toHaveText('Study lesson');await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});
+  await open(page,'lesson?lesson=verbs-0-1','Study lesson',base);await expect(page.locator('.lesson-examples')).toContainText('Please check the connection.');await button(page,'Save').click();await page.reload();await expect(page.locator('#page-title')).toHaveText('Study lesson');await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});
   await open(page,'reading?lesson=coffee','Reading practice',base);await expect(page.locator('.reading-page')).toBeVisible();expect(external).toEqual([]);
  }finally{if(browserName==='chromium')await context.setOffline(false);await server.stop();}
 });

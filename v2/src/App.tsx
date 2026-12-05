@@ -6,7 +6,9 @@ import {DashboardPages} from './DashboardPages';
 import {FeaturePages} from './FeaturePages';
 import {useApp} from './useApp';
 import {dataStore} from './storage';
+import {loadExamples} from './curriculum/examples';
 const VocabularyPages=lazy(()=>import('./VocabularyPages').then(m=>({default:m.VocabularyPages})));
+const VocabularyWithExamples=lazy(async()=>{await loadExamples();return import('./VocabularyPages').then(m=>({default:m.VocabularyPages}));});
 export function App(){
  const app=useApp(),{tab,t,stats,learningStreak,go,error}=app;
  const openSearch=()=>{go('search');requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('.search-field input')?.focus())};
@@ -22,7 +24,8 @@ export function App(){
  {error&&<p role="alert" className="error">{error}</p>}
  <div className="app-content" id="main-content"><Suspense fallback={<section className="empty-state" role="status">{t('جارٍ تحميل القسم','Loading section…')}</section>}>
  {(tab==='home'||tab==='learn'||tab==='progress')&&<DashboardPages app={app}/>}
- {['path','lesson','exercise','review','quiz','library','favorites','search'].includes(tab)&&<VocabularyPages app={app}/>}
+ {['path','review','quiz'].includes(tab)&&<VocabularyPages app={app}/>}
+ {['lesson','exercise','library','favorites','search'].includes(tab)&&<VocabularyWithExamples app={app}/>}
  <FeaturePages app={app}/>
  </Suspense></div>
  <BottomNav tab={tab} t={t} go={go}/></main></InlineAudioProvider>;

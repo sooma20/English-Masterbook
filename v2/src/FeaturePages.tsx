@@ -1,9 +1,10 @@
 import {grammarStats} from './grammar/progress';
 import {conversationStats} from './conversations/progress';
 import {lazy} from 'react';
+import {loadExamples} from './curriculum/examples';
 import type {AppController} from './useApp';
 const ReadingPage=lazy(()=>import('./integration/ReadingPage').then(m=>({default:m.ReadingPage})));
-const AssistantPage=lazy(()=>import('./assistant/AssistantPage').then(m=>({default:m.AssistantPage})));
+const AssistantPage=lazy(async()=>{await loadExamples();return import('./assistant/AssistantPage').then(m=>({default:m.AssistantPage}));});
 const LearningPlanPage=lazy(()=>import('./learning-plan/LearningPlanPage').then(m=>({default:m.LearningPlanPage})));
 const PlacementPage=lazy(()=>import('./placement/PlacementPage').then(m=>({default:m.PlacementPage})));
 const ConversationsPage=lazy(()=>import('./conversations/ConversationsPage').then(m=>({default:m.ConversationsPage})));
