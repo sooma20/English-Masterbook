@@ -1,6 +1,6 @@
-// Same-origin, CPU-only runtime. No text or speech is sent to a service.
-const pack=new URL('./kokoro-pack/v2/',self.location.href);
-const cacheName='em-kokoro-pack-v2-'+encodeURIComponent(new URL('./',self.location.href).pathname);
+// Use the upstream Kokoro bundle with its own matched ONNX runtime.
+const pack=new URL('./kokoro-pack/v3/',self.location.href);
+const cacheName='em-kokoro-pack-v3-'+encodeURIComponent(new URL('./',self.location.href).pathname);
 const modelId='onnx-community/Kokoro-82M-v1.0-ONNX';
 const upstream='https://huggingface.co/'+modelId+'/resolve/main/';
 const allowed=new Set(['config.json','tokenizer.json','tokenizer_config.json','onnx/model_quantized.onnx','voices/af_heart.bin','voices/am_michael.bin','voices/bf_emma.bin','voices/bm_george.bin']);
@@ -32,26 +32,13 @@ self.onmessage=async ({data})=>{
   if(typeof text!=='string'||!text.trim()||text.length>1000||!voices.has(voice)||!Number.isFinite(speed)||speed<.5||speed>1.5)throw Error('Invalid speech request');
   if(!model){
    model=(async()=>{
-    progress('runtime-import');
-    const ort=await import(new URL('wasm/ort.wasm.min.mjs',pack).href);
-    const runtime=ort.default??ort;
-    runtime.env.wasm.wasmPaths=new URL('wasm/',pack).href;
-    runtime.env.wasm.numThreads=1;
-    runtime.env.wasm.proxy=false;
-    // Transformers 3.5.1 supports the ONNX runtime override through this symbol.
-    // Normalize feeds crossing the two copies of onnxruntime-common.
-    const InferenceSession={create:async(...args)=>{
-     const session=await runtime.InferenceSession.create(...args);
-     const run=session.run.bind(session);
-     session.run=(feeds,...rest)=>run(Object.fromEntries(Object.entries(feeds).map(([key,t])=>[key,t instanceof runtime.Tensor?t:new runtime.Tensor(t.type,t.data,t.dims)])),...rest);
-     return session;
-    }};
-    globalThis[Symbol.for('onnxruntime')]={...runtime,InferenceSession};
     progress('kokoro-import');
     const {KokoroTTS,env}=await import(new URL('kokoro.web.js',pack).href);
     env.wasmPaths=new URL('wasm/',pack).href;
     progress('model-load');
-    return KokoroTTS.from_pretrained(modelId,{dtype:'q8',device:'wasm'});
+    return KokoroTTS.from_pretrained(modelId,{dtype:'q8',device:'wasm',progress_callback:info=>{
+     if(info?.status==='initiate'||info?.status==='done'||info?.status==='ready')self.postMessage({id,stage:'model-'+info.status,asset:typeof info.file==='string'?info.file.split('/').at(-1).slice(0,100):undefined});
+    }});
    })();
   }
   const tts=await model;
@@ -60,6 +47,10 @@ self.onmessage=async ({data})=>{
   const blob=audio.toBlob();
   if(!blob.size||blob.size>16*1024*1024)throw Error('Invalid audio');
   self.postMessage({id,blob,stage:'generated'});
- }catch{model=undefined;self.postMessage({id,error:true,stage});}
+ }catch(e){
+  model=undefined;
+  const detail=stage==='generate'?'Inference failed':String(e?.message??e).slice(0,500);
+  self.postMessage({id,error:true,stage,detail});
+ }
  finally{busy=false;}
 };
