@@ -21,6 +21,6 @@ export function FeaturePages({app}:{app:AppController}){
 {tab==='conversations'&&<ConversationsPage key={lessonId||'conversations-index'} id={lessonId} progress={conversations} t={t} open={id=>go('conversations','',id)} back={()=>go('conversations')} accent={accent} rate={rate} voiceURI={app.voiceURI} save={saveConversation}/>}
 {tab==='grammar'&&<GrammarPage key={lessonId||'grammar-index'} id={lessonId} progress={grammar} t={t} open={id=>go('grammar','',id)} back={()=>go('grammar')} speak={speak} save={saveGrammar}/>}
 {tab==='settings'&&<SettingsPage t={t} lang={lang} theme={theme} accent={accent} rate={rate} voiceURI={app.voiceURI} setVoiceURI={app.setVoiceURI} goals={goals} setLanguage={v=>{if(persist('em-language',v))L(v)}} setTheme={v=>{if(persist('em-theme-v1',v))ThemeState(v)}} setAccent={v=>{if(persist('em-accent',v))A(v)}} setRate={v=>{if(persist('em-rate',v))R(v)}} setGoals={setGoals} backup={()=>go('backup')} speak={()=>speak('Welcome to English Masterbook')}/>}
-{tab==='backup'&&<BackupPage t={t} back={()=>go('settings')}/>}
+{tab==='backup'&&<BackupPage t={t} back={()=>go('settings')} reminder={app.backupReminder} status={app.backupStatus} canConfirm={app.canUpdateBackupReminder} confirmSaved={app.confirmBackupSaved}/>}
  </>;
 }

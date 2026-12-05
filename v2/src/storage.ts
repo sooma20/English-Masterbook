@@ -1,6 +1,9 @@
-import {keys,validValue,exportBackup,type Backup} from './backup.ts';
+import {keys as backupKeys,validValue,exportBackup,type Backup} from './backup.ts';
+import {backupReminderKey,validBackupReminder} from './data-protection/reminder.ts';
+const keys=[...backupKeys,backupReminderKey] as const;
 import {calendarKey,deviceZone} from './calendar.ts';
 export type DataKey=typeof keys[number];
+function validStoredValue(key:DataKey,value:unknown){return key===backupReminderKey?validBackupReminder(value):validValue(key,value);}
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export const recoveryKey='em-recovery-v1';
 export const transactionKey='em-pending-transaction-v1';
@@ -33,7 +36,7 @@ export class DataStore {
  get pending(){if(this.blocked)return true;try{return !!this.store?.getItem(transactionKey);}catch{return true;}}
  // Conservative estimate only; browser quotas vary. Never discard old histories.
  get estimatedBytes(){let n=0;for(const [k,v] of this.snapshot)if(v!==null)n+=2*(k.length+v.length);return n;}
- private isValid(key:DataKey,raw:string){try{return validValue(key,JSON.parse(raw));}catch{return false;}}
+ private isValid(key:DataKey,raw:string){try{return validStoredValue(key,JSON.parse(raw));}catch{return false;}}
  read<T>(key:DataKey,fallback:T):T{
   const raw=this.snapshot.get(key);
   if(raw==null||this.invalidKeys.includes(key))return fallback;
@@ -43,7 +46,7 @@ export class DataStore {
  private check(store:Store,key:DataKey){if(store.getItem(key)!==this.snapshot.get(key))throw new StorageProblem('conflict');}
  write(key:DataKey,value:unknown){
   const store=this.requireWriter();
-  if(!keys.includes(key)||this.invalidKeys.includes(key)||!validValue(key,value))throw new StorageProblem('invalid');
+  if(!keys.includes(key)||this.invalidKeys.includes(key)||!validStoredValue(key,value))throw new StorageProblem('invalid');
   this.check(store,key);
   const raw=JSON.stringify(value);
   try{store.setItem(key,raw);}catch(e){throw classify(e);}
@@ -78,7 +81,7 @@ export class DataStore {
  }
  writeBatch(values:Partial<Record<DataKey,unknown>>){
   const store=this.requireWriter(),after:Partial<Record<DataKey,string|null>>={};
-  for(const [key,value] of Object.entries(values)){const k=key as DataKey;if(!keys.includes(k)||this.invalidKeys.includes(k)||!validValue(k,value))throw new StorageProblem('invalid');after[k]=JSON.stringify(value);}
+  for(const [key,value] of Object.entries(values)){const k=key as DataKey;if(!keys.includes(k)||this.invalidKeys.includes(k)||!validStoredValue(k,value))throw new StorageProblem('invalid');after[k]=JSON.stringify(value);}
   this.transact(store,after);
  }
  restore(raw:unknown){
@@ -89,7 +92,8 @@ export class DataStore {
   if(backup.data[calendarKey]===undefined&&existingZone)backup.data[calendarKey]=existingZone;
   try{store.setItem(recoveryKey,JSON.stringify({createdAt:new Date().toISOString(),data:Object.fromEntries(this.snapshot)}));}catch(e){throw classify(e);}
   const after:Partial<Record<DataKey,string|null>>={};
-  for(const k of keys)after[k]=Object.prototype.hasOwnProperty.call(backup.data,k)?JSON.stringify(backup.data[k]):null;
+  // A restored snapshot is not evidence that this device has a fresh external copy.
+  for(const k of keys)after[k]=k===backupReminderKey?null:Object.prototype.hasOwnProperty.call(backup.data,k)?JSON.stringify(backup.data[k]):null;
   this.transact(store,after);this.invalidKeys.splice(0);
  }
 

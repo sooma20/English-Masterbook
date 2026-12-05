@@ -2,6 +2,7 @@ import {InlineAudioProvider} from './audio/LiveAudioPlayer';
 import {lazy,Suspense,useEffect,useRef} from 'react';
 import {AppHeader,BottomNav,DesktopNav} from './design/AppShell';
 import {PwaStatus} from './design/PwaStatus';
+import {BackupReminder} from './design/BackupReminder';
 import {DashboardPages} from './DashboardPages';
 import {FeaturePages} from './FeaturePages';
 import {useApp} from './useApp';
@@ -22,7 +23,7 @@ export function App(){
  {dataStore.invalidKeys.length>0&&<section role="alert" className="error"><p>{t('تم اكتشاف بيانات تالفة. لم تُحذف؛ احفظ نسخة الاسترداد قبل المتابعة.','Invalid data detected. It has not been deleted; save a recovery copy before proceeding.')}</p><small dir="ltr">{dataStore.invalidKeys.join(', ')}</small><button className="quick-action" onClick={()=>go('backup')}>{t('حماية البيانات','Data protection')}</button></section>}
  {dataStore.pending&&<section role="alert" className="error"><p>{t('توجد معاملة تخزين معلقة. احتفظ بنسخة الاسترداد وأغلق النوافذ الأخرى ثم أعد التحميل.','A storage transaction is pending. Save a recovery copy, close other windows, then reload.')}</p><button className="quick-action" onClick={()=>go('backup')}>{t('حماية البيانات','Data protection')}</button></section>}
  {error&&<p role="alert" className="error">{error}</p>}
- <div className="app-content" id="main-content"><Suspense fallback={<section className="empty-state" role="status">{t('جارٍ تحميل القسم','Loading section…')}</section>}>
+ <div className="app-content" id="main-content">{tab==='home'&&<BackupReminder app={app}/>}<Suspense fallback={<section className="empty-state" role="status">{t('جارٍ تحميل القسم','Loading section…')}</section>}>
  {(tab==='home'||tab==='learn'||tab==='progress')&&<DashboardPages app={app}/>}
  {['path','review','quiz'].includes(tab)&&<VocabularyPages app={app}/>}
  {['lesson','exercise','library','favorites','search'].includes(tab)&&<VocabularyWithExamples app={app}/>}

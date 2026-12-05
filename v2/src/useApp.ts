@@ -2,6 +2,7 @@ import {shuffle,vocabularyOptions} from './exercises/distractors';
 import {useDeviceVoice} from './audio/deviceVoice';
 import {usePlayback} from './conversations/usePlayback';
 import {calendarKey,deviceZone,rewardDay} from './calendar';
+import {backupReminderKey,reminderStatus,confirmBackup,snoozeBackup,type BackupReminder} from './data-protection/reminder';
 import {activityKey,emptyActivity,validActivity,projectActivity,integratedStats,recordDay,addReading,type ActivityState} from './integration/activity';
 import {skillEvidence,type ReadingAttempt} from './integration/evidence';
 import type {Mode} from './exercises/engine';
@@ -34,6 +35,7 @@ function oldEvents():LegacyEvent[]{const a=read<unknown>('em-events-v2',[]);retu
 function question(scope='',rng=Math.random){const items=pool(scope),raw=shuffle(items.length?items:activeEntries,rng)[0],item=studyEntry(raw.id)!;return {item,options:vocabularyOptions(item,rng)}}
 export function useApp(){
  const rewardZone=read(calendarKey,deviceZone());
+ const [backupReminder,SetBackupReminder]=useState<BackupReminder>(()=>read(backupReminderKey,{}));
  const [activity,ActivityValue]=useState<ActivityState>(()=>{const v=read<unknown>(activityKey,null);return validActivity(v)?v:emptyActivity()});const activityRef=useRef(activity);
  const [assistant,AssistantValue]=useState<AssistantState>(()=>{const v=read<unknown>(assistantKey,null);return validAssistant(v)?v:emptyAssistant()});const assistantRef=useRef(assistant);
  const [learningPlan,LearningPlanValue]=useState<LearningPlanState>(()=>{const v=read<unknown>(learningPlanKey,null);return validLearningPlan(v)?v:emptyLearningPlan()});const learningPlanRef=useRef(learningPlan);
@@ -83,6 +85,12 @@ export function useApp(){
  const integration=useMemo(()=>integratedStats(projectedActivity,learningEvidence,legacy,vocabularyStats.xp,now,rewardZone),[projectedActivity,learningEvidence,legacy,vocabularyStats.xp,now]);
  const learningStreak=integration.streak;
  const stats=useMemo(()=>({...vocabularyStats,earnedLessons:projectedActivity.completedLessons??[],xp:integration.xp,level:integration.level,days:vocabularyStats.days.map(d=>({...d,active:integration.days.has(d.day)})),achievements:[...vocabularyStats.achievements.map(a=>({...a,earned:a.id==='first'?a.earned||integration.days.size>0:a.id==='lesson'?(projectedActivity.completedLessons?.length??0)>0:a.id==='ten'?(projectedActivity.completedLessons?.length??0)>=10:a.id==='xp'?integration.xp>=500:a.id==='week'?vocabularyStats.days.slice(-7).every(d=>integration.days.has(d.day)):a.earned})),{id:'grammar',earned:integration.grammar>0},{id:'conversation',earned:integration.conversation>0},{id:'reading',earned:integration.reading>0},{id:'assistant',earned:integration.assistantDays>0},{id:'placement',earned:integration.placement},{id:'plan',earned:integration.planDays>0}]}),[vocabularyStats,integration,projectedActivity]);
+ const backupToday=rewardDay(new Date(now),rewardZone);
+ const backupStatus=useMemo(()=>reminderStatus(backupReminder,integration.days,backupToday),[backupReminder,integration.days,backupToday]);
+ const canUpdateBackupReminder=dataStore.writable&&!dataStore.unavailable&&!dataStore.pending&&!dataStore.invalidKeys.includes(backupReminderKey);
+ function updateReminder(next:BackupReminder){if(!canUpdateBackupReminder)return false;if(!persist(backupReminderKey,next))return false;SetBackupReminder(next);return true;}
+ function confirmBackupSaved(){return updateReminder(confirmBackup(rewardDay(new Date(),rewardZone)));}
+ function snoozeBackupReminder(){return updateReminder(snoozeBackup(backupReminder,rewardDay(new Date(),rewardZone)));}
  function storeActivity(next:ActivityState){if(next===activityRef.current)return true;if(!persist(activityKey,next))return false;activityRef.current=next;ActivityValue(next);return true;}
  function pendingActivity(){return projectActivity(activityRef.current,learningEvidence,assistantRef.current,learningPlanRef.current,Date.now(),rewardZone);}
  function saveWithActivity(k:DataKey,value:unknown,next:ActivityState){try{dataStore.writeBatch({[k]:value,[activityKey]:next});activityRef.current=next;ActivityValue(next);return true}catch(e){E(storageMessage(t,e));return false}}
@@ -109,7 +117,7 @@ export function useApp(){
  const weak=useMemo(()=>{const counts=new Map<number,number>();const add=(id:number)=>counts.set(id,(counts.get(id)??0)+1);const activeIds=new Set(activeEntries.map(e=>e.id)),cutoff=now-7*86400000;for(const e of reviews)if(activeIds.has(e.id)&&e.at>=cutoff&&e.at<=now&&e.grade===Rating.Again)add(e.id);for(const e of legacy)if(activeIds.has(e.id)&&e.day>=localDay(new Date(cutoff))&&e.day<=localDay(new Date(now))&&!e.correct)add(e.id);for(const e of attempts)if(activeIds.has(e.id)&&e.at>=cutoff&&e.at<=now&&!e.correct)add(e.id);return [...counts].map(([id,forgot])=>({id,forgot})).sort((a,b)=>b.forgot-a.forgot||a.id-b.id).slice(0,8)},[reviews,legacy,attempts,now]);
  function stateLabel(id:number){const v=level(cards.get(id));return v==='new'?t('جديدة','New'):v==='learning'?t('قيد التعلم','Learning'):t('مستقرة','Established')}
  function when(at:number){return new Intl.DateTimeFormat(ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{dateStyle:'medium',timeStyle:'short'}).format(new Date(at))}
- return {audio,voiceURI,setVoiceURI,reviewDay,activity,integration,saveReading,exerciseMode,assistant,assistantRef,learningPlan,placement,conversations,grammar,theme,ThemeState,lastLesson,lang,L,tab,scope,currLevel,CL,lessonId,positions,Positions,study,goals,attempts,saved,legacy,reviews,now,N,error,accent,A,rate,R,active,Active,reveal,Reveal,session,round,Round,answer,Answer,t,cat,cards,newToday,lesson,position,studied,scopedIds,plan,m,stats,established,current,learningStreak,persist,setGoals,markStudied,saveAttempt,toggle,speak,learningEvidence,storeAssistant,askAssistant,startAssistantQuiz,answerAssistantQuiz,saveLearningPreferences,startLearningToday,savePlacement,saveConversation,saveGrammar,go,grade,pick,weak,stateLabel,when};
+ return {backupReminder,backupStatus,canUpdateBackupReminder,confirmBackupSaved,snoozeBackupReminder,audio,voiceURI,setVoiceURI,reviewDay,activity,integration,saveReading,exerciseMode,assistant,assistantRef,learningPlan,placement,conversations,grammar,theme,ThemeState,lastLesson,lang,L,tab,scope,currLevel,CL,lessonId,positions,Positions,study,goals,attempts,saved,legacy,reviews,now,N,error,accent,A,rate,R,active,Active,reveal,Reveal,session,round,Round,answer,Answer,t,cat,cards,newToday,lesson,position,studied,scopedIds,plan,m,stats,established,current,learningStreak,persist,setGoals,markStudied,saveAttempt,toggle,speak,learningEvidence,storeAssistant,askAssistant,startAssistantQuiz,answerAssistantQuiz,saveLearningPreferences,startLearningToday,savePlacement,saveConversation,saveGrammar,go,grade,pick,weak,stateLabel,when};
 }
 export type AppController=ReturnType<typeof useApp>;
 export {question};
