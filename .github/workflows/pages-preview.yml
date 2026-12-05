@@ -47,6 +47,17 @@ jobs:
       - name: Install Playwright browsers
         working-directory: v2
         run: npx playwright install --with-deps chromium firefox webkit
+      - name: Start a real Linux audio server for headless browser playback
+        run: |
+          if ! command -v pulseaudio >/dev/null || ! command -v pactl >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y pulseaudio pulseaudio-utils
+          fi
+          pulseaudio --start --exit-idle-time=-1
+          pactl info
+          pactl load-module module-null-sink sink_name=masterbook_test
+          pactl set-default-sink masterbook_test
+          pactl list short sinks
       - name: Browser acceptance (Chromium, Firefox and iPhone viewport)
         working-directory: v2
         env:
