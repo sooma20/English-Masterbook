@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {installKokoroFixture} from './kokoro-fixture.mjs';
 test.beforeEach(async({context})=>installKokoroFixture(context));
 test('redesigned dashboard uses actual data, routes and inline dialogue and voice previews',async({page})=>{
- await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();await expect(page.locator('.dashboard-feature')).toHaveCount(7);
+ await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();await expect(page.locator('.dashboard-feature')).toHaveCount(0);await expect(page.getByRole('button',{name:'Next lesson',exact:true})).toBeVisible();
  await expect(page.locator('.progress-ring strong')).toHaveText('0%');await expect(page.locator('.progress-facts')).toContainText('0 XP');
  await expect(page.locator('.dashboard-voice-select')).toHaveCount(2);
  await page.getByRole('group',{name:'Choose accent'}).getByRole('button',{name:'British',exact:true}).click();
@@ -33,4 +33,13 @@ test('classic layout rollback persists across reload and retains learning record
  await page.goto('/#/settings');await expect(page.getByRole('button',{name:'Classic design',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.getByRole('group',{name:'Choose pronunciation voice'}).getByRole('button',{name:/British Male/})).toHaveAttribute('aria-pressed','true');
  await page.getByRole('button',{name:'New design',exact:true}).click();await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();
  expect(await records()).toEqual(prior);
+});
+
+test('home next lesson opens real curriculum and grouped learning hub keeps five main tabs',async({page})=>{
+ await page.goto('/#/home');await expect(page.locator('.welcome-cta')).toHaveText('Next lesson');
+ await page.locator('.welcome-cta').click();await expect(page).toHaveURL(/#\/lesson\?.*lesson=/);await expect(page.locator('#page-title')).toHaveText('Study lesson');
+ await expect(page.locator('.app-nav button')).toHaveCount(5);
+ await page.goto('/#/learn');await expect(page.locator('.learning-group')).toHaveCount(5);await expect(page.locator('.learning-group .ui-feature')).toHaveCount(10);
+ await page.getByRole('button',{name:/Listening practice/}).click();await expect(page).toHaveURL(/mode=listening/);await expect(page.getByRole('button',{name:'Listening',exact:true})).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('.app-nav button[aria-current=page]')).toHaveText('Learn');
 });

@@ -26,6 +26,7 @@ jobs:
           npm ci --no-audit --no-fund
           mkdir -p release-reports
           set -o pipefail
+          npm run test
           npm run test:coverage | tee release-reports/coverage.txt
           npm run test:graph
           npm run test:mutation
