@@ -265,7 +265,8 @@ export const roleDistractorsV2:Readonly<Record<string,readonly (readonly [string
   ]
 };
 export function dialogueLines(id:string,bank:ConversationBank=2):ConversationLine[]{
- const lines=conversationById.get(id)?.lines??[];
+ const conversation=conversationById.get(id);if(!conversation)return [];
+ const lines=conversation.lines;
  if(bank===1)return lines;
  const pairs=roleDistractorsV2[id];
  if(!pairs||pairs.length!==lines.length)throw Error('Missing dialogue edition: '+id);

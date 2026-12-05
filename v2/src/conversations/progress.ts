@@ -16,7 +16,7 @@ export function questionsFor(id:string,mode:Mode,bank:ConversationBank=2){return
 export function conversationScore(id:string,mode:Mode,answers:readonly number[]){const qs=questionsFor(id,mode);return answers.filter((a,i)=>a===qs[i]?.answer).length;}
 function validAttempt(id:string,mode:Mode,v:unknown):v is Attempt{
  if(!v||typeof v!=='object'||Array.isArray(v))return false;
- const a=v as Attempt;if(a.bank!==undefined&&a.bank!==1&&a.bank!==2)return false;
+ const a=v as Attempt;if(!Array.isArray(a.answers)||(a.bank!==undefined&&a.bank!==1&&a.bank!==2))return false;
  const qs=questionsFor(id,mode,attemptBank(a)),n=qs.length;
  return Array.isArray(a.answers)&&a.answers.length<=n&&a.answers.every((x,i)=>Number.isInteger(x)&&x>=0&&x<qs[i].options.length)&&Number.isInteger(a.best)&&a.best>=0&&a.best<=n&&Number.isSafeInteger(a.attempts)&&a.attempts>=0&&(a.answeredAt===undefined||(Array.isArray(a.answeredAt)&&a.answeredAt.length===a.answers.length&&a.answeredAt.every(at=>at===null||(Number.isFinite(at)&&at>=0&&at<=MAX_STORED_TIME))))&&(a.attempts>0||a.best===0)&&(a.answers.length<n||(a.attempts>0&&a.best>=conversationScore(id,mode,a.answers)));
 }
