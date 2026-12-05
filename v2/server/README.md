@@ -4,9 +4,9 @@ The browser-native and Azure synthesis paths have been removed from this candida
 
 Build: npm ci && npm run build (from v2). The build downloads kokoro-js 1.2.1, its matching ONNX Runtime Web assets, and the q8 model from the immutable Hugging Face revision 1939ad2a8e416c0acfeecc08a694d14ef25f2231. Assets are served from the same origin and kept outside the mandatory PWA shell precache.
 
-Settings exposes an optional offline voice pack with SHA-256 checks and resumable-by-file downloads. Offline availability depends on storage retention and service worker control. A saved manifest alone does not prove successful inference. The real Playwright test must verify all four voices and fresh offline synthesis after reload; UI tests use a separate worker/media fixture.
+Settings exposes an optional offline voice pack with SHA-256 checks and resumable-by-file downloads. Offline availability depends on storage retention and service worker control. A saved manifest alone does not prove successful inference. The real Playwright test is required to verify all four voices and fresh offline synthesis after reload, followed by real inline Web Audio playback, in Chromium, Firefox, and WebKit. Other UI tests use a separate worker/media fixture.
 
-Release remains blocked until the real inference test, full regression suite and physical iPhone Safari/PWA audio checks pass. No cloud account or server is required. No automatic deployment from this draft.
+Release candidate v2.8.0 requires real inference and playback on all three browser engines and the full regression suite. Physical iPhone Safari/PWA verification is a separate manual acceptance check and cannot be inferred from emulation. No cloud account or server is required. No automatic deployment from this draft.
 
 Upstream: https://github.com/hexgrad/kokoro
 Model: https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
