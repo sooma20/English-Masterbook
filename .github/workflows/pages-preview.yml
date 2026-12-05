@@ -33,6 +33,24 @@ jobs:
           npm run build
           test -s dist/index.html
           npm run test:budget
+      - name: Check out pre-cleanup bundle baseline
+        if: github.head_ref == 'feature/unified-interface-phase-4'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: d207887b4757bea6afc93d016e2888c100a667ae
+          path: phase4-budget-baseline
+          persist-credentials: false
+      - name: Measure baseline bundle using same budget
+        if: github.head_ref == 'feature/unified-interface-phase-4'
+        working-directory: phase4-budget-baseline/v2
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm run test:budget
+      - name: Report measured before and after bundle size
+        if: github.head_ref == 'feature/unified-interface-phase-4'
+        working-directory: v2
+        run: node scripts/compare-budget.mjs ../phase4-budget-baseline/v2/release-reports/bundle-budget.json release-reports/bundle-budget.json
       - name: Dependency audit (high severity gate)
         working-directory: v2
         run: npm audit --audit-level=high

@@ -1,5 +1,5 @@
 import {MAX_STORED_TIME} from '../calendar.ts';
-import {practiceById} from '../assistant/practice.ts';
+import {practiceById} from '../assistant/practice-index.ts';
 import type {AssistantState} from '../assistant/engine.ts';
 import {conversationById} from '../conversations/content.ts';
 import type {Skill} from '../placement/content.ts';
