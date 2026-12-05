@@ -14,23 +14,43 @@ function synthesize(text:string,voice:KokoroVoice,speed:number){
  const promise=new Promise<Blob>((resolve,reject)=>{pending={id,resolve,reject};worker!.postMessage({id,text,voice,speed});});
  return {promise,cancel:()=>{if(pending?.id===id)reset();}};
 }
+// Resume Web Audio synchronously from the user gesture before model inference starts.
+// Reuse one context; only the active driver owns a source.
+let audioContext:AudioContext|undefined;
+function getContext(){
+ if(!audioContext||audioContext.state==='closed'){
+  const Ctor=window.AudioContext??(window as Window&{webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
+  if(!Ctor)throw Error('Web Audio unavailable');
+  audioContext=new Ctor();
+ }
+ return audioContext;
+}
 export function createKokoroDriver(voice:KokoroVoice):AudioDriver{
- let generation=0,request:ReturnType<typeof synthesize>|undefined,media:HTMLAudioElement|undefined,url:string|undefined;
+ let generation=0,request:ReturnType<typeof synthesize>|undefined,source:AudioBufferSourceNode|undefined,context:AudioContext|undefined;
  let fail:(()=>void)|undefined;
- function cancel(){++generation;request?.cancel();request=undefined;fail=undefined;if(media){media.onplaying=null;media.onended=null;media.onerror=null;media.pause();media.removeAttribute('src');media.load();media=undefined;}if(url){URL.revokeObjectURL(url);url=undefined;}}
+ function cancel(){
+  ++generation;request?.cancel();request=undefined;fail=undefined;
+  if(source){source.onended=null;try{source.stop();}catch{}source.disconnect();source=undefined;}
+  context=undefined;
+ }
  function speak(text:string,rate:number,events:SpeechEvents){
   cancel();const run=generation;const current=()=>generation===run;
   const finish=(error:boolean)=>{if(!current())return;cancel();if(error)events.error();else events.end();};
   fail=()=>finish(true);
   try{
+   const ctx=getContext();context=ctx;
+   // Call resume in the original click stack, not after awaiting download.
+   const ready=ctx.state==='running'?Promise.resolve():ctx.resume();
    request=synthesize(text,voice,rate);
-   void request.promise.then(async blob=>{
+   void Promise.all([ready,request.promise]).then(async ([,blob])=>{
     if(!current())return;request=undefined;
-    const a=new Audio();media=a;url=URL.createObjectURL(blob);a.src=url;
-    a.onplaying=()=>{if(current())events.start();};a.onended=()=>finish(false);a.onerror=()=>finish(true);
-    await a.play();
+    const buffer=await ctx.decodeAudioData(await blob.arrayBuffer());
+    if(!current())return;
+    if(ctx.state!=='running')throw Error('Audio context suspended');
+    const node=ctx.createBufferSource();source=node;node.buffer=buffer;node.connect(ctx.destination);
+    node.onended=()=>finish(false);node.start();events.start();
    }).catch(()=>finish(true));
   }catch{finish(true);}
  }
- return {speak,cancel,pause:()=>media?.pause(),resume:()=>{const a=media;if(a){const run=generation;void a.play().catch(()=>{if(generation===run)fail?.();});}}};
+ return {speak,cancel,pause:()=>{if(context&&source){const run=generation;void context.suspend().catch(()=>{if(run===generation)fail?.();});}},resume:()=>{if(context&&source){const run=generation;void context.resume().catch(()=>{if(run===generation)fail?.();});}}};
 }
