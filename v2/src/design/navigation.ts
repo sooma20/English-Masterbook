@@ -26,3 +26,14 @@ export function normalizeRoute(tab:unknown,scope:unknown='',lessonId:unknown='',
 }
 export function routeHash(route:Route){const r=normalizeRoute(route.tab,route.scope,route.lessonId,route.mode,route.reviewDay),p=new URLSearchParams();if(r.scope)p.set('scope',r.scope);if(r.lessonId)p.set('lesson',r.lessonId);if(r.mode)p.set('mode',r.mode);if(r.reviewDay)p.set('day',r.reviewDay);return '#/'+r.tab+(p.size?'?'+p.toString():'');}
 export function parseRoute(hash:string):Route{const [path,query='']=hash.replace(/^#\/?/,'').split('?');const p=new URLSearchParams(query);return normalizeRoute(path||'home',p.get('scope')??'',p.get('lesson')??'',p.get('mode')??'',p.get('day')??'');}
+
+// Modern learning hub: all existing tool destinations appear once, plus a
+// direct listening-mode exercise shortcut. Classic layout remains immutable.
+export const learningGroups=[
+ {id:'vocabulary',ar:'المفردات',en:'Vocabulary',items:[{tab:'library'},{tab:'favorites'}]},
+ {id:'grammar',ar:'القواعد',en:'Grammar',items:[{tab:'grammar'}]},
+ {id:'reading-listening',ar:'القراءة والاستماع',en:'Reading & listening',items:[{tab:'reading'},{tab:'exercise',mode:'listening'}]},
+ {id:'conversation',ar:'المحادثات والتحدث',en:'Conversation & speaking',items:[{tab:'conversations'},{tab:'assistant'}]},
+ {id:'assessment',ar:'التمارين والاختبارات',en:'Practice & tests',items:[{tab:'exercise'},{tab:'quiz'},{tab:'placement'}]}
+] as const satisfies readonly {id:string;ar:string;en:string;items:readonly {tab:Tab;mode?:Mode}[]}[];
+export function desktopNavigationParent(tab:Tab):Tab|undefined{return tab==='settings'||tab==='backup'?'settings':activeNav(tab);}
