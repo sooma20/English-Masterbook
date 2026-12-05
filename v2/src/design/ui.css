@@ -455,3 +455,12 @@
 .voice-accent-picker .voice-flag{width:25px;height:17px}.voice-accent-picker button span{min-width:0;overflow-wrap:anywhere}
 .voice-picker .voice-options .voice-option{min-height:66px}.voice-picker .voice-options{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:360px){.voice-picker .voice-options .voice-option{flex-direction:column;align-items:flex-start;padding:8px}}
+
+/* Phase 3 modern-only grouped navigation; preserve classic pixel baseline. */
+.modern-layout .learning-groups{display:grid;gap:12px;margin-bottom:20px;min-width:0}
+.modern-layout .learning-group{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.modern-layout .learning-group .ui-heading{margin:0 0 10px}
+.modern-layout .learning-group .ui-feature-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.modern-layout .learning-group .ui-feature{min-width:0}
+.modern-layout .learning-group .ui-feature-text{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){.modern-layout .learning-group .ui-feature-grid{grid-template-columns:minmax(0,1fr)}}
