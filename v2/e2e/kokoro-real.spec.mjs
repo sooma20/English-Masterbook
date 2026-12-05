@@ -1,6 +1,5 @@
 import {test,expect} from '@playwright/test';
-test('real Kokoro generates all four voices and regenerates offline after reload',async({page,context,browserName})=>{
- test.skip(browserName!=='chromium','Real inference gate runs once on Chromium; UI regression runs on all engines.');
+test('real Kokoro generates all four voices and regenerates offline after reload',async({page,context})=>{
  test.setTimeout(600000);
  await context.addInitScript(()=>{if(location.protocol==='http:')localStorage.setItem('em-language','"en"');});
  await page.goto('/#/settings');
@@ -39,5 +38,12 @@ test('real Kokoro generates all four voices and regenerates offline after reload
  const offline=await generate(ids);
  for(const result of offline){expect(result.magic).toBe('RIFF');expect(result.size).toBeGreaterThan(4800);expect(result.nonzero).toBe(true);}
  expect(new Set(offline.map(r=>r.hash)).size).toBe(4);
+ // Exercise the production Web Audio driver (not the worker alone) while offline.
+ const preview=page.locator('.quick-action[data-audio-phase]');
+ await page.getByRole('group',{name:'Choose pronunciation voice'}).locator('[data-voice-slot=bf_emma]').click();
+ await preview.click();
+ await expect(preview).toHaveAttribute('data-audio-phase','playing',{timeout:175000});
+ await expect(preview).toHaveAttribute('data-audio-phase','completed',{timeout:30000});
+ await expect(page.locator('.live-audio-dock,.live-audio-player')).toHaveCount(0);
  await context.setOffline(false);
 });
