@@ -625,3 +625,13 @@
 /* Keep collapsed filters out of layout and mobile controls clear of fixed navigation. */
 .modern-layout .library-filters[hidden]{display:none!important}
 @media(max-width:1023px){html{scroll-padding-block-start:90px;scroll-padding-block-end:calc(100px + env(safe-area-inset-bottom))}.modern-layout .lx-settings-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.modern-layout .lx-settings-links button{min-width:0;scroll-margin-block:8px}.modern-layout .lx-settings>section{scroll-margin-top:8px}.modern-layout .app-content{scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}}
+
+/* Answer feedback: selected state must win over the neutral option rule,
+   while right/wrong semantic colours remain distinct. */
+.modern-layout .app-content .option:not(.right):not(.wrong)[aria-pressed=true]{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+.modern-layout .app-content .option[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:750;opacity:1}
+.modern-layout .app-content .option.right{background:var(--success-bg);color:var(--success-ink);border-color:var(--success-line)}
+.modern-layout .app-content .option.wrong{background:var(--danger-bg);color:var(--danger-ink);border-color:var(--danger-line)}
+.modern-layout .app-content .lx-answer-selected{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:3px 8px;border:1px solid currentColor;border-radius:8px;font-size:12px;line-height:1.5;color:inherit;overflow-wrap:anywhere}
+/* The generic legacy nav rule is fixed-position. Settings section links belong in normal flow. */
+.modern-layout .lx-settings-links{position:static;inset:auto;z-index:auto;max-width:none;margin:0;box-shadow:none}

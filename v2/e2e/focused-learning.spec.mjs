@@ -143,3 +143,34 @@ test('settings shortcuts focus existing sections without changing route',async({
  await expect(page.getByRole('button',{name:'Backup and restore',exact:true})).toBeVisible();
  await expect(page).toHaveURL(/#\/settings$/);
 });
+
+test('selected answers stay visible in light and dark themes, without leaking placement correctness',async({page})=>{
+ for(const theme of ['light','dark']){
+  await page.goto('/#/reading?lesson=coffee');
+  await page.evaluate(theme=>localStorage.setItem('em-theme-v1',JSON.stringify(theme)),theme);
+  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  const choices=page.locator('.reading-page .option');
+  const right=choices.filter({hasText:'A small coffee'});
+  const wrong=choices.filter({hasNotText:'A small coffee'}).first();
+  await wrong.click();await expect(wrong).toHaveAttribute('aria-pressed','true');await expect(wrong).toHaveClass(/wrong/);
+  await expect(wrong.locator('.lx-answer-selected')).toBeVisible();await expect(right).toHaveClass(/right/);
+  await expect(right).toHaveAttribute('aria-pressed','false');
+  expect(await wrong.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(await right.evaluate(el=>getComputedStyle(el).backgroundColor));
+  await page.getByRole('button',{name:'Practice again',exact:true}).click();
+  await expect(choices.locator('.lx-answer-selected')).toHaveCount(0);
+  await right.click();await expect(right).toHaveAttribute('aria-pressed','true');await expect(right.locator('.lx-answer-selected')).toBeVisible();
+  await page.goto('/#/exercise?lesson=verbs-0-1&mode=choice');
+  const option=page.locator('.exercise-card .option').first();await option.click();
+  await expect(option).toHaveAttribute('aria-pressed','true');await expect(option.locator('.lx-answer-selected')).toBeVisible();await expect(option).toHaveClass(/right|wrong/);
+  await page.getByRole('button',{name:'Next question',exact:true}).click();await expect(page.locator('.exercise-card .lx-answer-selected')).toHaveCount(0);
+ }
+ await page.goto('/#/placement');await page.getByRole('button',{name:'Start test',exact:true}).click();
+ const options=page.locator('.placement-question .option'),first=options.first(),second=options.nth(1);
+ const neutral=await second.evaluate(el=>getComputedStyle(el).backgroundColor);
+ await first.click();await expect(first).toHaveAttribute('aria-pressed','true');await expect(first.locator('.lx-answer-selected')).toBeVisible();
+ expect(await first.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(neutral);
+ await expect(options.filter({has:page.locator('.lx-answer-selected')})).toHaveCount(1);
+ await expect(page.locator('.placement-question .option.right,.placement-question .option.wrong')).toHaveCount(0);
+ await second.click();await expect(first).toHaveAttribute('aria-pressed','false');await expect(second).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByRole('button',{name:'Confirm and continue',exact:true})).toBeEnabled();
+});
