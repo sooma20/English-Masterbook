@@ -23,13 +23,13 @@ const voices=new Set(['af_heart','am_michael','bf_emma','bm_george']);
 let model;
 let busy=false;
 self.onmessage=async ({data})=>{
- const {id,text,voice,speed}=data;
+ const {id,text,voice,speed,prepare}=data;
  if(busy){self.postMessage({id,error:true,stage:'busy'});return;}
  busy=true;
  let stage='validate';
  const progress=name=>{stage=name;self.postMessage({id,stage:name});};
  try{
-  if(typeof text!=='string'||!text.trim()||text.length>1000||!voices.has(voice)||!Number.isFinite(speed)||speed<.5||speed>1.5)throw Error('Invalid speech request');
+  if(prepare!==true&&(typeof text!=='string'||!text.trim()||text.length>1000||!voices.has(voice)||!Number.isFinite(speed)||speed<.5||speed>1.5))throw Error('Invalid speech request');
   if(!model){
    model=(async()=>{
     progress('kokoro-import');
@@ -73,6 +73,7 @@ self.onmessage=async ({data})=>{
    })();
   }
   const tts=await model;
+  if(prepare===true){self.postMessage({id,prepared:true,stage:'prepared'});return;}
   progress('generate');
   // Measure phonemization/tokenization separately from the expensive ONNX call.
   const generateIds=tts.generate_from_ids;

@@ -65,7 +65,7 @@ export function profile(p:Preferences,e:Evidence,now:number):{level:CEFR;weak:Sk
 const task=(kind:Kind,id:string,target:number,ids:number[]=[]):Task=>({kind,id,target,ids,minutes:5});
 export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  const w=windowFor(now),pr=profile(p,e,now),validStudy=e.study.filter(x=>x.at<=now),validReviews=e.reviews.filter(x=>x.at<=now),validAttempts=e.attempts.filter(x=>x.at<=now),studied=new Set([...validStudy,...validReviews].map(x=>x.id)),todayStudy=new Set(validStudy.filter(x=>x.at>=w.from).map(x=>x.id)),todayReview=new Set(validReviews.filter(x=>x.at>=w.from).map(x=>x.id));
- const desired=p.focus==='work'?['الدعم الفني','الشبكات','المشاريع','المراسلات','البرمجة']:p.focus==='daily'?['السفر والحياة','الأفعال','الجمل العملية']:[];
+ const desired=p.focus==='work'?['الدعم الفني','الشبكات','المشاريع','المراسلات','البرمجة','مقابلات العمل','كتابة البريد المهني']:p.focus==='daily'?['السفر والحياة','الأفعال','الجمل العملية','المحادثة اليومية','إنجليزية السفر']:[];
  const distance=(l:CEFR,wanted:CEFR)=>Math.abs(levels.indexOf(l)-levels.indexOf(wanted));
  const pool=lessons.slice().sort((a,b)=>distance(a.unit.level,pr.skillLevel('vocabulary'))-distance(b.unit.level,pr.skillLevel('vocabulary'))||Number(desired.includes(b.unit.category))-Number(desired.includes(a.unit.category))||a.lesson.entryIds.filter(id=>studied.has(id)).length/a.lesson.entryIds.length-b.lesson.entryIds.filter(id=>studied.has(id)).length/b.lesson.entryIds.length);
  const incomplete=pool.filter(x=>!lessonStats(x.lesson.entryIds,studied,new Set(),validAttempts).complete);

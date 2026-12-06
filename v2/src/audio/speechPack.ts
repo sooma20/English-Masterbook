@@ -1,9 +1,11 @@
-type Entry={path:string;bytes:number;sha256:string};
+import {downloadAsset,discardParts,checkpointSize,verifyAsset,type Asset as Entry} from './resumablePack.ts';
 type Manifest={version:6;revision:string;runtime:string;files:Entry[]};
 const revision='1939ad2a8e416c0acfeecc08a694d14ef25f2231';
 const base=()=>new URL('./kokoro-pack/v6/',document.baseURI);
 const cacheName=()=> 'em-kokoro-pack-v6-'+encodeURIComponent(new URL('./',document.baseURI).pathname);
 const manifestURL=()=>new URL('manifest.json',base()).href;
+const partialName=()=>cacheName()+'-partial';
+const manifestPreview=()=>manifestURL()+'?em-preview=1';
 function parse(raw:unknown):Manifest{
  const m=raw as Manifest;
  if(!m||m.version!==6||m.revision!==revision||m.runtime!=='kokoro-js@1.2.1'||!Array.isArray(m.files)||m.files.length<10||m.files.length>30)throw Error('Invalid voice pack manifest');
@@ -27,23 +29,48 @@ async function readManifest(response:Response|undefined){
 export async function speechPackReady(){
  try{const cache=await caches.open(cacheName());const m=await readManifest(await cache.match(manifestURL()));for(const f of selectedFiles(m))if(!await cache.match(new URL(f.path,base()).href))return false;return true;}catch{return false;}
 }
-export async function installSpeechPack(progress:(received:number,total:number)=>void,signal:AbortSignal){
- const cache=await caches.open(cacheName());
- const response=await fetch(manifestURL(),{cache:'no-store',signal});const m=await readManifest(response);
- const files=selectedFiles(m);const total=files.reduce((n,f)=>n+f.bytes,0);let received=0;progress(0,total);
- for(const f of files){
-  signal.throwIfAborted();
-  const url=new URL(f.path,base()).href;
-  let res=await cache.match(url);
-  if(!res)res=await fetch(url,{cache:'no-store',signal});
-  if(!res.ok||res.redirected)throw Error('Voice asset unavailable');
-  const headers=res.headers;const data=await res.arrayBuffer();
-  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
-  if(data.byteLength!==f.bytes||hash!==f.sha256){await cache.delete(url);throw Error('Voice asset integrity mismatch');}
-  const h=new Headers();h.set('Content-Type',/\.(m?js)$/.test(f.path)?'text/javascript':f.path.endsWith('.wasm')?'application/wasm':headers.get('Content-Type')||'application/octet-stream');h.set('Content-Length',String(f.bytes));
-  await cache.put(url,new Response(data,{headers:h}));received+=f.bytes;progress(received,total);
+async function manifestForDownload(cache:Cache,partial:Cache,signal?:AbortSignal){
+ try{
+  const m=await readManifest(await fetch(manifestURL()+'?em-download=1',{cache:'no-store',signal}));
+  await partial.put(manifestPreview(),new Response(JSON.stringify(m)));return m;
+ }catch(error){if(signal?.aborted)throw error;return readManifest(await partial.match(manifestPreview())??await cache.match(manifestURL()));}
+}
+export async function speechPackInfo(signal?:AbortSignal){
+ const cache=await caches.open(cacheName()),partial=await caches.open(partialName());
+ let m:Manifest;
+ try{m=await readManifest(await cache.match(manifestURL()));}catch{m=await manifestForDownload(cache,partial,signal);}
+ const files=selectedFiles(m);let received=0;
+ for(const f of files){signal?.throwIfAborted();const url=new URL(f.path,base()).href;
+  const existing=await cache.match(url);
+  received+=existing?f.bytes:await checkpointSize(partial,url,f);
  }
- signal.throwIfAborted();
- await cache.put(manifestURL(),new Response(JSON.stringify(m),{headers:{'Content-Type':'application/json'}}));
- if(!await speechPackReady())throw Error('Voice pack not saved');
+ return {received,total:files.reduce((n,f)=>n+f.bytes,0)};
+}
+let installing=false;
+export async function installSpeechPack(progress:(received:number,total:number)=>void,signal:AbortSignal){
+ if(installing)throw Error('Download already active');installing=true;
+ try{
+  const cache=await caches.open(cacheName()),partial=await caches.open(partialName());
+  const m=await manifestForDownload(cache,partial,signal);
+  const files=selectedFiles(m),total=files.reduce((n,f)=>n+f.bytes,0);let received=0;
+  // Remove checkpoints from obsolete hashes, never remove completed voice files.
+  const prefixes=files.map(f=>new URL(f.path,base()).href+'?em-part='+f.sha256+'&offset=');
+  for(const req of await partial.keys())if(req.url!==manifestPreview()&&!prefixes.some(p=>req.url.startsWith(p)))await partial.delete(req);
+  const sizes=await Promise.all(files.map(async f=>{const url=new URL(f.path,base()).href;return await cache.match(url)?f.bytes:await checkpointSize(partial,url,f);}));
+  let remainingSaved=sizes.reduce((a,b)=>a+b,0);progress(remainingSaved,total);
+  for(const [index,f] of files.entries()){
+   signal.throwIfAborted();const url=new URL(f.path,base()).href;remainingSaved-=sizes[index];
+   const existing=await cache.match(url);
+   let blob:Blob|undefined,contentType='application/octet-stream';
+   if(existing){const candidate=await existing.blob();if(await verifyAsset(candidate,f)){blob=candidate;contentType=existing.headers.get('Content-Type')||contentType;}else await cache.delete(url);}
+   if(!blob){const result=await downloadAsset(partial,url,f,signal,n=>progress(received+remainingSaved+n,total));blob=result.blob;contentType=result.contentType;}
+   signal.throwIfAborted();
+   const headers=new Headers({'Content-Type':/\.(m?js)$/.test(f.path)?'text/javascript':f.path.endsWith('.wasm')?'application/wasm':contentType,'Content-Length':String(f.bytes)});
+   // Avoid rewriting verified, already cached assets or exposing unverified parts.
+   if(!await cache.match(url))await cache.put(url,new Response(blob,{headers}));
+   await discardParts(partial,url,f);received+=f.bytes;progress(received+remainingSaved,total);
+  }
+  signal.throwIfAborted();await cache.put(manifestURL(),new Response(JSON.stringify(m),{headers:{'Content-Type':'application/json'}}));
+  if(!await speechPackReady())throw Error('Voice pack not saved');
+ }finally{installing=false;}
 }

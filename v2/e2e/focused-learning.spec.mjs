@@ -1,0 +1,39 @@
+import {test,expect} from '@playwright/test';
+test.beforeEach(async({page})=>{await page.addInitScript(()=>{if(location.protocol==='http:'&&!localStorage.getItem('em-language'))localStorage.setItem('em-language',JSON.stringify('en'));});});
+test('focused lesson saves study and position together, resumes, then offers scoped practice',async({page})=>{
+ await page.goto('/#/lesson?lesson=verbs-0-1');await expect(page.locator('.lx-lesson-position')).toContainText('Entry 1/6');
+ await page.getByRole('button',{name:'Study & next',exact:true}).click();
+ await expect(page.locator('.lx-lesson-position')).toContainText('Entry 2/6');
+ expect(await page.evaluate(()=>({study:JSON.parse(localStorage.getItem('em-study-v1')).map(x=>x.id),position:JSON.parse(localStorage.getItem('em-lesson-positions-v1'))['verbs-0-1']}))).toEqual({study:[0],position:1});
+ await page.reload();await expect(page.locator('.lx-lesson-position')).toContainText('Entry 2/6');
+ for(let i=1;i<5;i++){await page.getByRole('button',{name:'Study & next',exact:true}).click();await expect(page.locator('.lx-lesson-position')).toContainText('Entry '+(i+2)+'/6');}
+ await page.getByRole('button',{name:'Finish study',exact:true}).click();
+ await expect(page.locator('.lx-lesson-summary')).toContainText('You studied all lesson entries');
+ await expect(page.locator('.lx-lesson-summary')).toContainText('6/6 entries studied');
+ await expect(page.locator('.lx-lesson-summary')).toContainText('Lesson completion also depends on exercise results');
+ await page.getByRole('button',{name:'Start lesson exercises',exact:true}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1/);await expect(page.locator('.exercise-card')).toBeVisible();
+});
+test('failed position write does not record a study event or advance',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:')localStorage.setItem('em-lesson-positions-v1','BROKEN');});
+ await page.goto('/#/lesson?lesson=verbs-0-1');await expect(page.locator('.lx-lesson-position')).toContainText('Entry 1/6');
+ await page.getByRole('button',{name:'Study & next',exact:true}).click();
+ await expect(page.getByText(/Cannot save: invalid data/)).toBeVisible();
+ await expect(page.locator('.lx-lesson-position')).toContainText('Entry 1/6');
+ expect(await page.evaluate(()=>({study:JSON.parse(localStorage.getItem('em-study-v1')??'[]'),position:localStorage.getItem('em-lesson-positions-v1')}))).toEqual({study:[],position:'BROKEN'});
+});
+test('finite practice separates skipped attempts, provides exact retry and supports mixed mode',async({page})=>{
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation');
+ await page.getByRole('button',{name:'5 questions',exact:true}).click();
+ await expect(page.locator('.lx-session-progress')).toContainText('Question 1/5');
+ const prompt=await page.locator('.exercise-card h2').innerText();
+ await page.getByRole('textbox',{name:'Answer in English'}).fill('xyz wrong answer');await page.getByRole('button',{name:'Check',exact:true}).click();
+ await expect(page.locator('.incorrect-result')).toBeVisible();
+ for(let i=1;i<5;i++){await page.getByRole('button',{name:'Next question',exact:true}).click();await expect(page.locator('.lx-session-progress')).toContainText('Question '+(i+1)+'/5');}
+ await page.getByRole('button',{name:'Show results',exact:true}).click();await expect(page.locator('.lx-session-results')).toBeVisible();
+ await expect(page.locator('.lx-session-score strong')).toHaveText('0%');await expect(page.locator('.lx-result-counts strong')).toHaveText(['0','1','4']);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('em-exercises-v1')).length)).toBe(1);
+ await page.getByRole('button',{name:'Retry missed questions',exact:true}).click();
+ await expect(page.locator('.lx-session-progress')).toContainText('Question 1/5');await expect(page.locator('.exercise-card h2')).toHaveText(prompt);
+ await page.getByRole('button',{name:'15 questions',exact:true}).click();await page.getByRole('button',{name:'Mixed practice',exact:true}).click();
+ await expect(page.locator('.lx-session-progress')).toContainText('Question 1/15');await expect(page.getByRole('button',{name:'Mixed practice',exact:true})).toHaveAttribute('aria-pressed','true');
+});
