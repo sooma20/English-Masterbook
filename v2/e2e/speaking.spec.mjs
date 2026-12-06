@@ -78,3 +78,25 @@ test('optional recognition only runs locally and reports text match; denied micr
  await expect(card.getByRole('alert')).toContainText('Microphone permission was denied');
  await expect(card.getByRole('button',{name:'Start recording'})).toBeEnabled();
 });
+
+test('standalone speaking studio filters topics, records locally and releases microphone on route change',async({page,context})=>{
+ await install(context);
+ await page.goto('/#/learn');
+ await page.getByRole('group',{name:'Learning hub view'}).getByRole('button',{name:'Skills',exact:true}).click();
+ await page.getByRole('button',{name:/^Speaking Listen, record and compare/}).click();
+ await expect(page).toHaveURL(/#\/speaking$/);
+ await page.getByRole('button',{name:'A1',exact:true}).click();
+ await page.getByRole('textbox',{name:'Search speaking topics'}).fill('coffee');
+ await page.getByRole('button',{name:/Ordering coffee/}).click();
+ await expect(page).toHaveURL(/speaking.*lesson=coffee/);
+ const card=page.getByRole('region',{name:'Speaking practice'});
+ await expect(card.getByRole('heading',{name:'Hello. Can I have a small coffee, please?'})).toBeVisible();
+ await card.getByRole('button',{name:'Start recording'}).click();
+ await expect(card.getByText(/Recording — maximum/)).toBeVisible();
+ await page.getByRole('button',{name:'Open conversation',exact:true}).click();
+ await expect(page).toHaveURL(/conversations.*lesson=coffee/);
+ await expect.poll(()=>page.evaluate(()=>window.__speakingTest.stops)).toBe(1);
+ await page.getByRole('button',{name:'Open speaking studio',exact:true}).click();
+ await expect(card.locator('audio')).toHaveCount(0);
+ expect(await page.evaluate(()=>window.__speakingTest.recognitions)).toBe(0);
+});

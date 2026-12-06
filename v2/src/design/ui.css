@@ -575,3 +575,12 @@
 .modern-layout .lx-skill-intro h2{margin:0 0 6px;font-size:clamp(19px,4vw,24px)}
 .modern-layout .lx-skill-intro p{margin:0;color:var(--muted);line-height:1.55}
 .modern-layout .lx-skill-intro>.quick-action{grid-column:1/-1;margin:0;min-height:44px}
+
+/* Speaking studio: shared theme and conversation controls, no new storage. */
+.modern-layout .lx-speaking-studio{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-speaking-studio .lx-speaking-intro{margin:0;display:grid;gap:10px}
+.modern-layout .lx-speaking-studio .lx-speaking-intro h2,.modern-layout .lx-speaking-studio .lx-speaking-intro p{margin:0}
+.modern-layout .lx-speaking-studio .conversation-topic{width:100%;min-width:0;text-align:start}
+.modern-layout .lx-speaking-studio .speaking-practice{margin:0;min-width:0}
+.modern-layout .lx-speaking-studio .speaking-practice audio{max-width:100%}
+.modern-layout .lx-speaking-studio>.back-path{justify-self:start;min-height:44px;margin:0}

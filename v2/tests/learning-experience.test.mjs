@@ -10,7 +10,7 @@ test('four presentation collections cover each of the thirteen curriculum paths 
 });
 test('skill, assessment and library destinations are valid, bilingual and preserve direct mode routes',()=>{
  const destinations=[...skillDestinations,...practiceDestinations,...libraryDestinations];
- assert.equal(destinations.length,14);
+ assert.equal(destinations.length,15);
  for(const d of destinations){assert.ok(d.ar&&d.en&&d.descriptionAr&&d.descriptionEn);const r=normalizeRoute(d.tab,'',d.lesson??'',d.mode);assert.equal(r.tab,d.tab);assert.deepEqual(parseRoute(routeHash(r)),r);if(d.mode)assert.equal(r.mode,d.mode);}
  assert.equal(skillDestinations.find(d=>d.id==='listening').mode,'listening');
 });

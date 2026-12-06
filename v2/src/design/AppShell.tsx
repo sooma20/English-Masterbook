@@ -1,5 +1,5 @@
 import {version} from '../version';
-import {House,BookOpen,RefreshCw,CalendarDays,ChartNoAxesColumn,Zap,Flame,Trophy,Settings,Search,MessageCircle,Brain,GraduationCap,BookText,Target,Bot,Bookmark,Bell} from 'lucide-react';
+import {House,BookOpen,RefreshCw,CalendarDays,ChartNoAxesColumn,Zap,Flame,Trophy,Settings,Search,MessageCircle,Brain,GraduationCap,BookText,Target,Bot,Bookmark,Bell,Mic} from 'lucide-react';
 import {navigation,activeNav,desktopNavigationParent,titles,type Tab} from './navigation';
 type Translate=(ar:string,en:string)=>string;
 const icons={home:House,learn:BookOpen,review:RefreshCw,'learning-plan':CalendarDays,progress:ChartNoAxesColumn};
@@ -9,6 +9,7 @@ const pageInfo:Record<Exclude<Tab,'home'>,readonly [string,string,typeof House]>
  library:['تعلّم الكلمات واستخدامها في سياقها','Build vocabulary with meaningful examples',BookOpen],
  favorites:['راجع الكلمات التي حفظتها','Revisit your saved vocabulary',Bookmark],
  search:['اعثر على الكلمات والدروس والمحادثات','Find words, lessons and conversations',Search],
+ speaking:['استمع وسجّل صوتك وقارن الجمل','Listen, record and compare sentences',Mic],
  conversations:['استمع وتدرّب على مواقف الحياة والعمل','Listen and practise everyday and workplace dialogues',MessageCircle],
  reading:['طوّر الفهم من خلال النصوص والأسئلة','Develop comprehension with passages and questions',BookText],
  grammar:['تعلّم القواعد خطوة بخطوة','Build your grammar step by step',BookText],

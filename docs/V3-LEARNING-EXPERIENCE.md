@@ -15,3 +15,6 @@ Run 293: 113/114 browser tests passed; WebKit failed to become writer on reload 
 
 ## Alpha 3 — first implementation slice (unreleased)
 Unscoped listening and writing links open dedicated skill studios with relevant practice modes, inline audio, finite sessions and a route back to all exercises. Scoped lesson/path practice retains its full mode selector. No new stored state, scoring rules, dependencies or content identifiers. New browser acceptance covers each studio, return to all exercises and preservation of scoped practice. Speaking redesign and the remaining release work are not yet included. Keep the published Alpha 2 until acceptance completes.
+
+## Alpha 3 — speaking studio (unreleased)
+A separate Speaking skill and validated deep links reuse existing conversation lines and SpeakingPractice. Level/category/search filters select a topic; each sentence can be listened to, recorded, compared and repeated. Conversations retain the existing read/role/quiz/listen-and-repeat workflow and link to the standalone studio. No persistent recording, new data keys, scoring changes or cloud recognition. Added route and browser regression coverage, including microphone release on navigation. This is not a pronunciation-scoring engine.

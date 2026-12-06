@@ -1,10 +1,10 @@
 import {useState} from 'react';
-import {BookOpen,GraduationCap,MessageCircle,Brain,CircleHelp,Target,Bot,Bookmark,Headphones,Pencil,Mail,Search,ChevronDown,ChevronLeft} from 'lucide-react';
+import {BookOpen,GraduationCap,MessageCircle,Brain,CircleHelp,Target,Bot,Bookmark,Headphones,Pencil,Mail,Search,ChevronDown,ChevronLeft,Mic} from 'lucide-react';
 import {paths,pool,type AppController} from '../useApp';
 import {units,levels} from '../curriculum/catalog';
 import {pathCollections,skillDestinations,practiceDestinations,libraryDestinations,type Destination} from './learning-structure';
 import {SectionHeader,FeatureTile,ViewSwitch} from './Ui';
-const icons={vocabulary:BookOpen,grammar:GraduationCap,listening:Headphones,conversation:MessageCircle,reading:BookOpen,writing:Pencil,practice:Brain,quiz:CircleHelp,placement:Target,assistant:Bot,library:BookOpen,favorites:Bookmark,search:Search,templates:Mail};
+const icons={vocabulary:BookOpen,grammar:GraduationCap,listening:Headphones,speaking:Mic,conversation:MessageCircle,reading:BookOpen,writing:Pencil,practice:Brain,quiz:CircleHelp,placement:Target,assistant:Bot,library:BookOpen,favorites:Bookmark,search:Search,templates:Mail};
 type View='paths'|'skills'|'library';
 export function LearningHub({app}:{app:AppController}){
  const {t,go,stats,saved}=app;

@@ -12,7 +12,8 @@ export const skillDestinations:readonly Destination[]=[
  {id:'vocabulary',tab:'library',ar:'المفردات',en:'Vocabulary',descriptionAr:'الكلمات والأمثلة',descriptionEn:'Words and examples'},
  {id:'grammar',tab:'grammar',ar:'القواعد',en:'Grammar',descriptionAr:'القواعد من A1 إلى C1',descriptionEn:'Rules from A1 to C1'},
  {id:'listening',tab:'exercise',mode:'listening',ar:'تدريب الاستماع',en:'Listening practice',descriptionAr:'استمع واختر المعنى',descriptionEn:'Listen and choose meaning'},
- {id:'conversation',tab:'conversations',ar:'المحادثة والتحدث',en:'Conversation & speaking',descriptionAr:'الحوار ومحاكاة الدور واستمع وكرر',descriptionEn:'Dialogues, role-play, listen & repeat'},
+ {id:'speaking',tab:'speaking',ar:'التحدث',en:'Speaking',descriptionAr:'استمع وسجّل صوتك وقارن الجمل',descriptionEn:'Listen, record and compare'},
+ {id:'conversation',tab:'conversations',ar:'المحادثات',en:'Conversations',descriptionAr:'الحوار ومحاكاة الدور والاختبارات',descriptionEn:'Dialogues, role-play and quizzes'},
  {id:'reading',tab:'reading',ar:'القراءة',en:'Reading',descriptionAr:'النصوص وأسئلة الفهم',descriptionEn:'Passages and comprehension'},
  {id:'writing',tab:'exercise',mode:'translation',ar:'الكتابة',en:'Writing practice',descriptionAr:'ترجمة إلى الإنجليزية',descriptionEn:'Translate into English'}
 ];
