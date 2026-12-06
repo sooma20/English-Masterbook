@@ -3,6 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.0-alpha.2] — Design preview (unreleased)
+
+- Focused lessons show actual studied coverage and a primary Study & next action. Study, activity and next position are saved in one transaction. Users can still study without advancing or skip temporarily.
+- A study summary distinguishes reaching the end of the material from completing the lesson; existing mastery requirements are unchanged.
+- Practice sessions contain 5, 10 or 15 questions with grouped modes and mixed practice. Results separate correct, incorrect and skipped answers; only submitted answers enter learning history. Retry uses the exact missed questions.
+- Session summaries are temporary to the current page; saved individual attempts and lesson positions remain durable. No new data schema, content IDs, review algorithm or audio engine changes.
+
 ## [3.0.0-alpha.1] — Design preview (unreleased)
 
 - Learning-first home: real next lesson and coverage, due reviews, estimated CEFR level, daily tasks and compact practice shortcuts. Inline listening remains available in an expandable panel.
