@@ -168,9 +168,14 @@ test('selected answers stay visible in light and dark themes, without leaking pl
  const options=page.locator('.placement-question .option'),first=options.first(),second=options.nth(1);
  const neutral=await second.evaluate(el=>getComputedStyle(el).backgroundColor);
  await first.click();await expect(first).toHaveAttribute('aria-pressed','true');await expect(first.locator('.lx-answer-selected')).toBeVisible();
- expect(await first.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(neutral);
+ const selectedColor=await first.evaluate(el=>{const probe=document.createElement('span');probe.style.backgroundColor='var(--brand-soft)';el.appendChild(probe);const value=getComputedStyle(probe).backgroundColor;probe.remove();return value;});
+ expect(selectedColor).not.toBe(neutral);
+ await expect(first).toHaveCSS('background-color',selectedColor);
+ await expect(second).toHaveCSS('background-color',neutral);
  await expect(options.filter({has:page.locator('.lx-answer-selected')})).toHaveCount(1);
  await expect(page.locator('.placement-question .option.right,.placement-question .option.wrong')).toHaveCount(0);
  await second.click();await expect(first).toHaveAttribute('aria-pressed','false');await expect(second).toHaveAttribute('aria-pressed','true');
+ await expect(first).toHaveCSS('background-color',neutral);await expect(second).toHaveCSS('background-color',selectedColor);
+ await expect(first.locator('.lx-answer-selected')).toHaveCount(0);await expect(second.locator('.lx-answer-selected')).toBeVisible();
  await expect(page.getByRole('button',{name:'Confirm and continue',exact:true})).toBeEnabled();
 });
