@@ -3,6 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.0-alpha.1] — Design preview (unreleased)
+
+- Learning-first home: real next lesson and coverage, due reviews, estimated CEFR level, daily tasks and compact practice shortcuts. Inline listening remains available in an expandable panel.
+- Three learning hub views and four expandable path collections preserving all thirteen curriculum paths.
+- Path continuation opens the next unfinished lesson in the selected path rather than review. Pronunciation choices remain in Settings.
+- Shared accessible view-switch control and semantic theme tokens. No storage schema, content ID, FSRS or voice-engine changes.
+
 ## [2.9.0] — Release candidate / إصدار مرشح (unreleased)
 
 ### Added / إضافات
