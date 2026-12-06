@@ -569,3 +569,9 @@
 .modern-layout .lx-missed-list p{margin:0}
 .modern-layout .lx-session-results button{width:100%;min-height:44px}
 @media(max-width:639px){.modern-layout .lx-session-options .exercise-modes button{flex-basis:100px}.modern-layout .lx-session-options small{font-size:12px}}
+
+/* Dedicated skill entry screens reuse the finite practice engine. */
+.modern-layout .lx-skill-intro{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px 14px;margin:0;padding:16px}
+.modern-layout .lx-skill-intro h2{margin:0 0 6px;font-size:clamp(19px,4vw,24px)}
+.modern-layout .lx-skill-intro p{margin:0;color:var(--muted);line-height:1.55}
+.modern-layout .lx-skill-intro>.quick-action{grid-column:1/-1;margin:0;min-height:44px}

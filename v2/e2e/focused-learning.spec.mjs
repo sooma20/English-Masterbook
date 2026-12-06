@@ -37,3 +37,22 @@ test('finite practice separates skipped attempts, provides exact retry and suppo
  await page.getByRole('button',{name:'15 questions',exact:true}).click();await page.getByRole('button',{name:'Mixed practice',exact:true}).click();
  await expect(page.locator('.lx-session-progress')).toContainText('Question 1/15');await expect(page.getByRole('button',{name:'Mixed practice',exact:true})).toHaveAttribute('aria-pressed','true');
 });
+
+test('dedicated listening and writing screens offer relevant modes without changing scoped exercises',async({page})=>{
+ await page.goto('/#/exercise?mode=listening');
+ await expect(page.getByRole('heading',{name:'Listening studio',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Listening',exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('button',{name:'Dictation',exact:true}).click();
+ await expect(page.locator('.exercise-card button.audio')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Translation',exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'All exercises',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Mixed practice',exact:true})).toBeVisible();
+ await page.goto('/#/exercise?mode=translation');
+ await expect(page.getByRole('heading',{name:'Writing studio',exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Translation',exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('button',{name:'Sentence order',exact:true}).click();
+ await expect(page.getByRole('group',{name:'Available words'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Listening',exact:true})).toHaveCount(0);
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation');
+ await expect(page.getByRole('button',{name:'Mixed practice',exact:true})).toBeVisible();
+});
