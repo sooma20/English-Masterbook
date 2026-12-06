@@ -17,8 +17,8 @@ test('responsive concept layout, original reference and new screenshots across l
    await expect(a.locator('.brand-copy small')).toHaveText('v2.5.5');await expect(b.locator('.brand-copy small')).toHaveText('v'+candidateVersion);
    await expect(b.locator('html')).toHaveAttribute('data-theme',theme);await expect(b.locator('html')).toHaveAttribute('lang',lang);
    await expect(b.locator('.welcome-hero')).toBeVisible();await expect(b.locator('.dashboard-feature')).toHaveCount(0);await expect(b.locator('.welcome-cta')).toHaveText(lang==='ar'?'الدرس التالي':'Next lesson');
-   for(const selector of ['.dashboard-progress','.dashboard-week','.dashboard-listening','.dashboard-voices','.today-panel','.resume-panel'])await expect(b.locator(selector)).toBeVisible();
-   await expect(b.locator('.dashboard-voice-row')).toHaveCount(2);await expect(b.locator('.featured-line')).toHaveCount(2);
+   for(const selector of ['.dashboard-progress','.dashboard-week','.dashboard-listening','.today-panel','.resume-panel'])await expect(b.locator(selector)).toBeVisible();
+   await expect(b.locator('.dashboard-voices,.dashboard-voice-row')).toHaveCount(0);await expect(b.locator('.featured-line')).toHaveCount(2);
    const logo=b.locator('.brand-mark img');await expect.poll(()=>logo.evaluate(el=>el.complete&&el.naturalWidth===192)).toBe(true);
    await expect.poll(()=>b.locator('.welcome-art').evaluate(el=>el.complete&&el.naturalWidth>0)).toBe(true);
    const desktop=await b.evaluate(()=>innerWidth>=1024);

@@ -174,7 +174,7 @@
  :where(.modern-layout) .dashboard-progress-column{grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-main-grid .ui-panel{padding:12px}
  :where(.modern-layout) .dashboard-progress{order:0}:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr)}
 }
-@media(min-width:640px){:where(.modern-layout) .dashboard-feature-row{grid-template-columns:repeat(4,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:1/-1}:where(.modern-layout) .dashboard-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.modern-layout) .dashboard-progress-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){:where(.modern-layout) .dashboard-feature-row{grid-template-columns:repeat(4,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:1/-1}:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){
  .app-layout.modern-layout{max-width:1480px;padding:12px 20px 32px;padding-inline-start:238px;min-height:100dvh}
  [dir=rtl] .app-layout.modern-layout{padding-inline-start:238px;padding-inline-end:20px}
@@ -194,11 +194,11 @@
  .app-layout.modern-layout .shell-page-title{margin:8px 0 12px;font-size:21px}
  :where(.modern-layout) .dashboard-feature-row{grid-template-columns:repeat(7,minmax(0,1fr))}
  :where(.modern-layout) .dashboard-feature{min-height:105px}
- :where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:1/-1}
+ :where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:auto;grid-template-columns:minmax(0,1fr)}
  :where(.modern-layout) .app-content .learn-hub .ui-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  :where(.modern-layout) .settings-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}:where(.modern-layout) .settings-page>section{margin:0}
 }
-@media(min-width:1280px){:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:auto;grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(3,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:auto}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{gap:5px}:where(.modern-layout) .dashboard-continuation .ui-metric{padding:8px 6px}}
+@media(min-width:1280px){:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:auto;grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(3,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:auto}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{gap:5px}:where(.modern-layout) .dashboard-continuation .ui-metric{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){:where(.modern-layout) .featured-audio-track i{animation:none!important}}
 
 .layout-options{display:flex;gap:8px;flex-wrap:wrap}.layout-options button{flex:1;min-height:44px}.layout-preference p{color:var(--muted);font-size:14px}

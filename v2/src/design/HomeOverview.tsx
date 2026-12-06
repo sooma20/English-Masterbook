@@ -1,6 +1,6 @@
 import {lazy,Suspense,useState} from 'react';
 import {loadExamples} from '../curriculum/examples';
-import {WelcomeHero,DashboardVoices,FeaturedListening,DashboardProgress} from './DashboardWidgets';
+import {WelcomeHero,FeaturedListening,DashboardProgress} from './DashboardWidgets';
 import {InlineAudioButton,InlineSpokenText} from '../audio/LiveAudioPlayer';
 import {BookOpen,RefreshCw,Target,Volume2,Bookmark,CalendarDays,ArrowRight,GraduationCap,Brain} from 'lucide-react';
 import {dailyWord,nextLesson} from './home';
@@ -30,7 +30,7 @@ export function HomeOverview({app}:{app:AppController}){
  <div className="ui-metrics-grid"><Metric icon={RefreshCw} label={t('مراجعات مستحقة','Due reviews')} value={plan.due.length} detail={plan.fresh.length+' '+t('جديدة','new')} onClick={()=>go('review')}/><Metric icon={Target} label={t('هدف المفردات','Vocabulary goal')} value={stats.today+'/'+goals.daily} detail={t('عناصر اليوم','Today’s entries')} onClick={()=>go('progress')}/><Metric icon={GraduationCap} label={t('المستوى التقديري','Estimated level')} value={estimated??'—'} detail={placement.session?t('اختبار جارٍ','Test in progress'):estimated?t('آخر تقييم','Latest assessment'):t('ابدأ التقييم','Take a test')} onClick={()=>go('placement')}/></div>
  <Panel className="resume-panel"><SectionHeader title={t('درسُك التالي','Your next lesson')}/>{last?<><div className="resume-detail"><span className="ui-icon"><BookOpen size={23}/></span><div><h3>{t(last.unit.ar,last.unit.en)}</h3><small>{last.unit.level} · {t('الدرس','Lesson')} {last.number} · <b dir="ltr">{last.position+1}/{last.lesson.entryIds.length}</b></small></div></div><Meter value={last.position+1} total={last.lesson.entryIds.length} label={t('موضعك في الدرس','Lesson position')}/></>:<p>{t('أكملت جميع دروس المفردات الحالية. تابع المراجعة أو استكشف مركز التعلم.','All current vocabulary lessons are complete. Continue reviewing or explore the learning hub.')}</p>}</Panel>
  </div>
- <SectionHeader title={t("تقدمك وتدريبك","Progress and practice")}/><div className="dashboard-main-grid"><DashboardProgress app={app}/><FeaturedListening app={app}/><DashboardVoices app={app}/></div>
+ <SectionHeader title={t("تقدمك وتدريبك","Progress and practice")}/><div className="dashboard-main-grid"><DashboardProgress app={app}/><FeaturedListening app={app}/></div>
  <div className="home-practice-group">
  {word&&<Panel className="daily-word"><SectionHeader title={t('كلمة اليوم','Word of the day')}><div className="daily-word-actions"><InlineAudioButton text={word.english} t={t} className="icon-button audio" size={20} iconOnly/><button className="icon-button bookmark" aria-label={t('حفظ الكلمة','Save word')} aria-pressed={!!saved[word.id]} onClick={()=>toggle(word.id)}><Bookmark size={20} fill={saved[word.id]?'currentColor':'none'}/></button></div></SectionHeader><h3 lang="en" dir="ltr"><InlineSpokenText text={word.english}/></h3><p lang="ar" dir="rtl">{word.arabic}</p><DailyExampleToggle key={word.id} id={word.id} t={t}/></Panel>}
  </div><button className="ui-wide-link" onClick={()=>go('learn')}><span className="ui-icon"><BookOpen size={22}/></span><span><strong>{t('مركز التعلم','Learning hub')}</strong><small>{t('القواعد، المحادثات، المساعد والمسارات','Grammar, conversations, assistant and paths')}</small></span><ArrowRight className="directional" size={18}/></button>

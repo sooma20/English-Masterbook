@@ -1,17 +1,16 @@
 import {test,expect} from '@playwright/test';
 import {installKokoroFixture} from './kokoro-fixture.mjs';
 test.beforeEach(async({context})=>installKokoroFixture(context));
-test('redesigned dashboard uses actual data, routes and inline dialogue and voice previews',async({page})=>{
+test('redesigned dashboard uses actual data, routes and inline dialogue with settings-only voice selection',async({page})=>{
  await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();await expect(page.locator('.dashboard-feature')).toHaveCount(0);await expect(page.getByRole('button',{name:'Next lesson',exact:true})).toBeVisible();
  await expect(page.locator('.progress-ring strong')).toHaveText('0%');await expect(page.locator('.progress-facts')).toContainText('0 XP');
- await expect(page.locator('.dashboard-voice-select')).toHaveCount(2);
+ await expect(page.locator('.dashboard-voices,.dashboard-voice-select')).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'Pronunciation voices',exact:true})).toHaveCount(0);
+ await page.goto('/#/settings');
  await page.getByRole('group',{name:'Choose accent'}).getByRole('button',{name:'British',exact:true}).click();
- await expect(page.locator('.dashboard-voice-select')).toHaveCount(2);
- await expect(page.locator('.dashboard-voice-row[data-voice-slot^=a]')).toHaveCount(0);
- await page.getByRole('button',{name:'Preview voice British Male',exact:true}).click();
- await expect.poll(()=>page.evaluate(()=>window.__kokoroTest.voice())).toBe('bm_george');
- await page.locator('.dashboard-voice-select').filter({hasText:'British Male'}).click();
- await expect(page.locator('.dashboard-voice-select').filter({hasText:'British Male'})).toHaveAttribute('aria-pressed','true');
+ const voice=page.getByRole('group',{name:'Choose pronunciation voice'}).getByRole('button',{name:/British Male/});
+ await voice.click();await expect(voice).toHaveAttribute('aria-pressed','true');
+ await page.goto('/#/home');await expect(page.locator('.dashboard-voices')).toHaveCount(0);
  await page.locator('.featured-audio').click();await expect.poll(()=>page.evaluate(()=>window.__kokoroTest.voice())).toBe('bm_george');
  await expect(page.locator('.featured-line.current')).toContainText('I need to change my flight');
  await page.evaluate(()=>window.__kokoroTest.end());await expect(page.locator('.featured-line.current')).toContainText('Certainly.');

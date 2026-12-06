@@ -15,6 +15,7 @@ User-facing release notes, not a copy of CI logs.
 - Speech-pack size preview, progress, pause/resume with verified checkpoints, optional engine preparation.
 
 ### Changed / تحسينات
+- Home no longer displays a pronunciation-voice selection card; all four voices remain available in Settings, and inline lesson/listening playback is unchanged.
 - Next lesson is the primary home action; five grouped learning skill sections; existing five mobile tabs preserved.
 - One modern interface; classic sources and root legacy HTML archived.
 - Deduplicated assistant question bodies and lazy-loaded curriculum examples; frozen assessment editions remain available.
