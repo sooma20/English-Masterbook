@@ -56,3 +56,32 @@ test('dedicated listening and writing screens offer relevant modes without chang
  await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation');
  await expect(page.getByRole('button',{name:'Mixed practice',exact:true})).toBeVisible();
 });
+
+test('grammar studio searches and filters actual lesson records',async({page})=>{
+ await page.goto('/#/grammar');
+ await expect(page.getByRole('heading',{name:'Grammar studio',exact:true})).toBeVisible();
+ await page.getByRole('textbox',{name:'Search grammar'}).fill('Present Perfect');
+ await expect(page.locator('.grammar-topic').filter({hasText:'Present Perfect'}).first()).toBeVisible();
+ await page.getByRole('group',{name:'Lesson status'}).getByRole('button',{name:'Completed',exact:true}).click();
+ await expect(page.getByText('No matching lessons.',{exact:true})).toBeVisible();
+ await page.getByRole('group',{name:'Lesson status'}).getByRole('button',{name:'All',exact:true}).click();
+ await page.locator('.grammar-topic').filter({hasText:'Present Perfect'}).first().click();
+ await expect(page.locator('.grammar-rule')).toBeVisible();
+});
+test('reading studio supports search, larger text and post-answer translation',async({page})=>{
+ await page.goto('/#/reading');
+ await expect(page.getByRole('heading',{name:'Reading studio',exact:true})).toBeVisible();
+ await page.getByRole('textbox',{name:'Search passages'}).fill('coffee');
+ await page.getByRole('button',{name:/Ordering coffee/}).click();
+ await expect(page.locator('.lx-reading-translation')).toHaveCount(0);
+ await page.getByRole('button',{name:'Larger text',exact:true}).click();
+ await expect(page.locator('.lx-reading-passage')).toHaveClass(/lx-large-text/);
+ await page.getByRole('button',{name:'A small coffee',exact:true}).click();
+ await page.getByRole('button',{name:'Show translation',exact:true}).click();
+ await expect(page.locator('.lx-reading-translation').first()).toBeVisible();
+ await page.getByRole('button',{name:'Practice again',exact:true}).click();
+ await expect(page.locator('.lx-reading-translation')).toHaveCount(0);
+ await page.getByRole('button',{name:'Other passages',exact:true}).click();
+ await page.getByRole('group',{name:'Passage status'}).getByRole('button',{name:'Completed',exact:true}).click();
+ await expect(page.getByRole('button',{name:/Ordering coffee/})).toBeVisible();
+});

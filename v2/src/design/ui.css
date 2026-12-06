@@ -584,3 +584,17 @@
 .modern-layout .lx-speaking-studio .speaking-practice{margin:0;min-width:0}
 .modern-layout .lx-speaking-studio .speaking-practice audio{max-width:100%}
 .modern-layout .lx-speaking-studio>.back-path{justify-self:start;min-height:44px;margin:0}
+
+/* Alpha 3: searchable skill catalogs and readable passage layout. */
+.modern-layout .lx-skill-catalog{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-skill-catalog h2,.modern-layout .lx-skill-catalog p{margin:0}
+.modern-layout .lx-skill-catalog input{width:100%;min-width:0;min-height:44px}
+.modern-layout .lx-skill-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.modern-layout .lx-skill-stats>span{display:grid;gap:4px;background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.modern-layout .lx-skill-stats strong{font-size:20px;color:var(--brand)}
+.modern-layout .lx-reading-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.modern-layout .lx-reading-tools button{flex:1 1 120px;margin:0}
+.modern-layout .lx-reading-tools button[aria-pressed=true]{background:var(--brand-soft);color:var(--brand)}
+.modern-layout .lx-reading-passage{font-size:17px;line-height:1.75;padding:14px}
+.modern-layout .lx-reading-passage.lx-large-text{font-size:21px}
+.modern-layout .lx-reading-passage .lx-reading-translation{color:var(--muted);font-size:.9em;border-inline-start:2px solid var(--line);padding-inline-start:10px}

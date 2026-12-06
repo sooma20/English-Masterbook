@@ -11,7 +11,7 @@ test('legacy layout preference cannot prevent access to the unified bilingual UI
   await expect(page.locator('.app-nav button')).toHaveCount(5);
   await page.goto('/#/learn');await expect(page.locator('.lx-collection')).toHaveCount(4);await expect(page.locator('.path-card')).toHaveCount(13);
   const views=page.getByRole('group',{name:lang==='ar'?'عرض مركز التعلم':'Learning hub view'});
-  await views.getByRole('button',{name:lang==='ar'?'المهارات':'Skills',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(10);
+  await views.getByRole('button',{name:lang==='ar'?'المهارات':'Skills',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(11);
   await views.getByRole('button',{name:lang==='ar'?'المكتبة':'Library',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(4);
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   await testInfo.attach(lang+'-'+theme+'-unified',{body:await page.screenshot({fullPage:true,animations:'disabled'}),contentType:'image/png'});

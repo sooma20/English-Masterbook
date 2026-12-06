@@ -3,6 +3,12 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.0-alpha.3] — Design preview candidate (unreleased)
+
+- Dedicated listening, writing and speaking studios, with linked conversation topics and temporary local recordings.
+- Searchable grammar and reading catalogs with actual progress filters; reading text-size control, post-answer translation and next passage.
+- Preserved existing question editions, stored records and scoring. Fixed stale migration-test skill count. Full browser acceptance and preview deployment required.
+
 ## [3.0.0-alpha.2] — Design preview (unreleased)
 
 - Focused lessons show actual studied coverage and a primary Study & next action. Study, activity and next position are saved in one transaction. Users can still study without advancing or skip temporarily.
