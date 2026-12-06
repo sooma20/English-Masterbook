@@ -518,3 +518,26 @@
 .modern-layout .lx-skill-grid .ui-feature{min-height:104px;padding:12px}
 @media(max-width:420px){.modern-layout .lx-skill-grid .ui-feature{min-height:120px;gap:6px}}
 @media(min-width:760px){.modern-layout .lx-collection .paths-list{grid-template-columns:repeat(2,minmax(0,1fr))}.modern-layout .lx-skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Focused lesson: one clear primary action; preserve the shared navigation. */
+.modern-layout .lx-lesson{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-lesson-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.modern-layout .lx-lesson-top .back-path{margin:0;min-height:44px}
+.modern-layout .lx-lesson-position{margin:0;padding:12px 16px}
+.modern-layout .lx-lesson-position .lx-summary-line{margin:0 0 8px}
+.modern-layout .app-content .lx-focused-card{margin:0;padding:clamp(16px,3vw,28px);min-height:0}
+.modern-layout .lx-focused-card .lesson-examples{display:grid;gap:10px;text-align:start;margin:20px 0 12px}
+.modern-layout .lx-focused-card .lesson-examples article{padding:14px;background:var(--surface-raised);border:1px solid var(--line);border-radius:14px}
+.modern-layout .lx-focused-card .lesson-examples article p{line-height:1.65;overflow-wrap:anywhere}
+.modern-layout .lx-study-actions{display:grid;gap:8px;margin-top:18px}
+.modern-layout .lx-study-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px}
+.modern-layout .lx-secondary-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.modern-layout .lx-secondary-row button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.modern-layout .lx-log-only{margin-top:10px;min-height:44px}
+.modern-layout .lx-study-tools{margin-top:8px;text-align:start}
+.modern-layout .lx-study-tools summary{min-height:44px;align-content:center;color:var(--brand);font-weight:650;cursor:pointer}
+.modern-layout .lx-study-tools button{margin-block:6px}
+.modern-layout .lx-lesson-summary{display:grid;gap:12px;text-align:center;justify-items:center}
+.modern-layout .lx-lesson-summary>svg{color:var(--brand)}
+.modern-layout .lx-lesson-summary button{width:100%;min-height:44px}
+@media(max-width:639px){.modern-layout .lx-lesson-top small{font-size:12px}.modern-layout .lx-study-actions{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));background:var(--surface);padding:8px 0;z-index:2;border-top:1px solid var(--line)}}

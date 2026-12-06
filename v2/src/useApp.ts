@@ -76,7 +76,17 @@ export function useApp(){
 
  function persist(k:DataKey,v:unknown){try{dataStore.write(k,v);return true}catch(e){E(storageMessage(t,e));return false}}
  function setGoals(g:Goals){if(persist('em-goals-v1',g))GoalsState(g)}
- function markStudied(id:number){const at=Date.now();if(study.some(e=>e.id===id&&localDay(new Date(e.at))===localDay(new Date(at))))return;const n=[...study,{id,at}],journal=projectActivity(pendingActivity(),{...learningEvidence,study:n},assistantRef.current,learningPlanRef.current,at,rewardZone);if(saveWithActivity('em-study-v1',n,journal)){Study(n);N(at)}}
+ function markStudied(id:number,nextPosition?:number){
+  const at=Date.now(),already=study.some(e=>e.id===id&&localDay(new Date(e.at))===localDay(new Date(at)));
+  if(nextPosition!==undefined&&(!lesson||lesson.entryIds[position]!==id||nextPosition!==position+1||nextPosition>=lesson.entryIds.length))return false;
+  if(already&&nextPosition===undefined)return true;
+  const n=already?study:[...study,{id,at}],journal=projectActivity(pendingActivity(),{...learningEvidence,study:n},assistantRef.current,learningPlanRef.current,at,rewardZone);
+  if(nextPosition!==undefined&&lesson){
+   const next={...positions,[lesson.id]:nextPosition};
+   try{dataStore.writeBatch({'em-study-v1':n,[activityKey]:journal,'em-lesson-positions-v1':next});activityRef.current=journal;ActivityValue(journal);Study(n);Positions(next);N(at);return true}catch(e){E(storageMessage(t,e));return false}
+  }
+  if(!saveWithActivity('em-study-v1',n,journal))return false;Study(n);N(at);return true;
+ }
  function saveAttempt(a:Attempt){const n=[...attempts,a],journal=projectActivity(pendingActivity(),{...learningEvidence,attempts:n},assistantRef.current,learningPlanRef.current,Date.now(),rewardZone);if(!saveWithActivity('em-exercises-v1',n,journal))return false;Attempts(n);N(Date.now());return true;}
  function toggle(id:number){const n={...saved,[id]:!saved[id]};if(persist('masterbook-known',n))S(n)}
  function speak(s:string){E('');audio.play([s]);}
