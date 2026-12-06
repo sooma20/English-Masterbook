@@ -1,0 +1,51 @@
+# Changelog | سجل الإصدارات
+
+User-facing release notes, not a copy of CI logs.  
+ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
+
+## [2.9.0] — Release candidate / إصدار مرشح (unreleased)
+
+### Added / إضافات
+- Four new practical paths: daily conversation, travel, job interviews, professional email; 48 new entries, eight lessons, 96 bilingual examples.
+- Grammar expanded from 60 to 160 questions; 120 curated conversation distractors; contextual vocabulary choices.
+- Listen & repeat with bounded local recordings, comparison and optional on-device word matching.
+- Detailed dictation feedback, target-focused blanks, unsolved sentence ordering.
+- Backup reminder after 14 active days, three-active-day snooze, explicit file-save confirmation.
+- Optional disabled cloud-sync contract (no provider or transport).
+- Speech-pack size preview, progress, pause/resume with verified checkpoints, optional engine preparation.
+
+### Changed / تحسينات
+- Home no longer displays a pronunciation-voice selection card; all four voices remain available in Settings, and inline lesson/listening playback is unchanged.
+- Next lesson is the primary home action; five grouped learning skill sections; existing five mobile tabs preserved.
+- One modern interface; classic sources and root legacy HTML archived.
+- Deduplicated assistant question bodies and lazy-loaded curriculum examples; frozen assessment editions remain available.
+- Local scoring and storage validation use metadata where possible; PWA keeps the lazy assets available offline.
+- Existing user progress, vocabulary IDs, previous attempts, best-score denominators and portable backup format remain compatible.
+
+### Fixed / إصلاحات
+- Ambiguous or repeated exercise choices, context labels, malformed conversation records, pre-solved ordering, version-aware grammar and dialogue records.
+- Updated old-path-count and migration tests to reflect the expanded curriculum without relaxing content integrity checks.
+
+### Known limitations / القيود
+- Cold speech generation can be slow, especially in Firefox. Preparation moves initialization earlier; it is not a guaranteed total-time improvement.
+- Browser storage may be evicted. Byte-range resume depends on server support.
+- Speech recognition must be positively confirmed on-device; word-match scores are not acoustic pronunciation scores.
+- Editorial review and real-device Safari verification remain necessary.
+- Production deployment is not yet approved.
+
+## [2.8.1] — Previous release baseline
+
+- Unified voice/accent selection while preserving gender preference.
+- Cached generated local clips for faster replay, with bounded storage and cancellation-safe playback.
+
+## [2.8.0]
+
+- Four genuine local Kokoro voice choices (American/British, female/male), optional offline voice pack and inline playback.
+
+## [2.3–2.5 series]
+
+- Bilingual design system, settings, responsive navigation, offline PWA, content editions and automated acceptance coverage.
+- Earlier progress and vocabulary preserved. Exact historical release dates and all intermediate release details are not asserted here; use repository history for those records.
+
+[2.9.0]: https://github.com/sooma20/English-Masterbook/compare/02fbf08e7e6d08452b87fa63ccf1b04c543c39ac...feature/release-v2.9.0-phase-7
+[2.8.1]: https://github.com/sooma20/English-Masterbook/commit/02fbf08e7e6d08452b87fa63ccf1b04c543c39ac

@@ -1,15 +1,15 @@
 {
   "name": "english-masterbook-v2",
   "private": true,
-  "version": "2.8.1",
+  "version": "2.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/build-kokoro-pack.mjs && node scripts/pwa-build.mjs && node scripts/pwa-verify.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test": "node --experimental-strip-types --import ./tests/preload-content.mjs --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "test:budget": "node scripts/release-budget.mjs",
-    "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test tests/*.test.mjs",
+    "test:coverage": "node --experimental-strip-types --import ./tests/preload-content.mjs --experimental-test-coverage --test tests/*.test.mjs",
     "test:graph": "node scripts/check-imports.mjs",
     "test:mutation": "node scripts/mutation-check.mjs"
   },
