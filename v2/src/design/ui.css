@@ -598,3 +598,16 @@
 .modern-layout .lx-reading-passage{font-size:17px;line-height:1.75;padding:14px}
 .modern-layout .lx-reading-passage.lx-large-text{font-size:21px}
 .modern-layout .lx-reading-passage .lx-reading-translation{color:var(--muted);font-size:.9em;border-inline-start:2px solid var(--line);padding-inline-start:10px}
+
+/* Alpha 4: plan views and truthful dynamic review counts. */
+.modern-layout .lx-plan{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-plan-next{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--brand-soft);margin:12px 0}
+.modern-layout .lx-plan-next>.primary{margin:0;min-height:44px}
+.modern-layout .lx-review-overview{display:grid;gap:10px;margin-bottom:12px}
+.modern-layout .lx-review-overview h2{margin:0}
+.modern-layout .lx-review-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modern-layout .lx-review-counts>span{display:grid;gap:4px;text-align:center;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:var(--surface-raised)}
+.modern-layout .lx-review-counts strong{font-size:24px;color:var(--brand);font-variant-numeric:tabular-nums}
+.modern-layout .lx-review-counts small{overflow-wrap:anywhere}
+.modern-layout .lx-review-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.modern-layout .lx-review-guide{display:block;margin-top:10px;color:var(--muted);line-height:1.6}

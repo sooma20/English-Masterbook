@@ -85,3 +85,25 @@ test('reading studio supports search, larger text and post-answer translation',a
  await page.getByRole('group',{name:'Passage status'}).getByRole('button',{name:'Completed',exact:true}).click();
  await expect(page.getByRole('button',{name:/Ordering coffee/})).toBeVisible();
 });
+
+test('plan views retain preferences and show schedule and report separately',async({page})=>{
+ await page.goto('/#/learning-plan');
+ const views=page.getByRole('group',{name:'Plan view'});
+ await expect(views.getByRole('button',{name:'Today',exact:true})).toHaveAttribute('aria-pressed','true');
+ await views.getByRole('button',{name:'Schedule',exact:true}).click();
+ await expect(page.locator('.lp-schedule')).toHaveCount(7);
+ await expect(page.getByRole('heading',{name:'Plan preferences'})).toHaveCount(0);
+ await views.getByRole('button',{name:'Report',exact:true}).click();
+ await expect(page.locator('.lp-report-row')).toHaveCount(7);
+ await views.getByRole('button',{name:'Today',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Plan preferences'})).toBeVisible();
+});
+test('smart review displays real queue and only logs a revealed rating',async({page})=>{
+ await page.goto('/#/review?lesson=verbs-0-1');
+ await expect(page.locator('.lx-review-counts strong')).toHaveText(['0','6','0']);
+ await expect(page.getByRole('button',{name:'Good',exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'Reveal meaning',exact:true}).click();
+ await page.getByRole('button',{name:'Good',exact:true}).click();
+ await expect(page.locator('.lx-review-counts strong')).toHaveText(['0','5','1']);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('em-reviews-v1')??'[]').length)).toBe(1);
+});
