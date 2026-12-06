@@ -6,9 +6,9 @@ export function validLastLesson(value:unknown):value is string{return typeof val
 export function resumeLesson(value:unknown,positions:Record<string,number>){const selected=lessons.find(x=>x.lesson.id===value);if(!selected)return undefined;return {...selected,position:resumeIndex(selected.lesson.entryIds,positions[selected.lesson.id])};}
 // Resume unfinished saved lessons first. Otherwise continue forward in the
 // curriculum, wrapping to earlier unfinished lessons before suggesting review.
-export function nextLesson(value:unknown,positions:Record<string,number>,progress:readonly {id:string;complete:boolean}[]){
+export function nextLesson(value:unknown,positions:Record<string,number>,progress:readonly {id:string;complete:boolean}[],scope?:string){
  const completed=new Set(progress.filter(p=>p.complete).map(p=>p.id));
- const ordered=[...lessons].sort((a,b)=>levels.indexOf(a.unit.level)-levels.indexOf(b.unit.level));
+ const ordered=lessons.filter(x=>!scope||x.unit.category===scope).sort((a,b)=>levels.indexOf(a.unit.level)-levels.indexOf(b.unit.level));
  const index=ordered.findIndex(x=>x.lesson.id===value);
  const candidates=index<0?ordered:[...ordered.slice(index),...ordered.slice(0,index)];
  const next=candidates.find(x=>!completed.has(x.lesson.id));

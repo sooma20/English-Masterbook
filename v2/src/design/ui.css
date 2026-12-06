@@ -499,3 +499,22 @@
 .modern-layout .lx-listen-preview .dashboard-listening{box-shadow:none;border:0;margin-top:8px}
 @media(max-width:420px){.modern-layout .lx-status-link{gap:6px;padding:9px;font-size:13px}.modern-layout .lx-status-link>svg:last-child{display:none}.modern-layout .lx-task{gap:6px}}
 @media(min-width:1024px){.modern-layout .lx-home{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.modern-layout .lx-home>.welcome-hero,.modern-layout .lx-home>.lx-home-actions,.modern-layout .lx-home>.lx-progress-link{grid-column:1/-1}.modern-layout .lx-home>.lx-today{grid-row:3/span 2}.modern-layout .lx-home>.daily-word{grid-column:2}}
+
+/* Learning-experience hub: shared view switch and progressive disclosure. */
+.modern-layout .lx-view-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface-raised);border:1px solid var(--line);border-radius:14px}
+.modern-layout .lx-view-switch button{min-height:var(--ui-touch);padding:8px 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.modern-layout .lx-view-switch button[aria-pressed=true]{background:var(--surface);border-color:var(--brand);color:var(--brand)}
+.modern-layout .lx-learn{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-search{width:100%;color:var(--muted)}
+.modern-layout .lx-collections{display:grid;gap:10px}
+.modern-layout .lx-collections>.ui-heading,.modern-layout .lx-learn>.ui-heading{margin:4px 0}
+.modern-layout .lx-collection{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}
+.modern-layout .lx-collection-trigger{width:100%;border:0;border-radius:0;min-height:72px}
+.modern-layout .lx-collection-trigger .ui-icon,.modern-layout .lx-collection-trigger>svg{flex:none}
+.modern-layout .lx-rotated{transform:rotate(180deg)}
+.modern-layout .lx-collection .paths-list{padding:0 10px 10px;grid-template-columns:minmax(0,1fr)}
+.modern-layout .lx-collection .paths-list[hidden]{display:none}
+.modern-layout .lx-skill-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.modern-layout .lx-skill-grid .ui-feature{min-height:104px;padding:12px}
+@media(max-width:420px){.modern-layout .lx-skill-grid .ui-feature{min-height:120px;gap:6px}}
+@media(min-width:760px){.modern-layout .lx-collection .paths-list{grid-template-columns:repeat(2,minmax(0,1fr))}.modern-layout .lx-skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

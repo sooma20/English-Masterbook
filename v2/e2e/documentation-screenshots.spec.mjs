@@ -8,7 +8,7 @@ test('documentation screenshots of the real built bilingual application',async({
   try{
    await context.addInitScript(({lang,theme})=>{if(location.protocol==='http:'){localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(theme));}},{lang,theme});
    const page=await context.newPage();
-   const routes=lang==='en'?[['home','home','.welcome-hero'],['learn','learn','.learning-group'],['lesson','lesson?lesson=job-interviews-1-1','.lesson-examples'],['settings','settings','.voice-options']]:[['home','home','.welcome-hero'],['learn','learn','.learning-group']];
+   const routes=lang==='en'?[['home','home','.welcome-hero'],['learn','learn','.lx-collection'],['lesson','lesson?lesson=job-interviews-1-1','.lesson-examples'],['settings','settings','.voice-options']]:[['home','home','.welcome-hero'],['learn','learn','.lx-collection']];
    for(const [name,route,selector] of routes){
     await page.goto('/#/'+route);
     await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('html')).toHaveAttribute('data-theme',theme);

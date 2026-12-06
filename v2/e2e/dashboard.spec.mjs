@@ -37,7 +37,7 @@ test('home next lesson opens real curriculum and grouped learning hub keeps five
  await page.goto('/#/home');await expect(page.locator('.welcome-cta')).toHaveText('Next lesson');
  await page.locator('.welcome-cta').click();await expect(page).toHaveURL(/#\/lesson\?.*lesson=/);await expect(page.locator('#page-title')).toHaveText('Study lesson');
  await expect(page.locator('.app-nav button')).toHaveCount(5);
- await page.goto('/#/learn');await expect(page.locator('.learning-group')).toHaveCount(5);await expect(page.locator('.learning-group .ui-feature')).toHaveCount(10);
+ await page.goto('/#/learn');await expect(page.locator('.lx-collection')).toHaveCount(4);await expect(page.locator('.path-card')).toHaveCount(13);await page.getByRole('group',{name:'Learning hub view'}).getByRole('button',{name:'Skills',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(10);
  await page.getByRole('button',{name:/Listening practice/}).click();await expect(page).toHaveURL(/mode=listening/);await expect(page.getByRole('button',{name:'Listening',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('.app-nav button[aria-current=page]')).toHaveText('Learn');
 });

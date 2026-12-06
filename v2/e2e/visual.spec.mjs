@@ -28,7 +28,7 @@ test('responsive concept layout, original reference and new screenshots across l
     await b.goto('/#/'+route);await expect(b.locator('#page-title')).toHaveCount(1);await expect(b.locator(route==='home'?'.welcome-hero h2':'#page-title')).toBeVisible();
     await b.locator('.app-content .empty-state[role=status]').waitFor({state:'detached'});
     await expect.poll(()=>b.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
-    if(route==='learn'){await expect(b.locator('.learning-group')).toHaveCount(5);await expect(b.locator('.ui-feature-grid .ui-feature')).toHaveCount(10);}
+    if(route==='learn'){await expect(b.locator('.lx-collection')).toHaveCount(4);await expect(b.locator('.path-card')).toHaveCount(13);await b.getByRole('group',{name:lang==='ar'?'عرض مركز التعلم':'Learning hub view'}).getByRole('button',{name:lang==='ar'?'المهارات':'Skills',exact:true}).click();await expect(b.locator('.lx-skill-grid .ui-feature')).toHaveCount(10);}
     if(route==='settings')await expect(b.locator('.voice-options .voice-option')).toHaveCount(2);
    }
    await b.goto('/#/home');await b.locator('.welcome-hero').waitFor();
