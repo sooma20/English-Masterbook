@@ -9,8 +9,10 @@ test('legacy layout preference cannot prevent access to the unified bilingual UI
   await expect(page.locator('.modern-layout')).toBeVisible();await expect(page.locator('.classic-layout')).toHaveCount(0);
   await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
   await expect(page.locator('.app-nav button')).toHaveCount(5);
-  await page.goto('/#/learn');await expect(page.locator('.learning-group')).toHaveCount(5);
-  await expect(page.locator('.learning-group .ui-feature')).toHaveCount(10);
+  await page.goto('/#/learn');await expect(page.locator('.lx-collection')).toHaveCount(4);await expect(page.locator('.path-card')).toHaveCount(13);
+  const views=page.getByRole('group',{name:lang==='ar'?'عرض مركز التعلم':'Learning hub view'});
+  await views.getByRole('button',{name:lang==='ar'?'المهارات':'Skills',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(10);
+  await views.getByRole('button',{name:lang==='ar'?'المكتبة':'Library',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(4);
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   await testInfo.attach(lang+'-'+theme+'-unified',{body:await page.screenshot({fullPage:true,animations:'disabled'}),contentType:'image/png'});
   await page.goto('/#/settings');await expect(page.locator('.layout-preference')).toHaveCount(0);
