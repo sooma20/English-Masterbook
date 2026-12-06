@@ -3,6 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.0-alpha.4] — Design preview candidate (unreleased)
+
+- Separate Today, Schedule and Report plan views and resume the next incomplete task.
+- Clearer dynamic FSRS review counts and recall guidance.
+- Progress overview, paths and practice views; alphabetical library sorting and removable active filters; settings section shortcuts.
+- Existing records, scheduling, scoring, voices and backup schemas unchanged. Full acceptance required.
+
 ## [3.0.0-alpha.3] — Design preview candidate (unreleased)
 
 - Dedicated listening, writing and speaking studios, with linked conversation topics and temporary local recordings.

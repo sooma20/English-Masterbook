@@ -24,3 +24,6 @@ Grammar adds search, actual studied/completed totals and a completion-status fil
 
 ## Alpha 4 — initial plan and review redesign (unreleased work)
 Separate Today, Schedule and Report views; Continue today's plan opens the first incomplete task using existing task routes. Review separates real due/new/session counts, adds current card status and recall guidance without changing FSRS, daily limits, assigned scope, or storage. Added browser coverage for both views. Alpha 3 passed run 297 (229 unit and 126 browser tests); publish the verified Alpha 3 commit separately. Alpha 4 version remains unchanged until the remaining progress/library/settings work and acceptance are completed.
+
+## Alpha 4 — progress, library and settings (candidate)
+Progress groups existing metrics, goals, activity and module summaries under Overview, path/unit detail under Paths, and exercise breakdown/recommendations and weak vocabulary under Practice. Library adds alphabetical sorting and individually removable filters without changing default order, global-search ranking, or entry IDs. Settings adds keyboard-focusable section shortcuts without hiding current voice, theme or backup controls. Version 3.0.0-alpha.4 is a candidate pending full acceptance. Alpha 3 remains the verified live Render preview. No new dependencies or storage keys.

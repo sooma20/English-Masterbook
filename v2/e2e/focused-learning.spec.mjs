@@ -107,3 +107,33 @@ test('smart review displays real queue and only logs a revealed rating',async({p
  await expect(page.locator('.lx-review-counts strong')).toHaveText(['0','5','1']);
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('em-reviews-v1')??'[]').length)).toBe(1);
 });
+
+test('progress views separate path and exercise analysis without hiding the overview metrics',async({page})=>{
+ await page.goto('/#/progress');const views=page.getByRole('group',{name:'Progress view'});
+ await expect(page.locator('.progress-primary .metrics')).toBeVisible();
+ await views.getByRole('button',{name:'Paths',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Paths and units',exact:true})).toBeVisible();
+ await expect(page.locator('.progress-primary .metrics')).toHaveCount(0);
+ await views.getByRole('button',{name:'Practice',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Exercise breakdown',exact:true})).toBeVisible();
+ await views.getByRole('button',{name:'Overview',exact:true}).click();
+ await expect(page.locator('.progress-module-grid')).toBeVisible();
+});
+test('library alphabetical order and removable filters preserve existing pagination',async({page})=>{
+ await page.goto('/#/library');await page.getByLabel('Sort vocabulary').selectOption('az');
+ await expect(page.locator('.word-card')).toHaveCount(30);
+ const words=await page.locator('.word-card h3').allTextContents();
+ expect(words).toEqual([...words].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
+ await page.getByRole('button',{name:'Filters',exact:true}).click();
+ await page.getByLabel('Level',{exact:true}).selectOption('A1');
+ await expect(page.getByRole('button',{name:'Remove level filter'})).toBeVisible();
+ await page.getByRole('button',{name:'Remove level filter'}).click();
+ await expect(page.getByLabel('Level',{exact:true})).toHaveValue('');
+});
+test('settings shortcuts focus existing sections without changing route',async({page})=>{
+ await page.goto('/#/settings');
+ await page.getByRole('navigation',{name:'Settings sections'}).getByRole('button',{name:'Privacy',exact:true}).click();
+ await expect(page.locator('#settings-privacy')).toBeFocused();
+ await expect(page.getByRole('button',{name:'Backup and restore',exact:true})).toBeVisible();
+ await expect(page).toHaveURL(/#\/settings$/);
+});

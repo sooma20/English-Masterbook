@@ -611,3 +611,13 @@
 .modern-layout .lx-review-counts small{overflow-wrap:anywhere}
 .modern-layout .lx-review-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .modern-layout .lx-review-guide{display:block;margin-top:10px;color:var(--muted);line-height:1.6}
+
+/* Alpha 4: progress views, removable library filters and settings shortcuts. */
+.modern-layout .progress-primary{margin-top:12px}
+.modern-layout .lx-library-sort label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.modern-layout .lx-library-sort select{min-height:44px;max-width:100%;min-width:120px}
+.modern-layout .lx-filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.modern-layout .lx-filter-chips button{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;color:var(--brand);background:var(--brand-soft);overflow-wrap:anywhere;max-width:100%}
+.modern-layout .lx-settings-links{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface-raised)}
+.modern-layout .lx-settings-links button{flex:1 1 90px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
+.modern-layout .lx-settings>section{scroll-margin-top:100px}
