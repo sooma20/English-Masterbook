@@ -1,13 +1,13 @@
 import {test,expect} from '@playwright/test';
 test('data-first home, library pagination and progress agree with saved learning state',async({page},testInfo)=>{
  await page.addInitScript(()=>{if(location.protocol==='http:'&&!localStorage.getItem('em-language'))localStorage.setItem('em-language','"en"');});
- await page.goto('/#/home');await expect(page.locator('.dashboard-continuation')).toBeVisible();
- await expect(page.locator('.dashboard-continuation .ui-metric')).toHaveCount(3);
- const order=await page.evaluate(()=>{const a=document.querySelector('.dashboard-continuation'),b=document.querySelector('.dashboard-main-grid');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)&&a.getBoundingClientRect().top<b.getBoundingClientRect().top;});expect(order).toBe(true);
+ await page.goto('/#/home');await expect(page.locator('.lx-today')).toBeVisible();
+ await expect(page.locator('.lx-home-actions .lx-status-link')).toHaveCount(2);
+ const order=await page.evaluate(()=>{const a=document.querySelector('.welcome-hero'),b=document.querySelector('.lx-today');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)&&a.getBoundingClientRect().top<b.getBoundingClientRect().top;});expect(order).toBe(true);
  await expect(page.locator('.dashboard-feature')).toHaveCount(0);await expect(page.locator('.welcome-cta')).toHaveText('Next lesson');
- const completed=await page.locator('.progress-facts>span:last-child b span').innerText();
+ const completed=await page.locator('.home-lesson-count').innerText();
  const [done,total]=completed.split('/').map(Number);expect(total).toBeGreaterThan(0);
- await expect(page.locator('.progress-ring strong')).toHaveText(Math.round(100*done/total)+'%');
+ await expect(page.locator('.lx-progress-link')).toBeVisible();
  await page.goto('/#/progress');await expect(page.locator('.progress-primary .metrics .metric').nth(1).locator('strong')).toHaveText(completed);
  await expect(page.locator('.progress-module-grid')).toBeVisible();
  await page.goto('/#/lesson?lesson=verbs-0-1');await expect(page.locator('#page-title')).toHaveText('Study lesson');await page.getByRole('button',{name:'Mark as studied',exact:true}).click();await page.getByRole('button',{name:'Save',exact:true}).click();
@@ -17,6 +17,6 @@ test('data-first home, library pagination and progress agree with saved learning
  await page.evaluate(()=>localStorage.setItem('em-layout-mode-v1','classic'));await page.reload();
  await page.goto('/#/favorites');await expect(page.locator('.word-card')).toHaveCount(1);await expect(page.locator('.modern-data-detail')).toBeVisible();await expect(page.locator('.word-card .bookmark')).toHaveAttribute('aria-pressed','true');
  await page.goto('/#/settings');await expect(page.locator('.layout-preference')).toHaveCount(0);
- await page.goto('/#/home');await expect(page.locator('.dashboard-continuation')).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
+ await page.goto('/#/home');await expect(page.locator('.lx-today')).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
  await testInfo.attach('data-first-home',{body:await page.screenshot({fullPage:true,animations:'disabled'}),contentType:'image/png'});
 });

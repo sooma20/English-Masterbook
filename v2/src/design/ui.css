@@ -473,3 +473,29 @@
 .backup-reminder-actions{display:flex;gap:8px;flex-wrap:wrap}
 .backup-reminder-actions button{flex:1 1 180px;min-height:44px;margin:0;white-space:normal}
 .backup-reminder-details{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-block:12px;background:var(--surface-raised)}
+
+/* Learning-experience home: existing theme tokens and touch targets. */
+.modern-layout .lx-home{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-home .ui-panel{margin:0}
+.modern-layout .lx-home .lx-continue .welcome-copy{gap:10px}
+.modern-layout .lx-home .lx-continue .welcome-copy p{margin:0}
+.modern-layout .lx-home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.modern-layout :is(.lx-status-link,.lx-task,.lx-collection-trigger,.lx-search){display:flex;align-items:center;gap:10px;min-width:0;text-align:start;min-height:var(--ui-touch);padding:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px}
+.modern-layout :is(.lx-status-link,.lx-task,.lx-collection-trigger)>span:not(.ui-icon){flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.modern-layout :is(.lx-status-link,.lx-task,.lx-collection-trigger) small,.modern-layout .lx-muted{color:var(--muted);font-size:12px}
+.modern-layout .lx-status-link>svg:first-child,.modern-layout .lx-search>svg,.modern-layout .lx-quick-grid svg{color:var(--brand);flex:none}
+.modern-layout .lx-summary-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:12px 6px;flex-wrap:wrap}
+.modern-layout .lx-task-list{display:grid;gap:8px;margin-top:12px}
+.modern-layout .lx-task{width:100%;padding:10px}
+.modern-layout .lx-task .ui-icon{flex:none}
+.modern-layout .lx-task .lx-done{background:var(--success-soft,var(--brand-soft));color:var(--success-ink)}
+.modern-layout .lx-task .lx-task-count{flex:none}
+.modern-layout .lx-quick-practice{display:grid;gap:10px}
+.modern-layout .lx-quick-practice .ui-heading{margin:0}
+.modern-layout .lx-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modern-layout .lx-quick-grid button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:14px 5px;min-height:80px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);overflow-wrap:anywhere}
+.modern-layout .lx-listen-preview{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px}
+.modern-layout .lx-listen-preview summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650;color:var(--brand)}
+.modern-layout .lx-listen-preview .dashboard-listening{box-shadow:none;border:0;margin-top:8px}
+@media(max-width:420px){.modern-layout .lx-status-link{gap:6px;padding:9px;font-size:13px}.modern-layout .lx-status-link>svg:last-child{display:none}.modern-layout .lx-task{gap:6px}}
+@media(min-width:1024px){.modern-layout .lx-home{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.modern-layout .lx-home>.welcome-hero,.modern-layout .lx-home>.lx-home-actions,.modern-layout .lx-home>.lx-progress-link{grid-column:1/-1}.modern-layout .lx-home>.lx-today{grid-row:3/span 2}.modern-layout .lx-home>.daily-word{grid-column:2}}
