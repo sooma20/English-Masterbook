@@ -111,11 +111,22 @@ export let dataStore:DataStore;
 export function startStorage(render:()=>void){
  let started=false;const location=new URL('.',document.baseURI),namespace=storageNamespace(location.pathname,location.hostname);
  function mount(writable:boolean){if(started)return;started=true;let store:Store|null=null;try{store=scopedStorage(window.localStorage,namespace);}catch{}dataStore=new DataStore(store,writable);if(writable&&!dataStore.read(calendarKey,'')){try{dataStore.write(calendarKey,deviceZone());}catch{dataStore=new DataStore(store,false);}}render();}
- if(!navigator.locks){mount(false);return;}
- try{void navigator.locks.request(writerLock+namespace,{mode:'exclusive',ifAvailable:true},lock=>{
-  mount(!!lock);
-  if(lock)return new Promise<void>(()=>{});
- }).catch(()=>mount(false));}catch{mount(false);}
+ acquireWriter(navigator.locks,writerLock+namespace,mount);
+}
+// Allow a short, cancellable acquisition window for a recently closed/reloaded
+// writer. A busy lock still yields read-only mode; never steal or bypass it.
+export function acquireWriter(locks:Pick<LockManager,'request'>|undefined,name:string,mount:(writable:boolean)=>void,graceMs=2000){
+ if(!locks){mount(false);return;}
+ const controller=new AbortController();
+ let decided=false;
+ const finish=(writable:boolean)=>{if(decided)return;decided=true;clearTimeout(timer);mount(writable);};
+ const timer=setTimeout(()=>{controller.abort();finish(false);},graceMs);
+ try{void locks.request(name,{mode:'exclusive',signal:controller.signal},lock=>{
+  if(!lock||controller.signal.aborted||decided){finish(false);return;}
+  finish(true);
+  // The browser releases the exclusive lock when its document is destroyed.
+  return new Promise<void>(()=>{});
+ }).catch(()=>finish(false));}catch{finish(false);}
 }
 export function storageMessage(t:(ar:string,en:string)=>string,error:unknown){
  const code=error instanceof StorageProblem?error.code:'unknown';

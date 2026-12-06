@@ -9,3 +9,6 @@ Focused vocabulary lessons with atomic study-and-next saves, explicit previous/s
 
 ## Remaining
 Dedicated listening/speaking/writing skill screens, plan/review rearrangement, progress tabs, settings/library polish, full responsive and physical-device acceptance. Alpha is not complete v3.0. Keep v2.9.0 candidate separate.
+
+## Alpha 2 — storage handover hardening
+Run 293: 113/114 browser tests passed; WebKit failed to become writer on reload immediately after the original writer closed. The observed failure is consistent with a lock-release race, not proof of a corrupt record. Startup now requests the same exclusive Web Lock with a two-second cancellation deadline instead of an immediate ifAvailable probe. Only an actual granted native lock permits writes; timeout, unsupported API or rejection mount read-only, and late callbacks cannot upgrade a stale snapshot. No lock stealing, schema change, or weakening of the existing cross-window regression tests. Added deterministic tests for delayed acquisition, persistent contention, and failure paths. Re-run all acceptance tests before redeploying Alpha 2.
