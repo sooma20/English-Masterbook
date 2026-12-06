@@ -1,0 +1,20 @@
+# Separate static preview only. No changes to production GitHub Pages.
+services:
+  - type: web
+    name: english-masterbook-v290-preview
+    runtime: static
+    repo: https://github.com/sooma20/English-Masterbook
+    branch: preview/v2.9.0
+    autoDeployTrigger: 'off'
+    buildCommand: cd v2 && npm ci --include=dev --no-audit --no-fund && npm run test && npm run build && npm run test:budget
+    staticPublishPath: ./v2/dist
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
