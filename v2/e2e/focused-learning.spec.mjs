@@ -124,7 +124,9 @@ test('library alphabetical order and removable filters preserve existing paginat
  await expect(page.locator('.word-card')).toHaveCount(30);
  const words=await page.locator('.word-card h3').allTextContents();
  expect(words).toEqual([...words].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
- await page.getByRole('button',{name:'Filters',exact:true}).click();
+ const filters=page.getByRole('button',{name:'Filters',exact:true});
+ await filters.click();await expect(filters).toHaveAttribute('aria-expanded','true');
+ await expect(page.getByLabel('Level',{exact:true})).toBeVisible();
  await page.getByLabel('Level',{exact:true}).selectOption('A1');
  await expect(page.getByRole('button',{name:'Remove level filter'})).toBeVisible();
  await page.getByRole('button',{name:'Remove level filter'}).click();
@@ -132,7 +134,11 @@ test('library alphabetical order and removable filters preserve existing paginat
 });
 test('settings shortcuts focus existing sections without changing route',async({page})=>{
  await page.goto('/#/settings');
- await page.getByRole('navigation',{name:'Settings sections'}).getByRole('button',{name:'Privacy',exact:true}).click();
+ const privacy=page.getByRole('navigation',{name:'Settings sections'}).getByRole('button',{name:'Privacy',exact:true});
+ await expect(privacy).toBeVisible();
+ await privacy.scrollIntoViewIfNeeded();
+ // Real pointer interaction: the fixed navigation must not intercept the shortcut.
+ await privacy.click();
  await expect(page.locator('#settings-privacy')).toBeFocused();
  await expect(page.getByRole('button',{name:'Backup and restore',exact:true})).toBeVisible();
  await expect(page).toHaveURL(/#\/settings$/);

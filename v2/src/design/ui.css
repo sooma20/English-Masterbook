@@ -621,3 +621,7 @@
 .modern-layout .lx-settings-links{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface-raised)}
 .modern-layout .lx-settings-links button{flex:1 1 90px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
 .modern-layout .lx-settings>section{scroll-margin-top:100px}
+
+/* Keep collapsed filters out of layout and mobile controls clear of fixed navigation. */
+.modern-layout .library-filters[hidden]{display:none!important}
+@media(max-width:1023px){html{scroll-padding-block-start:90px;scroll-padding-block-end:calc(100px + env(safe-area-inset-bottom))}.modern-layout .lx-settings-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.modern-layout .lx-settings-links button{min-width:0;scroll-margin-block:8px}.modern-layout .lx-settings>section{scroll-margin-top:8px}.modern-layout .app-content{scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}}

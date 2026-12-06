@@ -15,7 +15,8 @@ test('paired baseline and candidate review action timing under identical synthet
     const good=page.getByRole('button',{name:'Good',exact:true});
     const ms=await good.evaluate(async el=>{const start=performance.now();el.click();await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));return performance.now()-start;});
     await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('em-reviews-v1')).length)).toBe(1001+i);
-    await expect(page.locator('.page-intro')).toContainText((i+1)+' reviews this session');
+    if(label==='baseline')await expect(page.locator('.page-intro')).toContainText((i+1)+' reviews this session');
+    else await expect(page.getByTestId('review-session-count')).toHaveText(String(i+1));
     samples.push(ms);
    }
    reports[label]={samples,p50:percentile(samples,.5),p95:percentile(samples,.95)};
