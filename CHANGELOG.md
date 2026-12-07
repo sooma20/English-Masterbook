@@ -3,7 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.0-beta.2] — Offline and responsive candidate (unreleased)
+## [3.0.0-rc.1] — Release candidate (unreleased)
+
+- Final V3 release checklist with automated evidence and explicit physical-device approval requirements.
+- Avoid repeated reward-day conversions in review metrics without changing scoring.
+- Clarify that app offline readiness and Kokoro voice-pack readiness are separate.
+
+## [3.0.0-beta.2] — Verified offline and responsive candidate
 
 - Avoid unnecessary completion calculations for lessons without qualifying evidence, preserving historical awards and future event boundaries.
 - Compact portrait and landscape controls, minimum touch height and bilingual responsive acceptance.

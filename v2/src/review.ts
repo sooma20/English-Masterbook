@@ -34,10 +34,10 @@ export function streak(days:string[],now=new Date(),zone?:string){
  while(set.has(day)){n++;day=shiftDay(day,-1)}return n;
 }
 export function metrics(legacy:LegacyEvent[],reviews:ReviewEvent[],now=new Date(),zone?:string){
- const keys=new Set<string>(),today=new Set<number>(),days=new Set<string>();let xp=0,correct=0,total=0;
- for(const e of legacy){if(e.day>rewardDay(now,zone))continue;days.add(e.day);if(e.day===rewardDay(now,zone))today.add(e.id);if(e.kind==='quiz'){total++;if(e.correct)correct++}
+ const keys=new Set<string>(),today=new Set<number>(),days=new Set<string>(),todayKey=rewardDay(now,zone),nowMs=now.getTime();let xp=0,correct=0,total=0;
+ for(const e of legacy){if(e.day>todayKey)continue;days.add(e.day);if(e.day===todayKey)today.add(e.id);if(e.kind==='quiz'){total++;if(e.correct)correct++}
  const k=[e.id,e.day,e.kind].join(':');if(e.correct&&!keys.has(k)){keys.add(k);xp+=e.kind==='quiz'?10:5}}
- for(const e of reviews){if(e.at>now.getTime())continue;const day=rewardDay(new Date(e.at),zone);days.add(day);if(day===rewardDay(now,zone))today.add(e.id);const k=[e.id,day,'card'].join(':');if(e.grade!==Rating.Again&&!keys.has(k)){keys.add(k);xp+=5}}
+ for(const e of reviews){if(e.at>nowMs)continue;const day=rewardDay(new Date(e.at),zone);days.add(day);if(day===todayKey)today.add(e.id);const k=[e.id,day,'card'].join(':');if(e.grade!==Rating.Again&&!keys.has(k)){keys.add(k);xp+=5}}
  return {xp,accuracy:total?Math.round(100*correct/total):null,today:today.size,streak:streak([...days],now,zone)};
 }
 export function level(card:Card|undefined){if(!card)return 'new';if(card.reps>=3&&card.stability>=21)return 'established';return 'learning'}
