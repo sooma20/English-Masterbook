@@ -36,7 +36,24 @@ test('modern interior pages share contextual masthead and stay within viewport',
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
   if(['library','conversations','review','settings','progress'].includes(route))await testInfo.attach(route+'-modern-interior',{body:await page.screenshot({animations:'disabled'}),contentType:'image/png'});
  }
- await page.goto('/#/settings');await page.getByRole('button',{name:'Classic design',exact:true}).click();
- await expect(page.locator('.classic-layout')).toBeVisible();await expect(page.locator('.page-masthead')).toHaveCount(0);
- await page.getByRole('button',{name:'New design',exact:true}).click();await expect(page.locator('.page-masthead')).toBeVisible();
+ await page.evaluate(()=>localStorage.setItem('em-layout-mode-v1','classic'));await page.reload();
+ await expect(page.locator('.modern-layout')).toBeVisible();await expect(page.locator('.page-masthead')).toBeVisible();await expect(page.locator('.layout-preference')).toHaveCount(0);
+});
+
+test('new learning views fit compact portrait and landscape in both languages',async({page})=>{
+ test.setTimeout(120000);
+ await page.addInitScript(()=>{if(location.protocol==='http:'&&!localStorage.getItem('em-language'))localStorage.setItem('em-language',JSON.stringify('en'));});
+ await page.goto('/#/home');await expect(page.locator('.modern-layout')).toBeVisible();
+ for(const language of ['en','ar']){
+  await page.evaluate(lang=>localStorage.setItem('em-language',JSON.stringify(lang)),language);await page.reload();await expect(page.locator('html')).toHaveAttribute('dir',language==='ar'?'rtl':'ltr');
+  for(const viewport of [{width:320,height:640},{width:390,height:844},{width:844,height:390}]){
+   await page.setViewportSize(viewport);
+   for(const [route,ready,controls] of [['learning-plan','.lx-plan','.lx-view-switch button'],['progress','.progress-primary .metrics','.lx-view-switch button'],['library','.library-controls','.library-tabs button'],['settings','.lx-settings-links','.lx-settings-links button'],['speaking','.lx-speaking-studio','.conversation-filters button']]){
+    await page.goto('/#/'+route);await expect(page.locator(ready).first()).toBeVisible();
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
+    const sizes=await page.locator(controls).evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect().height));
+    expect(sizes.length).toBeGreaterThan(0);expect(Math.min(...sizes)).toBeGreaterThanOrEqual(43.5);
+   }
+  }
+ }
 });

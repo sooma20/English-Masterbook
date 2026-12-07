@@ -28,7 +28,12 @@ export function mergeActivity(s:ActivityState,events:readonly Activity[]):Activi
 }
 export function recordDay(s:ActivityState,kind:ActivityKind,id:string,at:number,done=false,zone?:string){return Number.isFinite(at)&&at>=0?mergeActivity(s,[{kind,id,day:rewardDay(new Date(at),zone),done}]):s;}
 export function addReading(s:ActivityState,a:ReadingAttempt,zone?:string){if(!validReading(a)||s.reading.some(x=>x.id===a.id&&x.choice===a.choice&&x.at===a.at))return s;return recordDay({...s,reading:[...s.reading,a]},'reading',a.id,a.at,readingCorrect(a),zone);}
-export function rememberLessons(s:ActivityState,e:Evidence,now:number){const earned=new Set(s.completedLessons??[]),before=earned.size,studied=new Set([...e.study,...e.reviews].filter(x=>x.at<=now).map(x=>x.id)),byId=new Map<number,typeof e.attempts>();for(const a of e.attempts){if(a.at>now)continue;const list=byId.get(a.id);if(list)list.push(a);else byId.set(a.id,[a]);}for(const l of lessons)if(!earned.has(l.id)&&lessonStats(l.entryIds,studied,new Set(),l.entryIds.flatMap(id=>byId.get(id)??[])).complete)earned.add(l.id);return earned.size===before?s:{...s,completedLessons:[...earned]};}
+export function rememberLessons(s:ActivityState,e:Evidence,now:number){
+ // No new lesson can be completed without exercise evidence.
+ if(!e.attempts.length)return s;
+ const earned=new Set(s.completedLessons??[]),before=earned.size;
+ if(before===lessons.length)return s;
+ const studied=new Set([...e.study,...e.reviews].filter(x=>x.at<=now).map(x=>x.id)),byId=new Map<number,typeof e.attempts>();for(const a of e.attempts){if(a.at>now)continue;const list=byId.get(a.id);if(list)list.push(a);else byId.set(a.id,[a]);}for(const l of lessons)if(!earned.has(l.id)&&l.entryIds.every(id=>studied.has(id)&&byId.has(id))&&lessonStats(l.entryIds,studied,new Set(),l.entryIds.flatMap(id=>byId.get(id)??[])).complete)earned.add(l.id);return earned.size===before?s:{...s,completedLessons:[...earned]};}
 function range<T extends {at:number}>(items:T[],from:number,until:number){const lower=(x:number)=>{let lo=0,hi=items.length;while(lo<hi){const m=(lo+hi)>>>1;if(items[m].at<x)lo=m+1;else hi=m;}return lo;};return items.slice(lower(from),lower(until));}
 export function projectActivity(s:ActivityState,e:Evidence,assistant:AssistantState,plan:LearningPlanState,now:number,zone?:string){
  const rows:Activity[]=[];const existing=new Map(s.events.map(e=>[key(e),e]));const add=(kind:ActivityKind,id:string,at:number|undefined,done=false)=>{if(at!==undefined&&Number.isFinite(at)&&at>=0&&at<=now){const event={kind,id,day:rewardDay(new Date(at),zone),done},prev=existing.get(key(event));if(!prev||done&&!prev.done)rows.push(event);}};

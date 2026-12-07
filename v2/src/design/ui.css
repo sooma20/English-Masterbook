@@ -174,7 +174,7 @@
  :where(.modern-layout) .dashboard-progress-column{grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-main-grid .ui-panel{padding:12px}
  :where(.modern-layout) .dashboard-progress{order:0}:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr)}
 }
-@media(min-width:640px){:where(.modern-layout) .dashboard-feature-row{grid-template-columns:repeat(4,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:1/-1}:where(.modern-layout) .dashboard-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.modern-layout) .dashboard-progress-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){:where(.modern-layout) .dashboard-feature-row{grid-template-columns:repeat(4,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(2,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:1/-1}:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){
  .app-layout.modern-layout{max-width:1480px;padding:12px 20px 32px;padding-inline-start:238px;min-height:100dvh}
  [dir=rtl] .app-layout.modern-layout{padding-inline-start:238px;padding-inline-end:20px}
@@ -194,11 +194,11 @@
  .app-layout.modern-layout .shell-page-title{margin:8px 0 12px;font-size:21px}
  :where(.modern-layout) .dashboard-feature-row{grid-template-columns:repeat(7,minmax(0,1fr))}
  :where(.modern-layout) .dashboard-feature{min-height:105px}
- :where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:1/-1}
+ :where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:auto;grid-template-columns:minmax(0,1fr)}
  :where(.modern-layout) .app-content .learn-hub .ui-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  :where(.modern-layout) .settings-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}:where(.modern-layout) .settings-page>section{margin:0}
 }
-@media(min-width:1280px){:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:auto;grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(3,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:auto}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{gap:5px}:where(.modern-layout) .dashboard-continuation .ui-metric{padding:8px 6px}}
+@media(min-width:1280px){:where(.modern-layout) .dashboard-main-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}:where(.modern-layout) .dashboard-progress-column{grid-column:auto;grid-template-columns:minmax(0,1fr)}:where(.modern-layout) .dashboard-continuation{grid-template-columns:repeat(3,minmax(0,1fr))}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{grid-column:auto}:where(.modern-layout) .dashboard-continuation .ui-metrics-grid{gap:5px}:where(.modern-layout) .dashboard-continuation .ui-metric{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){:where(.modern-layout) .featured-audio-track i{animation:none!important}}
 
 .layout-options{display:flex;gap:8px;flex-wrap:wrap}.layout-options button{flex:1;min-height:44px}.layout-preference p{color:var(--muted);font-size:14px}
@@ -455,3 +455,201 @@
 .voice-accent-picker .voice-flag{width:25px;height:17px}.voice-accent-picker button span{min-width:0;overflow-wrap:anywhere}
 .voice-picker .voice-options .voice-option{min-height:66px}.voice-picker .voice-options{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:360px){.voice-picker .voice-options .voice-option{flex-direction:column;align-items:flex-start;padding:8px}}
+
+/* Phase 3 modern-only grouped navigation; preserve classic pixel baseline. */
+.modern-layout .learning-groups{display:grid;gap:12px;margin-bottom:20px;min-width:0}
+.modern-layout .learning-group{min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.modern-layout .learning-group .ui-heading{margin:0 0 10px}
+.modern-layout .learning-group .ui-feature-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.modern-layout .learning-group .ui-feature{min-width:0}
+.modern-layout .learning-group .ui-feature-text{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){.modern-layout .learning-group .ui-feature-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Device-local backup reminder, non-modal and responsive. */
+.backup-reminder{display:grid;gap:9px;margin-block:12px;background:var(--surface);border:1px solid var(--line)}
+.backup-reminder-heading{display:flex;align-items:center;gap:9px;color:var(--brand)}
+.backup-reminder-heading h2{margin:0;font-size:1.05rem;color:var(--ink)}
+.backup-reminder>p,.backup-reminder-details p{margin:0;overflow-wrap:anywhere}
+.backup-reminder-actions{display:flex;gap:8px;flex-wrap:wrap}
+.backup-reminder-actions button{flex:1 1 180px;min-height:44px;margin:0;white-space:normal}
+.backup-reminder-details{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-block:12px;background:var(--surface-raised)}
+
+/* Learning-experience home: existing theme tokens and touch targets. */
+.modern-layout .lx-home{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-home .ui-panel{margin:0}
+.modern-layout .lx-home .lx-continue .welcome-copy{gap:10px}
+.modern-layout .lx-home .lx-continue .welcome-copy p{margin:0}
+.modern-layout .lx-home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.modern-layout :is(.lx-status-link,.lx-task,.lx-collection-trigger,.lx-search){display:flex;align-items:center;gap:10px;min-width:0;text-align:start;min-height:var(--ui-touch);padding:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px}
+.modern-layout :is(.lx-status-link,.lx-task,.lx-collection-trigger)>span:not(.ui-icon){flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.modern-layout :is(.lx-status-link,.lx-task,.lx-collection-trigger) small,.modern-layout .lx-muted{color:var(--muted);font-size:12px}
+.modern-layout .lx-status-link>svg:first-child,.modern-layout .lx-search>svg,.modern-layout .lx-quick-grid svg{color:var(--brand);flex:none}
+.modern-layout .lx-summary-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:12px 6px;flex-wrap:wrap}
+.modern-layout .lx-task-list{display:grid;gap:8px;margin-top:12px}
+.modern-layout .lx-task{width:100%;padding:10px}
+.modern-layout .lx-task .ui-icon{flex:none}
+.modern-layout .lx-task .lx-done{background:var(--success-soft,var(--brand-soft));color:var(--success-ink)}
+.modern-layout .lx-task .lx-task-count{flex:none}
+.modern-layout .lx-quick-practice{display:grid;gap:10px}
+.modern-layout .lx-quick-practice .ui-heading{margin:0}
+.modern-layout .lx-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modern-layout .lx-quick-grid button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:14px 5px;min-height:80px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--ink);overflow-wrap:anywhere}
+.modern-layout .lx-listen-preview{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px}
+.modern-layout .lx-listen-preview summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650;color:var(--brand)}
+.modern-layout .lx-listen-preview .dashboard-listening{box-shadow:none;border:0;margin-top:8px}
+@media(max-width:420px){.modern-layout .lx-status-link{gap:6px;padding:9px;font-size:13px}.modern-layout .lx-status-link>svg:last-child{display:none}.modern-layout .lx-task{gap:6px}}
+@media(min-width:1024px){.modern-layout .lx-home{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.modern-layout .lx-home>.welcome-hero,.modern-layout .lx-home>.lx-home-actions,.modern-layout .lx-home>.lx-progress-link{grid-column:1/-1}.modern-layout .lx-home>.lx-today{grid-row:3/span 2}.modern-layout .lx-home>.daily-word{grid-column:2}}
+
+/* Learning-experience hub: shared view switch and progressive disclosure. */
+.modern-layout .lx-view-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface-raised);border:1px solid var(--line);border-radius:14px}
+.modern-layout .lx-view-switch button{min-height:var(--ui-touch);padding:8px 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.modern-layout .lx-view-switch button[aria-pressed=true]{background:var(--surface);border-color:var(--brand);color:var(--brand)}
+.modern-layout .lx-learn{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-search{width:100%;color:var(--muted)}
+.modern-layout .lx-collections{display:grid;gap:10px}
+.modern-layout .lx-collections>.ui-heading,.modern-layout .lx-learn>.ui-heading{margin:4px 0}
+.modern-layout .lx-collection{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}
+.modern-layout .lx-collection-trigger{width:100%;border:0;border-radius:0;min-height:72px}
+.modern-layout .lx-collection-trigger .ui-icon,.modern-layout .lx-collection-trigger>svg{flex:none}
+.modern-layout .lx-rotated{transform:rotate(180deg)}
+.modern-layout .lx-collection .paths-list{padding:0 10px 10px;grid-template-columns:minmax(0,1fr)}
+.modern-layout .lx-collection .paths-list[hidden]{display:none}
+.modern-layout .lx-skill-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.modern-layout .lx-skill-grid .ui-feature{min-height:104px;padding:12px}
+@media(max-width:420px){.modern-layout .lx-skill-grid .ui-feature{min-height:120px;gap:6px}}
+@media(min-width:760px){.modern-layout .lx-collection .paths-list{grid-template-columns:repeat(2,minmax(0,1fr))}.modern-layout .lx-skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Focused lesson: one clear primary action; preserve the shared navigation. */
+.modern-layout .lx-lesson{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-lesson-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.modern-layout .lx-lesson-top .back-path{margin:0;min-height:44px}
+.modern-layout .lx-lesson-position{margin:0;padding:12px 16px}
+.modern-layout .lx-lesson-position .lx-summary-line{margin:0 0 8px}
+.modern-layout .app-content .lx-focused-card{margin:0;padding:clamp(16px,3vw,28px);min-height:0}
+.modern-layout .lx-focused-card .lesson-examples{display:grid;gap:10px;text-align:start;margin:20px 0 12px}
+.modern-layout .lx-focused-card .lesson-examples article{padding:14px;background:var(--surface-raised);border:1px solid var(--line);border-radius:14px}
+.modern-layout .lx-focused-card .lesson-examples article p{line-height:1.65;overflow-wrap:anywhere}
+.modern-layout .lx-study-actions{display:grid;gap:8px;margin-top:18px}
+.modern-layout .lx-study-next{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px}
+.modern-layout .lx-secondary-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.modern-layout .lx-secondary-row button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.modern-layout .lx-log-only{margin-top:10px;min-height:44px}
+.modern-layout .lx-study-tools{margin-top:8px;text-align:start}
+.modern-layout .lx-study-tools summary{min-height:44px;align-content:center;color:var(--brand);font-weight:650;cursor:pointer}
+.modern-layout .lx-study-tools button{margin-block:6px}
+.modern-layout .lx-lesson-summary{display:grid;gap:12px;text-align:center;justify-items:center}
+.modern-layout .lx-lesson-summary>svg{color:var(--brand)}
+.modern-layout .lx-lesson-summary button{width:100%;min-height:44px}
+@media(max-width:639px){.modern-layout .lx-lesson-top small{font-size:12px}.modern-layout .lx-study-actions{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));background:var(--surface);padding:8px 0;z-index:2;border-top:1px solid var(--line)}}
+
+/* Finite practice sessions and consistent results. */
+.modern-layout .lx-exercise{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-exercise>.back-path{justify-self:start;margin:0;min-height:44px}
+.modern-layout .lx-session-progress{margin:0;padding:12px 16px}
+.modern-layout .lx-session-progress .lx-summary-line{margin:0 0 8px}
+.modern-layout .lx-session-options{display:grid;gap:10px;margin:0}
+.modern-layout .lx-session-options h2{margin:0}
+.modern-layout .lx-size-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.modern-layout .lx-size-options button{min-height:44px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
+.modern-layout .lx-size-options button[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.modern-layout .lx-mode-group{display:grid;gap:4px}
+.modern-layout .lx-mode-group>small{font-weight:700;color:var(--muted);text-align:start}
+.modern-layout .lx-session-options .exercise-modes{display:flex;flex-wrap:wrap;margin:0;gap:6px}
+.modern-layout .lx-session-options .exercise-modes button{flex:1 1 130px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.modern-layout .lx-exercise-next{display:grid;gap:8px;margin-top:12px}
+.modern-layout .lx-exercise-next button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.modern-layout .lx-session-results{display:grid;gap:12px;text-align:center;justify-items:center}
+.modern-layout .lx-session-results>svg{color:var(--brand)}
+.modern-layout .lx-session-score{display:grid;gap:4px}.modern-layout .lx-session-score strong{font-size:clamp(30px,6vw,46px)}
+.modern-layout .lx-result-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.modern-layout .lx-result-counts>div{display:grid;gap:4px;background:var(--surface-raised);border:1px solid var(--line);padding:12px 4px;border-radius:12px}
+.modern-layout .lx-result-counts strong{font-size:24px;font-variant-numeric:tabular-nums}
+.modern-layout .lx-missed-list{display:grid;gap:8px;text-align:start;width:100%}
+.modern-layout .lx-missed-list article{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-raised);overflow-wrap:anywhere}
+.modern-layout .lx-missed-list p{margin:0}
+.modern-layout .lx-session-results button{width:100%;min-height:44px}
+@media(max-width:639px){.modern-layout .lx-session-options .exercise-modes button{flex-basis:100px}.modern-layout .lx-session-options small{font-size:12px}}
+
+/* Dedicated skill entry screens reuse the finite practice engine. */
+.modern-layout .lx-skill-intro{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px 14px;margin:0;padding:16px}
+.modern-layout .lx-skill-intro h2{margin:0 0 6px;font-size:clamp(19px,4vw,24px)}
+.modern-layout .lx-skill-intro p{margin:0;color:var(--muted);line-height:1.55}
+.modern-layout .lx-skill-intro>.quick-action{grid-column:1/-1;margin:0;min-height:44px}
+
+/* Speaking studio: shared theme and conversation controls, no new storage. */
+.modern-layout .lx-speaking-studio{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-speaking-studio .lx-speaking-intro{margin:0;display:grid;gap:10px}
+.modern-layout .lx-speaking-studio .lx-speaking-intro h2,.modern-layout .lx-speaking-studio .lx-speaking-intro p{margin:0}
+.modern-layout .lx-speaking-studio .conversation-topic{width:100%;min-width:0;text-align:start}
+.modern-layout .lx-speaking-studio .speaking-practice{margin:0;min-width:0}
+.modern-layout .lx-speaking-studio .speaking-practice audio{max-width:100%}
+.modern-layout .lx-speaking-studio>.back-path{justify-self:start;min-height:44px;margin:0}
+
+/* Alpha 3: searchable skill catalogs and readable passage layout. */
+.modern-layout .lx-skill-catalog{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-skill-catalog h2,.modern-layout .lx-skill-catalog p{margin:0}
+.modern-layout .lx-skill-catalog input{width:100%;min-width:0;min-height:44px}
+.modern-layout .lx-skill-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.modern-layout .lx-skill-stats>span{display:grid;gap:4px;background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.modern-layout .lx-skill-stats strong{font-size:20px;color:var(--brand)}
+.modern-layout .lx-reading-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.modern-layout .lx-reading-tools button{flex:1 1 120px;margin:0}
+.modern-layout .lx-reading-tools button[aria-pressed=true]{background:var(--brand-soft);color:var(--brand)}
+.modern-layout .lx-reading-passage{font-size:17px;line-height:1.75;padding:14px}
+.modern-layout .lx-reading-passage.lx-large-text{font-size:21px}
+.modern-layout .lx-reading-passage .lx-reading-translation{color:var(--muted);font-size:.9em;border-inline-start:2px solid var(--line);padding-inline-start:10px}
+
+/* Alpha 4: plan views and truthful dynamic review counts. */
+.modern-layout .lx-plan{display:grid;gap:12px;min-width:0}
+.modern-layout .lx-plan-next{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--brand-soft);margin:12px 0}
+.modern-layout .lx-plan-next>.primary{margin:0;min-height:44px}
+.modern-layout .lx-review-overview{display:grid;gap:10px;margin-bottom:12px}
+.modern-layout .lx-review-overview h2{margin:0}
+.modern-layout .lx-review-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modern-layout .lx-review-counts>span{display:grid;gap:4px;text-align:center;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:var(--surface-raised)}
+.modern-layout .lx-review-counts strong{font-size:24px;color:var(--brand);font-variant-numeric:tabular-nums}
+.modern-layout .lx-review-counts small{overflow-wrap:anywhere}
+.modern-layout .lx-review-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.modern-layout .lx-review-guide{display:block;margin-top:10px;color:var(--muted);line-height:1.6}
+
+/* Alpha 4: progress views, removable library filters and settings shortcuts. */
+.modern-layout .progress-primary{margin-top:12px}
+.modern-layout .lx-library-sort label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.modern-layout .lx-library-sort select{min-height:44px;max-width:100%;min-width:120px}
+.modern-layout .lx-filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.modern-layout .lx-filter-chips button{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;color:var(--brand);background:var(--brand-soft);overflow-wrap:anywhere;max-width:100%}
+.modern-layout .lx-settings-links{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface-raised)}
+.modern-layout .lx-settings-links button{flex:1 1 90px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}
+.modern-layout .lx-settings>section{scroll-margin-top:100px}
+
+/* Keep collapsed filters out of layout and mobile controls clear of fixed navigation. */
+.modern-layout .library-filters[hidden]{display:none!important}
+@media(max-width:1023px){html{scroll-padding-block-start:90px;scroll-padding-block-end:calc(100px + env(safe-area-inset-bottom))}.modern-layout .lx-settings-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.modern-layout .lx-settings-links button{min-width:0;scroll-margin-block:8px}.modern-layout .lx-settings>section{scroll-margin-top:8px}.modern-layout .app-content{scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}}
+
+/* Answer feedback: selected state must win over the neutral option rule,
+   while right/wrong semantic colours remain distinct. */
+/* Apply answer-state colors immediately, including the first rendered frame. */
+.modern-layout .app-content .option{transition:none}
+.modern-layout .app-content .option:not(.right):not(.wrong)[aria-pressed=true]{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+.modern-layout .app-content .option[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:750;opacity:1}
+.modern-layout .app-content .option.right{background:var(--success-bg);color:var(--success-ink);border-color:var(--success-line)}
+.modern-layout .app-content .option.wrong{background:var(--danger-bg);color:var(--danger-ink);border-color:var(--danger-line)}
+.modern-layout .app-content .lx-answer-selected{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:3px 8px;border:1px solid currentColor;border-radius:8px;font-size:12px;line-height:1.5;color:inherit;overflow-wrap:anywhere}
+/* The generic legacy nav rule is fixed-position. Settings section links belong in normal flow. */
+.modern-layout .lx-settings-links{position:static;inset:auto;z-index:auto;max-width:none;margin:0;box-shadow:none}
+
+/* Beta responsive controls */
+.modern-layout .lx-view-switch,.modern-layout .lx-review-counts,.modern-layout .lx-settings-links,.modern-layout .library-controls,.modern-layout .library-tabs{min-width:0}
+.modern-layout .lx-view-switch button,.modern-layout .lx-settings-links button,.modern-layout .library-tabs button,.modern-layout .filter-trigger,.modern-layout .lx-filter-chips button,.modern-layout .lx-speaking-studio .conversation-filters button{min-height:44px;min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){.modern-layout .library-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.modern-layout .library-tabs button{padding-inline:4px;white-space:normal;flex-wrap:wrap;justify-content:center}.modern-layout .lx-review-counts{gap:4px}.modern-layout .lx-review-counts>span{padding-inline:3px}.modern-layout .lx-plan>section{min-width:0;overflow-wrap:anywhere}.modern-layout .lx-settings-links button{font-size:13px}}
+
+/* RC2: language direction belongs to learning content, not the surrounding UI locale. */
+.modern-layout .app-content :is(h2,h3,p,pre,div,strong,small,span,button,input,textarea)[lang=en][dir=ltr]{direction:ltr;unicode-bidi:isolate;text-align:left}
+.modern-layout .app-content :is(h2,h3,p,div,strong,small,span,button)[lang=ar][dir=rtl]{direction:rtl;unicode-bidi:isolate;text-align:right}
+.modern-layout .app-content .option[dir=ltr]{direction:ltr;text-align:left;unicode-bidi:isolate}
+.modern-layout .app-content .option[dir=rtl]{direction:rtl;text-align:right;unicode-bidi:isolate}
+.modern-layout .app-content :is(.option,h3,input,textarea,p)[dir=auto]{text-align:start;unicode-bidi:isolate}
+.modern-layout .app-content .option .lx-answer-selected{unicode-bidi:isolate;text-align:start}
+.modern-layout .app-content .lx-answer-text{display:block}
+.modern-layout .app-content .lx-reading-passage p:not([lang=ar]){direction:ltr;text-align:left}
+.modern-layout .app-content .exercise-order[dir=ltr]{direction:ltr;justify-content:flex-start}

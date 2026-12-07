@@ -36,8 +36,13 @@ test('real Kokoro generates all four voices and regenerates offline after reload
   const panel=page.getByTestId('speech-pack');
   await panel.getByRole('button',{name:'Download voices for offline use'}).click();
   await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:240000});
+  const preparationStarted=Date.now();
+  await panel.getByRole('button',{name:'Prepare voice engine',exact:true}).click();
+  await expect(panel.getByTestId('voice-preparation-state')).toHaveText('Voice engine prepared for this session.',{timeout:185000});
+  console.log('Voice engine preparation ms:',Date.now()-preparationStarted);
+  expect(await page.evaluate(()=>window.__realKokoro.length)).toBe(0);
   const ids=['af_heart','am_michael','bf_emma','bm_george'];
-  async function generateAll(){
+  async function generateAll(label){
    const group=page.getByRole('group',{name:'Choose pronunciation voice'});
    const preview=page.locator('.quick-action[data-audio-phase]');
    for(let i=0;i<ids.length;i++){
@@ -54,9 +59,11 @@ test('real Kokoro generates all four voices and regenerates offline after reload
      observer.observe(el,{attributes:true,attributeFilter:['data-audio-phase']});
      window.__stopAudioObserver=()=>observer.disconnect();
     });
+    const synthesisStarted=Date.now();
     await preview.click();
     await expect.poll(()=>page.evaluate(()=>window.__audioPhases.includes('playing')||window.__audioPhases.includes('error')),{timeout:185000}).toBe(true);
     expect(await page.evaluate(()=>window.__audioPhases.includes('playing')),'Actual playback for '+voice).toBe(true);
+    if(i===0)console.log('First speech startup '+label+' ms:',Date.now()-synthesisStarted);
     await expect(preview).toHaveAttribute('data-audio-phase','completed',{timeout:30000});
     await expect.poll(()=>page.evaluate(()=>window.__realKokoro.length),{timeout:15000}).toBe(i+1);
     await page.evaluate(()=>window.__stopAudioObserver());
@@ -67,7 +74,7 @@ test('real Kokoro generates all four voices and regenerates offline after reload
    expect(new Set(results.map(x=>x.hash)).size).toBe(4);
    await expect(page.locator('.live-audio-dock,.live-audio-player')).toHaveCount(0);
   }
-  await generateAll();
+  await generateAll('prepared-online');
   // Repeated preview must play from the generated WAV, not run the model again.
   const preview=page.locator('.quick-action[data-audio-phase]');
   const before=diagnostics.filter(s=>s.includes('clip-cache-hit')).length;
@@ -100,7 +107,7 @@ test('real Kokoro generates all four voices and regenerates offline after reload
   await page.evaluate(async()=>{for(const n of await caches.keys())if(n.startsWith('em-generated-speech-v1-'))await caches.delete(n);});
   await page.reload({timeout:60000});
   await expect(panel.getByRole('status')).toHaveText('Voice pack saved',{timeout:60000});
-  await generateAll();
+  await generateAll('cold-offline');
   if(browserName==='webkit')expect(diagnostics.filter(s=>s.includes('phonemizer-ready')).length,'Cold offline eSpeak initialization').toBeGreaterThanOrEqual(2);
  }catch(e){console.error('Kokoro stages: '+diagnostics.join(' | '));throw e;}
  finally{await server.stop();}
