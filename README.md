@@ -4,7 +4,7 @@ A mobile-first, bilingual, offline-capable English-learning PWA.
 تطبيق تفاعلي ثنائي اللغة لتعلّم الإنجليزية، مصمم للجوال وقابل للاستخدام دون اتصال.
 
 **Production / التطبيق المنشور:** [English Masterbook](https://sooma20.github.io/English-Masterbook/)  
-**Design preview / معاينة التصميم:** v3.0.0-beta.1 candidate — performance and responsive acceptance; verified Alpha 4 is live at the separate [preview](https://english-masterbook-v3-preview.onrender.com/). Not a production release. v2.9.0 remains the separately tested release candidate. The production URL may still serve an earlier release.
+**Design preview / معاينة التصميم:** v3.0.0-beta.2 candidate — offline and responsive acceptance; verified Beta 1 is live at the separate [preview](https://english-masterbook-v3-preview.onrender.com/). Not a production release. v2.9.0 remains the separately tested release candidate. The production URL may still serve an earlier release.
 
 [English](#english) · [العربية](#العربية) · [Screenshots / لقطات الشاشة](#screenshots--لقطات-الشاشة) · [Changelog](CHANGELOG.md) · [Release checklist](docs/RELEASE-2.9.0.md)
 

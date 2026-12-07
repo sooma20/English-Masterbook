@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {activityKey,emptyActivity,validActivity,recordDay,mergeActivity,addReading,projectActivity,integratedStats} from '../src/integration/activity.ts';
+import {activityKey,emptyActivity,validActivity,recordDay,mergeActivity,addReading,projectActivity,integratedStats,rememberLessons} from '../src/integration/activity.ts';
 import {skillEvidence,readingCorrect} from '../src/integration/evidence.ts';
 import {emptyAssistant,startQuiz,submitQuiz,errorSummary,answerAssistant} from '../src/assistant/engine.ts';
 import {practiceById} from '../src/assistant/practice.ts';
@@ -32,3 +32,11 @@ test('placement recommendations prefer unfinished content and reading has an act
 test('activity records and reading history round-trip in schema-one backups; invalid records fail',()=>{const id=conversations[0].id,q=conversationById.get(id).questions[0],a=addReading(recordDay(emptyActivity(),'grammar','be',now,true),{id,choice:q.answer,at:now}),target=store({other:'keep'});restoreBackup(target,exportBackup(store({[activityKey]:JSON.stringify(a)})));assert.deepEqual(JSON.parse(target.getItem(activityKey)),a);assert.equal(target.getItem('other'),'keep');const old={format:'english-masterbook',schema:1,createdAt:new Date(now).toISOString(),data:{'em-language':'ar'}};assert.doesNotThrow(()=>parseBackup(old));assert.throws(()=>restoreBackup(target,{...old,data:{[activityKey]:{events:[{kind:'grammar',id:'unknown',day:'2020-01-01',done:true}],reading:[]}}}));assert.deepEqual(JSON.parse(target.getItem(activityKey)),a);});
 
 test('unified timeline includes old and new sources without changing prior XP',()=>{const e=empty();e.study=[{id:0,at:now}];e.reviews=[{id:0,at:now,grade:3}];e.attempts=[{id:0,at:now,mode:'choice',correct:true,lessonId:''}];const a=recordDay(emptyActivity(),'grammar','be',now,true),day=a.events[0].day,s=integratedStats(a,e,[{id:0,day,correct:true,kind:'quiz'}],120,now);assert.deepEqual(new Set(s.timeline.map(x=>x.kind)),new Set(['study','review','exercise','quiz','grammar']));assert.equal(s.xp,147);assert.equal(s.timeline.find(x=>x.kind==='grammar').completed,1);});
+
+test('lesson projection skips ineligible lessons but preserves awards and future boundaries',()=>{
+ const lesson=units[0].lessons[0],e=empty(),s=emptyActivity();
+ e.study=lesson.entryIds.map(id=>({id,at:now}));assert.equal(rememberLessons(s,e,now),s);
+ e.attempts=lesson.entryIds.map((id,i)=>({id,at:i===0?now+1:now,mode:'choice',correct:true,lessonId:lesson.id}));
+ assert.equal(rememberLessons(s,e,now),s);const earned=rememberLessons(s,e,now+1);assert.ok(earned.completedLessons.includes(lesson.id));
+ assert.equal(rememberLessons(earned,empty(),now+1),earned);
+});

@@ -74,7 +74,14 @@ test('production offline cold lazy routes, persisted data and local text safety'
   await open(page,'assistant','Learning assistant',base);await page.getByRole('textbox',{name:'Request text'}).fill('<img src=x onerror=alert(1)>');await button(page,'Show answer').click();await expect(page.locator('.assistant-user')).toContainText('<img src=x onerror=alert(1)>');await expect(page.locator('.assistant-user img')).toHaveCount(0);
   await open(page,'grammar?lesson=be','English grammar',base);await expect(page.locator('.grammar-rule')).toBeVisible();
   await open(page,'lesson?lesson=verbs-0-1','Study lesson',base);await expect(page.locator('.lesson-examples')).toContainText('Please check the connection.');await button(page,'Save').click();await page.reload();await expect(page.locator('#page-title')).toHaveText('Study lesson');await expect.poll(()=>data(page,'masterbook-known')).toEqual({'0':true});
-  await open(page,'reading?lesson=coffee','Reading practice',base);await expect(page.locator('.reading-page')).toBeVisible();expect(external).toEqual([]);
+  await open(page,'reading?lesson=coffee','Reading practice',base);await expect(page.locator('.reading-page')).toBeVisible();
+  await button(page,'A small coffee').click();await expect(page.locator('.reading-page .option[aria-pressed=true]')).toHaveClass(/right/);
+  await open(page,'speaking','Speaking studio',base);await expect(page.locator('.lx-speaking-studio .conversation-topic').first()).toBeVisible();
+  await open(page,'learning-plan','My learning plan',base);await page.getByRole('group',{name:'Plan view'}).getByRole('button',{name:'Schedule',exact:true}).click();await expect(page.locator('.lp-schedule')).toHaveCount(7);
+  await open(page,'review?lesson=verbs-0-1','Smart review',base);await button(page,'Reveal meaning').click();await button(page,'Good').click();await expect(page.getByTestId('review-session-count')).toHaveText('1');
+  await page.reload();await expect(page.locator('#page-title')).toHaveText('Smart review');await expect.poll(async()=> (await data(page,'em-reviews-v1'))?.length).toBe(1);
+  await open(page,'library','Library',base);await page.getByLabel('Sort vocabulary').selectOption('az');await expect(page.locator('.word-card')).toHaveCount(30);
+  await open(page,'progress','Progress',base);await expect(page.locator('.progress-primary .metrics')).toBeVisible();expect(external).toEqual([]);
  }finally{if(browserName==='chromium')await context.setOffline(false);await server.stop();}
 });
 test('service worker upgrade requires consent and preserves saved data on project subpath',async({page})=>{

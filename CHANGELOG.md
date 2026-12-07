@@ -3,7 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.0-beta.1] — Performance candidate (unreleased)
+## [3.0.0-beta.2] — Offline and responsive candidate (unreleased)
+
+- Avoid unnecessary completion calculations for lessons without qualifying evidence, preserving historical awards and future event boundaries.
+- Compact portrait and landscape controls, minimum touch height and bilingual responsive acceptance.
+- Extend production offline journey to new skill and plan pages, saved review and reading feedback, and library ordering.
+
+## [3.0.0-beta.1] — Verified performance preview
 
 - Cache repeated reward-date conversions by exact timestamp and explicit timezone with bounded in-memory capacity, preserving the existing calendar and activity calculations.
 - Build the immutable curriculum search index once per runtime and memoize library result ordering.

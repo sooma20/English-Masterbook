@@ -637,3 +637,8 @@
 .modern-layout .app-content .lx-answer-selected{display:block;width:fit-content;max-width:100%;margin-top:6px;padding:3px 8px;border:1px solid currentColor;border-radius:8px;font-size:12px;line-height:1.5;color:inherit;overflow-wrap:anywhere}
 /* The generic legacy nav rule is fixed-position. Settings section links belong in normal flow. */
 .modern-layout .lx-settings-links{position:static;inset:auto;z-index:auto;max-width:none;margin:0;box-shadow:none}
+
+/* Beta responsive controls */
+.modern-layout .lx-view-switch,.modern-layout .lx-review-counts,.modern-layout .lx-settings-links,.modern-layout .library-controls,.modern-layout .library-tabs{min-width:0}
+.modern-layout .lx-view-switch button,.modern-layout .lx-settings-links button,.modern-layout .library-tabs button,.modern-layout .filter-trigger,.modern-layout .lx-filter-chips button,.modern-layout .lx-speaking-studio .conversation-filters button{min-height:44px;min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){.modern-layout .library-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.modern-layout .library-tabs button{padding-inline:4px;white-space:normal;flex-wrap:wrap;justify-content:center}.modern-layout .lx-review-counts{gap:4px}.modern-layout .lx-review-counts>span{padding-inline:3px}.modern-layout .lx-plan>section{min-width:0;overflow-wrap:anywhere}.modern-layout .lx-settings-links button{font-size:13px}}
