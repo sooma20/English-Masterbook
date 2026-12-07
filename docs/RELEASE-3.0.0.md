@@ -1,6 +1,6 @@
 # English Masterbook 3.0.0 — release acceptance
 
-Status: **RC 3 candidate; RC2 verified and live; not approved for production**.
+Status: **RC 3 verified and live; awaiting manual acceptance and explicit production approval**.
 Candidate branch: feature/learning-experience-v3, PR #22.
 Production remains the separately deployed main branch until explicit approval.
 Preview: https://english-masterbook-v3-preview.onrender.com/
@@ -30,19 +30,29 @@ Preview: https://english-masterbook-v3-preview.onrender.com/
 - RC2 exact application commit confirmed live on Render: dep-dcbgt7vf3r2c7386g860, 2026-12-07T19:53:43.18428Z.
 - RC2 automated results supersede RC1's automated results; editorial findings and manual gates remain applicable.
 
+## Verified RC 3 evidence
+- Exact application commit 78f9d43a20061d23eaa897f679fe5b545beca890; [run 309](https://github.com/sooma20/English-Masterbook/actions/runs/47906209983).
+- 235/235 unit/regression + 150/150 browser tests passed (385 total); no reported npm vulnerabilities. Assistant V4 ambiguity fixes, V3 historical scoring and metadata parity passed.
+- Paired review P95 baseline/candidate: Chromium 24.4/23.2 ms, Firefox 22/32 ms, WebKit 38/42 ms. All mandatory absolute gates (<250 ms) passed. Chromium and WebKit passed the comparative target <=1.2; Firefox did not (1.45). Run-to-run variation prevents claiming a permanent performance improvement.
+- Render dep-dcbhkhmc6qcc73csc9k0 confirmed live at 2026-12-07T20:43:24.953153Z, exact RC3 application commit.
+- Editorial review now includes all 594 dictionary headword/meaning pairs and 288 of 1028 bilingual example pairs (IDs 450–593), in addition to prior assessment review. Remaining semantic review is explicitly scoped in V3-EDITORIAL-REVIEW.md.
+- Production rollback anchor: main commit 02fbf08e7e6d08452b87fa63ccf1b04c543c39ac, successful push workflow [266](https://github.com/sooma20/English-Masterbook/actions/runs/47558839220). PR 22 base confirmed at that commit and mergeable at time of inspection. No merge, rollback, or production deployment was executed.
+- Do not treat the older runtime as automatically compatible with new-bank progress: preserve and verify a JSON backup before a rollback; V4 data may not validate in earlier application versions. Do not clear site data. If older runtime cannot interpret newer records, recover forward or use an independently verified compatible backup in a disposable profile.
+- Freeze runtime changes unless manual acceptance reveals a defect. After explicit approval, prepare exact final version on candidate branch, run complete CI, and merge only that verified final commit.
+
 ## Final gates
-- [x] RC 2 application commit: all unit, typecheck, coverage, import graph, mutation, production build, bundle budget, audit and browser tests passed in run 307.
-- [x] Confirm exact RC 2 application commit live on Render.
+- [x] RC 3 application commit: full automated acceptance passed in run 309.
+- [x] Confirm exact RC 3 application commit live on Render.
 - [ ] Confirm version in Settings on physical iPhone.
-- [x] Compare review P95 and document the remaining WebKit relative difference.
+- [x] Compare review P95 across runs; latest WebKit passed relative target, latest Firefox did not.
 - [ ] Assess slow-tail behavior and practical responsiveness on physical iPhone.
-- [x] Targeted editorial review of the new practical paths, grammar answer keys and conversation lines/questions.
+- [x] Targeted editorial review of all dictionary headword/meaning pairs, 288 examples, current placement questions, assistant key comparisons, grammar questions and conversation lines/questions.
 - [ ] Complete remaining whole-corpus editorial review or explicitly approve targeted scope and defer stylistic refinements; automated checks do not establish semantic quality.
 - [ ] Confirm physical iPhone Safari and installed home-screen PWA acceptance (below).
 - [ ] Verify backup is saved externally and restore works in a separate test profile or disposable device, not by replacing the user's real history.
 - [ ] Obtain explicit user approval before production merge; use final cumulative PR only. No merge of intermediate previews.
 - [ ] Once approved, prepare final version, rerun exact final CI, merge, confirm Pages deployment/version, check stored progress and offline reopening.
-- [ ] Keep production rollback path to prior verified deployment; never clear site data as a routine update step.
+- [x] Record prior verified production commit and rollback compatibility precautions; never clear site data as a routine update step.
 
 ## Physical-device checklist / اختبار iPhone الفعلي
 

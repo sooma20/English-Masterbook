@@ -3,7 +3,7 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.0-rc.3] — Assessment clarity candidate (unreleased)
+## [3.0.0-rc.3] — Verified assessment clarity preview (2026-12-07; production approval pending)
 
 - New assistant practice bank V4 replaces two overlapping Arabic conditional-connector distractors; previous bank editions remain available for replay and backup validation.
 - Record the user's confirmation of RC2 English direction correction and further placement/assistant editorial review.
