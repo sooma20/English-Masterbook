@@ -1,6 +1,6 @@
 # English Masterbook 3.0.0 — release acceptance
 
-Status: **RC 2 verified in CI; not approved for production**.
+Status: **RC 3 candidate; RC2 verified and live; not approved for production**.
 Candidate branch: feature/learning-experience-v3, PR #22.
 Production remains the separately deployed main branch until explicit approval.
 Preview: https://english-masterbook-v3-preview.onrender.com/
@@ -52,7 +52,7 @@ Preview: https://english-masterbook-v3-preview.onrender.com/
 | Download JSON backup and verify file in Files | Existing progress remains; readable saved file | Pending |
 | Add to Home Screen or update existing PWA | App opens independently | Pending |
 | Lesson, exercise, quiz, placement | Correct selected state; no premature placement answer | Pending |
-| Arabic UI: context phrase selection, answer feedback, reading and writing | English text left-aligned LTR with punctuation at sentence end; Arabic RTL; selected answer remains visible | Pending |
+| Arabic UI: context phrase selection | English direction and alignment fixed | User confirmed fix in RC2; other screens still pending physical verification |
 | Rotate portrait/landscape, Arabic/English, light/dark | No horizontal overflow or blocked controls | Pending |
 | App & offline access | App files ready | Pending |
 | Download optional Kokoro pack; verify ready | Separate pack readiness | Pending |
@@ -62,3 +62,6 @@ Preview: https://english-masterbook-v3-preview.onrender.com/
 | Return online and check updates | Saved progress unchanged | Pending |
 
 Record device model, iOS version, candidate version, observed error and steps; do not include recordings, secrets, or backup contents in public issues. Physical test remains pending until someone performs it. Preview and production use separate browser origins; export/import only with explicit consent and a verified backup.
+
+## RC3 editorial candidate
+User confirmed the RC2 direction problem was fixed. Follow-up review of placement (100 active questions) and assistant (596 current items: 130 non-vocabulary question bodies and 466 dictionary-key comparisons) found two overlapping Arabic distractors in the assistant connector questions. RC3 adds assistant bank V4 with those two distractors replaced and all historical IDs/answer indices preserved. No schema or FSRS change. RC3 needs fresh automated acceptance and preview deployment. The RC2 user confirmation is not blanket physical-device acceptance. Remaining whole-corpus editorial review, physical iPhone audio/offline/backup tests, WebKit relative performance and explicit production approval remain open.

@@ -8,5 +8,7 @@ function decode(row:(string|number|null)[]):PracticeMeta{
 }
 const v1=metadata[0].map(decode),v2=metadata[1].map(decode);
 // V3 changes the text of one distractor, not the answer index or count.
-export const currentPractice=v2.map(q=>({...q,id:q.id.replace(/^v2-/,'v3-')}));
-export const practiceById=new Map([...v1,...v2,...currentPractice].map(q=>[q.id,q]));
+const v3=v2.map(q=>({...q,id:q.id.replace(/^v2-/,'v3-')}));
+// V4 retains the same answer indices, option counts and skill metadata.
+export const currentPractice=v3.map(q=>({...q,id:q.id.replace(/^v3-/,'v4-')}));
+export const practiceById=new Map([...v1,...v2,...v3,...currentPractice].map(q=>[q.id,q]));
