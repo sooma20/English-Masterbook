@@ -3,7 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.0-alpha.4] — Design preview candidate (unreleased)
+## [3.0.0-beta.1] — Performance candidate (unreleased)
+
+- Cache repeated reward-date conversions by exact timestamp and explicit timezone with bounded in-memory capacity, preserving the existing calendar and activity calculations.
+- Build the immutable curriculum search index once per runtime and memoize library result ordering.
+- Added timezone, eviction and repeated search regression coverage; performance gains require measurements from a new acceptance run.
+
+## [3.0.0-alpha.4] — Verified design preview (2026-12-07)
 
 - Separate Today, Schedule and Report plan views and resume the next incomplete task.
 - Clearer dynamic FSRS review counts and recall guidance.

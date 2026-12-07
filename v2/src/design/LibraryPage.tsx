@@ -14,7 +14,7 @@ const searchInput=useRef<HTMLInputElement>(null);useEffect(()=>{if(global)search
 const results=useMemo(()=>filterEntries({query,category,level,state,favorites,saved:p.saved,stateOf:p.stateOf}),[query,category,level,state,favorites,p.saved,p.stateOf]);
 const curriculum=useMemo(()=>global?searchCurriculum(query):{paths:[],lessons:[]},[global,query]);
 const additional=useMemo(()=>global?searchLearning(query):[],[global,query]);
-const hasQuery=!!query.trim(),shown=global?hasQuery&&visibleKind(kind,'vocabulary')?rankVocabulary(results,query):[]:sort==='curriculum'?results:[...results].sort((a,b)=>(sort==='az'?1:-1)*a.english.localeCompare(b.english,'en',{sensitivity:'base'})||a.id-b.id);
+const hasQuery=!!query.trim(),shown=useMemo(()=>global?hasQuery&&visibleKind(kind,'vocabulary')?rankVocabulary(results,query):[]:sort==='curriculum'?results:[...results].sort((a,b)=>(sort==='az'?1:-1)*a.english.localeCompare(b.english,'en',{sensitivity:'base'})||a.id-b.id),[global,hasQuery,kind,results,query,sort]);
 const hits=additional.filter(h=>visibleKind(kind,h.kind));
 const showPaths=global&&visibleKind(kind,'paths'),showLessons=global&&visibleKind(kind,'lessons');
 const counts:Record<SearchKind,number>={all:results.length+curriculum.paths.length+curriculum.lessons.length+additional.length,vocabulary:results.length,paths:curriculum.paths.length,lessons:curriculum.lessons.length,grammar:additional.filter(h=>h.kind==='grammar').length,conversations:additional.filter(h=>h.kind==='conversations').length,templates:additional.filter(h=>h.kind==='templates').length};
