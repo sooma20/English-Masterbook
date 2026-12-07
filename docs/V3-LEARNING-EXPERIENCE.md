@@ -51,3 +51,7 @@ Run 305 passed 234 unit and 147 browser tests. npm audit reported 0 vulnerabilit
 
 ## RC 2 bilingual direction correction
 English situation options and feedback previously inherited Arabic interface RTL. Explicit direction and language by mode, independent selected-marker language, isolated bilingual fragments and content-only alignment rules address exercises and learning pages. Arabic navigation direction remains unchanged. Arabic-interface browser acceptance checks computed LTR/RTL and left/right alignment. No assessment or storage changes. Fresh full CI required before publication; RC1 remains the last verified preview.
+
+## RC2 automated acceptance
+Run 307 passed 234 unit/regression and 150 browser tests. Arabic-interface direction regression passed on all browser projects. P95 Chromium 18.9 ms, Firefox 27 ms and WebKit 218 ms; absolute gates passed, WebKit comparative target missed (1.60). In WebKit candidate's 20 samples, median 195 ms and maximum 226 ms. No physical-device or causal performance claim. Render deployment requested for exact runtime commit 64eb36e3c591343829bebdd25489fd3e5fe56cf1. Manual Arabic-interface, audio, offline, data and final approval gates remain outstanding. This follow-up records evidence only, no runtime changes.
+RC2 deployment dep-dcbgt7vf3r2c7386g860 confirmed live at 2026-12-07T19:53:43.18428Z.

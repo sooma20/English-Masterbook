@@ -3,6 +3,12 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.0-rc.2] — Verified bilingual direction candidate (2026-12-07; production approval pending)
+
+- Separate English LTR and Arabic RTL text direction and alignment from the UI language across learning screens.
+- Isolate mixed-language feedback and keep selection labels in their own language direction.
+- Cross-browser Arabic-interface direction regression passed; physical-device acceptance still pending.
+
 ## [3.0.0-rc.1] — Verified preview release candidate (2026-12-07; production approval pending)
 
 - Final V3 release checklist with automated evidence and explicit physical-device approval requirements.

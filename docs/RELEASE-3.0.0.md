@@ -1,6 +1,6 @@
 # English Masterbook 3.0.0 — release acceptance
 
-Status: **RC 1 candidate; not approved for production**.
+Status: **RC 2 verified in CI; not approved for production**.
 Candidate branch: feature/learning-experience-v3, PR #22.
 Production remains the separately deployed main branch until explicit approval.
 Preview: https://english-masterbook-v3-preview.onrender.com/
@@ -22,9 +22,17 @@ Preview: https://english-masterbook-v3-preview.onrender.com/
 - Targeted editorial review recorded in [V3 editorial review](V3-EDITORIAL-REVIEW.md): 48 practical entries, 96 examples, 160 grammar questions, ten dialogues (60 lines and 20 comprehension/cloze questions). No answer-bank edits. Remaining whole-corpus review and optional wording refinements are explicitly identified.
 - Subsequent documentation-only evidence commits do not change runtime code. Final production version still requires a fresh full CI.
 
+## Verified RC 2 evidence
+- Application commit 64eb36e3c591343829bebdd25489fd3e5fe56cf1; [run 307](https://github.com/sooma20/English-Masterbook/actions/runs/47898081452).
+- 234/234 unit/regression and 150/150 browser tests passed (384 total), with zero reported npm vulnerabilities; build, coverage, graph, mutation, budget and PWA gates passed.
+- New Arabic-interface direction/alignment regression passed on all three browser projects, including situation choices after selection, feedback, vocabulary choice, written input, word ordering, reading, grammar, dialogue, lessons, library and placement. Arabic document direction preserved.
+- Paired review P95 baseline/candidate: Chromium 28.7/18.9 ms, Firefox 30/27 ms, WebKit 136/218 ms. All absolute gates (<250 ms) passed. WebKit relative target missed (1.60 vs 1.2); median 195 ms and maximum 226 ms in the 20 candidate samples. Shared CI variation and two-animation-frame timing do not establish a specific root cause or real iPhone response time. Retain the gate; physical-device measurement is still required.
+- RC2 exact application commit confirmed live on Render: dep-dcbgt7vf3r2c7386g860, 2026-12-07T19:53:43.18428Z.
+- RC2 automated results supersede RC1's automated results; editorial findings and manual gates remain applicable.
+
 ## Final gates
-- [x] RC 1 application commit: all unit, typecheck, coverage, import graph, mutation, production build, bundle budget, audit and browser tests passed in run 305.
-- [x] Confirm exact RC 1 application commit live on Render.
+- [x] RC 2 application commit: all unit, typecheck, coverage, import graph, mutation, production build, bundle budget, audit and browser tests passed in run 307.
+- [x] Confirm exact RC 2 application commit live on Render.
 - [ ] Confirm version in Settings on physical iPhone.
 - [x] Compare review P95 and document the remaining WebKit relative difference.
 - [ ] Assess slow-tail behavior and practical responsiveness on physical iPhone.
@@ -44,6 +52,7 @@ Preview: https://english-masterbook-v3-preview.onrender.com/
 | Download JSON backup and verify file in Files | Existing progress remains; readable saved file | Pending |
 | Add to Home Screen or update existing PWA | App opens independently | Pending |
 | Lesson, exercise, quiz, placement | Correct selected state; no premature placement answer | Pending |
+| Arabic UI: context phrase selection, answer feedback, reading and writing | English text left-aligned LTR with punctuation at sentence end; Arabic RTL; selected answer remains visible | Pending |
 | Rotate portrait/landscape, Arabic/English, light/dark | No horizontal overflow or blocked controls | Pending |
 | App & offline access | App files ready | Pending |
 | Download optional Kokoro pack; verify ready | Separate pack readiness | Pending |
