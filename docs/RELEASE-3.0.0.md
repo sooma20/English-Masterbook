@@ -13,11 +13,23 @@ Preview: https://english-masterbook-v3-preview.onrender.com/
 - Review p95: Chromium 31.9 ms (baseline 23.1), Firefox 25 ms (baseline 28), WebKit 179 ms (baseline 124). Absolute budget <250 ms met. Chromium and WebKit missed comparative target <=1.2. Shared-CI measurements do not certify physical iPhone speed.
 - This evidence does not substitute for exact RC 1 acceptance.
 
+## Verified RC 1 evidence
+- Application commit 125b5caa5ef694effda091b63649b3be5352b350; [run 305](https://github.com/sooma20/English-Masterbook/actions/runs/47886295957).
+- 234/234 unit/regression tests, 147/147 browser tests, zero failures. Typecheck, coverage, graph, production build, PWA verification and bundle budget passed; targeted mutants killed 2/2; npm audit reported zero vulnerabilities.
+- Compressed app JS/CSS: 315,822 bytes total (limit 614,400), 81,328 bytes largest (limit 358,400), initial graph 207,154 bytes. Optional speech pack excluded.
+- Paired review P95, baseline/candidate: Chromium 24.1/22.2 ms; Firefox 32/33 ms; WebKit 81/122 ms. All absolute gates passed. WebKit missed the comparative target (ratio 1.51); these CI results are not physical-device measurements.
+- Render deploy dep-dcbfv1t9fdbs73e855d0, exact RC 1 application commit, live 2026-12-07 18:49:19 UTC. Version in physical device Settings still needs confirmation.
+- Targeted editorial review recorded in [V3 editorial review](V3-EDITORIAL-REVIEW.md): 48 practical entries, 96 examples, 160 grammar questions, ten dialogues (60 lines and 20 comprehension/cloze questions). No answer-bank edits. Remaining whole-corpus review and optional wording refinements are explicitly identified.
+- Subsequent documentation-only evidence commits do not change runtime code. Final production version still requires a fresh full CI.
+
 ## Final gates
-- [ ] Exact RC commit: all unit, typecheck, coverage, import graph, mutation, production build, bundle budget, audit and browser tests pass.
-- [ ] Confirm exact RC commit live on Render and check version in Settings.
-- [ ] Compare review P95 and examine slow-tail samples; document remaining relative performance difference.
-- [ ] Editorial review of curriculum and bilingual examples; automated checks do not establish semantic quality.
+- [x] RC 1 application commit: all unit, typecheck, coverage, import graph, mutation, production build, bundle budget, audit and browser tests passed in run 305.
+- [x] Confirm exact RC 1 application commit live on Render.
+- [ ] Confirm version in Settings on physical iPhone.
+- [x] Compare review P95 and document the remaining WebKit relative difference.
+- [ ] Assess slow-tail behavior and practical responsiveness on physical iPhone.
+- [x] Targeted editorial review of the new practical paths, grammar answer keys and conversation lines/questions.
+- [ ] Complete remaining whole-corpus editorial review or explicitly approve targeted scope and defer stylistic refinements; automated checks do not establish semantic quality.
 - [ ] Confirm physical iPhone Safari and installed home-screen PWA acceptance (below).
 - [ ] Verify backup is saved externally and restore works in a separate test profile or disposable device, not by replacing the user's real history.
 - [ ] Obtain explicit user approval before production merge; use final cumulative PR only. No merge of intermediate previews.
