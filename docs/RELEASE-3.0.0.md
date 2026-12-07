@@ -1,6 +1,6 @@
 # English Masterbook 3.0.0 — release acceptance
 
-Status: **RC 3 verified and live; awaiting manual acceptance and explicit production approval**.
+Status: **User approval received; V3.0.0 final build prepared, not published. Exact final CI and outstanding manual acceptance pending.**
 Candidate branch: feature/learning-experience-v3, PR #22.
 Production remains the separately deployed main branch until explicit approval.
 Preview: https://english-masterbook-v3-preview.onrender.com/
@@ -50,8 +50,9 @@ Preview: https://english-masterbook-v3-preview.onrender.com/
 - [ ] Complete remaining whole-corpus editorial review or explicitly approve targeted scope and defer stylistic refinements; automated checks do not establish semantic quality.
 - [ ] Confirm physical iPhone Safari and installed home-screen PWA acceptance (below).
 - [ ] Verify backup is saved externally and restore works in a separate test profile or disposable device, not by replacing the user's real history.
-- [ ] Obtain explicit user approval before production merge; use final cumulative PR only. No merge of intermediate previews.
-- [ ] Once approved, prepare final version, rerun exact final CI, merge, confirm Pages deployment/version, check stored progress and offline reopening.
+- [x] User approved the RC3 release basis (اعتمد). Prepare the final version; approval is not evidence of unperformed physical-device tests. Use final cumulative PR only; no intermediate preview merge.
+- [x] Prepare final version 3.0.0 on the candidate branch, preserving the verified RC3 runtime except version metadata.
+- [ ] Verify exact final commit CI, complete outstanding manual acceptance or explicitly agree to a documented deferral, merge, confirm Pages deployment/version, check stored progress and offline reopening.
 - [x] Record prior verified production commit and rollback compatibility precautions; never clear site data as a routine update step.
 
 ## Physical-device checklist / اختبار iPhone الفعلي
@@ -75,3 +76,6 @@ Record device model, iOS version, candidate version, observed error and steps; d
 
 ## RC3 editorial candidate
 User confirmed the RC2 direction problem was fixed. Follow-up review of placement (100 active questions) and assistant (596 current items: 130 non-vocabulary question bodies and 466 dictionary-key comparisons) found two overlapping Arabic distractors in the assistant connector questions. RC3 adds assistant bank V4 with those two distractors replaced and all historical IDs/answer indices preserved. No schema or FSRS change. RC3 needs fresh automated acceptance and preview deployment. The RC2 user confirmation is not blanket physical-device acceptance. Remaining whole-corpus editorial review, physical iPhone audio/offline/backup tests, WebKit relative performance and explicit production approval remain open.
+
+## Final version preparation
+User replied اعتمد after the RC3 acceptance summary. Version metadata and matching release assertion are now 3.0.0; release notes and documentation are updated. The application logic, question banks, storage schemas and content are unchanged from RC3. The user confirmed answer selection and English direction earlier; this does not establish physical iPhone audio, airplane-mode reopening, backup/restore or remaining editorial acceptance. No production merge or tag has been made. Final CI and remaining release gates must be satisfied before publication. Do not infer a waiver of outstanding checks from approval alone.

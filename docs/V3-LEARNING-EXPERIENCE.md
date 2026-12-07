@@ -58,3 +58,6 @@ RC2 deployment dep-dcbgt7vf3r2c7386g860 confirmed live at 2026-12-07T19:53:43.18
 
 ## RC3 verified preview
 Run 309: 235/235 unit and 150/150 browser tests, no reported npm vulnerabilities. V4 connector distractor and preserved V3 history acceptance passed. Render deploy dep-dcbhkhmc6qcc73csc9k0 confirmed live at runtime commit 78f9d43a20061d23eaa897f679fe5b545beca890. Review P95 Chromium 23.2 ms, Firefox 32 ms, WebKit 42 ms; all mandatory gates passed, Firefox relative target missed, WebKit relative target passed this run. All 594 dictionary headword/meaning pairs and 288 example pairs now inspected, with remaining scope explicitly documented. Production rollback anchor 02fbf08e7e6d08452b87fa63ccf1b04c543c39ac (run 266); V4 compatibility cautions recorded. Freeze RC3 pending manual acceptance and explicit production approval; no runtime changes in this evidence update.
+
+## V3.0.0 release preparation
+User approved RC3 as the release basis. Final version metadata and test assertion updated to 3.0.0; no changes to application logic, banks, schemas or assets. Exact final CI, outstanding manual checks and production publication remain pending. RC3 remains the verified live preview. Production main remains 02fbf08e7e6d08452b87fa63ccf1b04c543c39ac.

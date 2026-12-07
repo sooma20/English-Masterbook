@@ -3,6 +3,15 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.0] — Final release build (prepared; publication pending)
+
+- Redesigned learning-first home, organized learning hub, focused lessons and finite practice sessions.
+- Dedicated listening, writing, speaking, grammar and reading studios; separate plan, progress and library views.
+- Clear selected-answer feedback, independent English LTR and Arabic RTL content direction, and responsive touch controls.
+- Preserved 594 vocabulary entries, 99 lessons, FSRS scheduling and historical assessment records; clarified two assistant distractors in the versioned V4 question bank.
+- Offline app and voice-pack readiness presented separately; local microphone practice remains temporary.
+- User approved RC3 as the release basis. Exact final build CI, remaining physical-device acceptance and production publication are pending.
+
 ## [3.0.0-rc.3] — Verified assessment clarity preview (2026-12-07; production approval pending)
 
 - New assistant practice bank V4 replaces two overlapping Arabic conditional-connector distractors; previous bank editions remain available for replay and backup validation.
