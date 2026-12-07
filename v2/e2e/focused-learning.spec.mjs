@@ -179,3 +179,28 @@ test('selected answers stay visible in light and dark themes, without leaking pl
  await expect(first.locator('.lx-answer-selected')).toHaveCount(0);await expect(second.locator('.lx-answer-selected')).toBeVisible();
  await expect(page.getByRole('button',{name:'Confirm and continue',exact:true})).toBeEnabled();
 });
+
+// Arabic-interface regression: English punctuation must not inherit RTL.
+test('English learning content stays LTR and left aligned in the Arabic interface',async({page})=>{
+ test.setTimeout(90000);
+ await page.goto('/#/home');await page.evaluate(()=>localStorage.setItem('em-language',JSON.stringify('ar')));await page.reload();
+ await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+ const check=async(locator,dir,alignment)=>{await expect(locator).toBeVisible();await expect(locator).toHaveCSS('direction',dir);await expect.poll(()=>locator.evaluate(el=>{const s=getComputedStyle(el);return s.textAlign==='start'?(s.direction==='rtl'?'right':'left'):s.textAlign;})).toBe(alignment);};
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=situation');
+ const answer=page.locator('.exercise-card .option').first();
+ await check(page.locator('.exercise-card h2'),'rtl','right');
+ await check(answer,'ltr','left');await expect(answer).toHaveAttribute('lang','en');
+ await answer.click();await expect(answer).toHaveAttribute('aria-pressed','true');await expect(answer.locator('.lx-answer-selected')).toHaveCSS('direction','rtl');
+ await check(page.locator('.exercise-result>p'),'ltr','left');
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=choice');
+ await check(page.locator('.exercise-card h2'),'ltr','left');await check(page.locator('.exercise-card .option').first(),'rtl','right');
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation');await check(page.locator('.exercise-input'),'ltr','left');
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=order');await expect(page.locator('.exercise-order').first()).toHaveCSS('direction','ltr');
+ await page.goto('/#/reading?lesson=coffee');await check(page.locator('.reading-page .option').first(),'ltr','left');await check(page.locator('.lx-reading-passage p').first(),'ltr','left');
+ await page.goto('/#/grammar?lesson=be');await check(page.locator('.grammar-formula'),'ltr','left');await check(page.locator('.grammar-rule p[lang=ar]').first(),'rtl','right');
+ await page.goto('/#/conversations?lesson=coffee');await check(page.locator('.conversation-bubble p[lang=en]').first(),'ltr','left');
+ await page.goto('/#/lesson?lesson=verbs-0-1');await check(page.locator('.lesson-card h2'),'ltr','left');await check(page.locator('.lesson-examples p[lang=en]').first(),'ltr','left');
+ await page.goto('/#/library');await check(page.locator('.word-card h3').first(),'ltr','left');await check(page.locator('.word-card p[lang=ar]').first(),'rtl','right');
+ await page.goto('/#/placement');await page.getByRole('button',{name:'ابدأ الاختبار',exact:true}).click();await check(page.locator('.placement-question .option').first(),'ltr','left');
+ await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+});

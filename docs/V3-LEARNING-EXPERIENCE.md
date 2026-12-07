@@ -48,3 +48,6 @@ Run 304: 233/233 unit and 147/147 browser tests passed (380 total); build, cover
 
 ## RC 1 verification and targeted editorial review
 Run 305 passed 234 unit and 147 browser tests. npm audit reported 0 vulnerabilities. Render deploy dep-dcbfv1t9fdbs73e855d0 confirmed live at application commit 125b5caa5ef694effda091b63649b3be5352b350. P95 Chromium 22.2 ms, Firefox 33 ms, WebKit 122 ms; WebKit remains above comparative target but below mandatory 250 ms. Reviewed 48 practical entries and their 96 examples, 160 grammar questions and the 60 dialogue lines / 20 questions of the ten conversations. Findings and suggested future versioned refinements are in V3-EDITORIAL-REVIEW.md. This follow-up changes documentation only. Remaining manual device and release approval gates are not claimed complete; no main merge.
+
+## RC 2 bilingual direction correction
+English situation options and feedback previously inherited Arabic interface RTL. Explicit direction and language by mode, independent selected-marker language, isolated bilingual fragments and content-only alignment rules address exercises and learning pages. Arabic navigation direction remains unchanged. Arabic-interface browser acceptance checks computed LTR/RTL and left/right alignment. No assessment or storage changes. Fresh full CI required before publication; RC1 remains the last verified preview.
