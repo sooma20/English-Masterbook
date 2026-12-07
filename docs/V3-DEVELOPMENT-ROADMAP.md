@@ -1,0 +1,37 @@
+# English Masterbook — Development roadmap after V3.0.0
+
+Baseline: production commit 69d63b6db9fa9b11abcdef37d1eadf9257db629a, release run 312, 385 tests passed. User authorized implementation of the phased roadmap. Changes are developed on isolated branches, verified before preview and approved before production merge. No new cloud services or API keys in the browser.
+
+## Delivery sequence and acceptance
+
+| Version | Work package | Exit gate |
+| --- | --- | --- |
+| 3.0.1 | Quality and stability: iPhone acceptance, outstanding example review, release docs, performance measurement, trustworthy skill evidence, daily assignment correction | Exact CI, live isolated preview, no schema or historical content drift; manual outstanding checks recorded |
+| 3.1.0 | Adaptive engine and Mistake Center: bounded versioned error details, per-mode evidence and targeted retry, daily plan recommendations | Legacy import and backup round trip, no invented details, duplicate-safe grading, explainable recommendations, offline parity |
+| 3.2.0 | Reviewed CEFR curriculum, rich word cards, linked learning journeys | Stable IDs, contextual examples and alternatives, expert editorial review by batch, all old records remain valid |
+| 3.3.0 | Independent graded reading and listening, writing tasks, speaking and shadowing | Skill-specific evidence, no unsupported pronunciation scoring, accessible bilingual controls, offline-first |
+| 3.4.0 | Personal learning analytics and periodic checks | Sample sizes and confidence visible; no unvalidated CEFR certification, measurable retention rather than XP alone |
+| 4.0.0 | Optional AI tutor and cloud sync | Separate security/privacy architecture, server-managed secrets and spending controls, opt-in, local fallback; approval before external transmission |
+
+## First implementation slice — 3.0.1-alpha.1
+
+- Preserve production V3.0.0 and start feature/v3-0-1-quality from its exact release commit.
+- Review 200 additional bilingual examples; 488/1028 reviewed overall, no runtime text edits in this slice.
+- New daily plans prefer unseen entries inside the chosen lesson; existing assignments unchanged. No change to FSRS or XP.
+- Extract edition-aware module evidence into a pure function. Skip absent/future timestamps and missing question records; do not infer past answers or history from scores.
+- Two focused regression tests cover assignment ordering, future evidence, original bank scoring and non-mutation. CI pending.
+- Update release documentation to accurately reflect production publication. No production changes.
+
+## Next slices
+
+1. Verify CI and preview; measure absolute and relative performance with repeatable conditions. Finish physical iPhone check and editorial slices.
+2. Specify event-level error details and a compatible schema evolution before writing any new stored records. Validate exact prompt/answer version, limits, rollback, and export/restore.
+3. Introduce a read-only mistake summary from actual available evidence, then persistent richer records and personalized retries. Distinguish recognition, listening, writing, and application; show insufficient evidence, not fabricated scores. Retain FSRS as the vocabulary spacing engine.
+
+## Non-negotiable safeguards
+
+- English LTR / Arabic RTL independent of interface language, mobile accessibility, dark/light modes.
+- No overwriting released question editions, example fingerprints or existing stable identifiers; version new content when needed.
+- No deletion of browser progress or recording upload; backup validation and safe downgrade guidance.
+- No new production release until reviewed and explicitly approved. Physical iPhone checks cannot be certified by WebKit emulation.
+- No promise that raw content counts are official CEFR requirements. Use observable can-do objectives and editorial quality.

@@ -8,7 +8,7 @@ import {grammarStats,type GrammarProgress} from '../grammar/progress.ts';
 import {conversations,conversationById} from '../conversations/content.ts';
 import {conversationStats,questionsFor,type ConversationProgress} from '../conversations/progress.ts';
 import {placementResult,type PlacementState} from '../placement/engine.ts';
-import {readingCorrect,type ReadingAttempt,type SkillEvidence} from '../integration/evidence.ts';
+import {readingCorrect,moduleSkillEvidence,type ReadingAttempt,type SkillEvidence} from '../integration/evidence.ts';
 import {skills,type Skill} from '../placement/content.ts';
 export const learningPlanKey='em-learning-plan-v1';
 export const durations=[10,15,20,25,30,45] as const;
@@ -55,7 +55,7 @@ export function profile(p:Preferences,e:Evidence,now:number):{level:CEFR;weak:Sk
  const base=p.level==='auto'?(result?.level??'A1'):p.level;
  const estimates=result?.rows.filter(r=>r.level!==null).slice().sort((a,b)=>levels.indexOf(a.level!)-levels.indexOf(b.level!)||(a.accuracy??0)-(b.accuracy??0))??[];
  const recent=e.attempts.filter(a=>a.at<=now&&a.at>=now-7*86400000);
- const currentModuleEvidence:SkillEvidence[]=[...Object.entries(e.grammar).flatMap(([id,g])=>g.answers.flatMap((choice,i)=>{const at=g.answeredAt?.[i];return at==null?[]:[{skill:'grammar' as const,correct:choice===grammarById.get(id)?.questions[i]?.answer,at}];})),...Object.entries(e.conversations).flatMap(([id,c])=>(['role0','role1','quiz'] as const).flatMap(mode=>c[mode].answers.flatMap((choice,i)=>{const at=c[mode].answeredAt?.[i];return at==null?[]:[{skill:mode==='quiz'?'reading' as const:'communication' as const,correct:choice===questionsFor(id,mode)[i]?.answer,at}];})))];
+ const currentModuleEvidence=moduleSkillEvidence(e.grammar,e.conversations,now);
  const practice=[...(e.skillPractice??[]),...currentModuleEvidence].filter(a=>a.at<=now&&a.at>=now-7*86400000);
  const modeSkill=(m:Attempt['mode']):Skill=>m==='listening'||m==='dictation'?'listening':m==='choice'||m==='translation'?'vocabulary':m==='situation'?'communication':'grammar';
  const buckets=skills.map(skill=>({skill,rows:[...recent.filter(a=>modeSkill(a.mode)===skill),...practice.filter(a=>a.skill===skill)]}));
@@ -70,7 +70,11 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  const pool=lessons.slice().sort((a,b)=>distance(a.unit.level,pr.skillLevel('vocabulary'))-distance(b.unit.level,pr.skillLevel('vocabulary'))||Number(desired.includes(b.unit.category))-Number(desired.includes(a.unit.category))||a.lesson.entryIds.filter(id=>studied.has(id)).length/a.lesson.entryIds.length-b.lesson.entryIds.filter(id=>studied.has(id)).length/b.lesson.entryIds.length);
  const incomplete=pool.filter(x=>!lessonStats(x.lesson.entryIds,studied,new Set(),validAttempts).complete);
  const v=incomplete.find(x=>x.lesson.entryIds.some(id=>!todayStudy.has(id)))??pool.find(x=>x.lesson.entryIds.some(id=>!todayStudy.has(id)))??pool[0];
- const words=v.lesson.entryIds.filter(id=>!todayStudy.has(id));const targetWords=(words.length?words:v.lesson.entryIds).slice(0,p.minutes>=25?6:3);
+ // Keep the selected lesson and time budget; prefer genuinely unseen entries
+ // before restudy candidates, without rewriting any previously assigned day.
+ const words=v.lesson.entryIds.filter(id=>!todayStudy.has(id));
+ const eligible=words.length?words:v.lesson.entryIds;
+ const targetWords=[...eligible.filter(id=>!studied.has(id)),...eligible.filter(id=>studied.has(id))].slice(0,p.minutes>=25?6:3);
  const reviewIds=[...new Set(e.due)].filter(id=>active.has(id)&&!todayReview.has(id)).slice(0,Math.min(10,Math.max(2,Math.floor(p.minutes/3))));
  const grammarDone=new Set(grammarStats(e.grammar).rows.filter(r=>r.complete).map(r=>r.id)),convDone=new Set(conversationStats(e.conversations).rows.filter(r=>r.complete).map(r=>r.id));
  const g=grammarTopics.filter(x=>!grammarDone.has(x.id)).sort((a,b)=>distance(a.level,pr.skillLevel('grammar'))-distance(b.level,pr.skillLevel('grammar')))[0];

@@ -4,9 +4,9 @@ A mobile-first, bilingual, offline-capable English-learning PWA.
 تطبيق تفاعلي ثنائي اللغة لتعلّم الإنجليزية، مصمم للجوال وقابل للاستخدام دون اتصال.
 
 **Production / التطبيق المنشور:** [English Masterbook](https://sooma20.github.io/English-Masterbook/)  
-**Design preview / معاينة التصميم:** v3.0.0 — final release build prepared after user approval; full final CI and manual acceptance remain pending. Verified RC3 is live on the separate [preview](https://english-masterbook-v3-preview.onrender.com/). Production remains on the prior stable version until the release gates are satisfied.
+**Design preview / معاينة التصميم:** v3.0.1-alpha.1 — quality and adaptive-learning foundation under development; preview deployment pending. V3.0.0 is verified live in production ([run 312](https://github.com/sooma20/English-Masterbook/actions/runs/47923312250)).
 
-[English](#english) · [العربية](#العربية) · [Screenshots / لقطات الشاشة](#screenshots--لقطات-الشاشة) · [Changelog](CHANGELOG.md) · [V3 release checklist](docs/RELEASE-3.0.0.md)
+[English](#english) · [العربية](#العربية) · [Screenshots / لقطات الشاشة](#screenshots--لقطات-الشاشة) · [Changelog](CHANGELOG.md) · [V3 release checklist](docs/RELEASE-3.0.0.md) · [Development roadmap](docs/V3-DEVELOPMENT-ROADMAP.md)
 
 ## English
 
@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-For this candidate before merge, check out `feature/learning-experience-v3` before entering `v2`. For the production-equivalent build:
+For the maintenance candidate before merge, check out `feature/v3-0-1-quality` before entering `v2`. For the production-equivalent build:
 
 ```bash
 npm run test

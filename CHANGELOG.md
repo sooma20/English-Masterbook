@@ -3,14 +3,20 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.0] — Final release build (prepared; publication pending)
+## [3.0.1-alpha.1] — Quality & adaptive foundation (candidate)
+
+- Prioritize unseen vocabulary within a daily plan's selected lesson; preserve previous daily assignments and review scheduling.
+- Collect grammar and conversation skill evidence from the stored question edition, without inventing timestamps.
+- Document the verified V3.0.0 deployment and the phased development roadmap; leave released assessment and example text intact.
+
+## [3.0.0] — Released (2026-12-08 Saudi time)
 
 - Redesigned learning-first home, organized learning hub, focused lessons and finite practice sessions.
 - Dedicated listening, writing, speaking, grammar and reading studios; separate plan, progress and library views.
 - Clear selected-answer feedback, independent English LTR and Arabic RTL content direction, and responsive touch controls.
 - Preserved 594 vocabulary entries, 99 lessons, FSRS scheduling and historical assessment records; clarified two assistant distractors in the versioned V4 question bank.
 - Offline app and voice-pack readiness presented separately; local microphone practice remains temporary.
-- User approved RC3 as the release basis. Exact final build CI, remaining physical-device acceptance and production publication are pending.
+- User approved the release. Final CI and production deployment passed (run 312); physical-device acceptance and remaining editorial review are deferred.
 
 ## [3.0.0-rc.3] — Verified assessment clarity preview (2026-12-07; production approval pending)
 

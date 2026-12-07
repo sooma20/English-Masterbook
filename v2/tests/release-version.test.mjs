@@ -6,7 +6,7 @@ import {units} from '../src/curriculum/catalog.ts';
 import {examples} from '../src/curriculum/examples.ts';
 test('release version and lockfile agree; documented curriculum totals match the runtime',async()=>{
  const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')),lock=JSON.parse(await readFile(new URL('../package-lock.json',import.meta.url),'utf8'));
- assert.equal(pkg.version,'3.0.0');assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
+ assert.equal(pkg.version,'3.0.1-alpha.1');assert.equal(lock.version,pkg.version);assert.equal(lock.packages[''].version,pkg.version);
  assert.equal(entries.length,594);assert.equal(new Set(units.map(u=>u.category)).size,13);
  assert.equal(units.flatMap(u=>u.lessons).length,99);assert.equal(Object.keys(examples).length,514);assert.equal(Object.values(examples).flat().length,1028);
  const readme=await readFile(new URL('../../README.md',import.meta.url),'utf8'),change=await readFile(new URL('../../CHANGELOG.md',import.meta.url),'utf8');
