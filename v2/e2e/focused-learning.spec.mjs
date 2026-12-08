@@ -212,3 +212,13 @@ test('mistake center shows recorded failures, filters periods and opens related 
  await expect(panel.getByText('2 incorrect / 2 attempts',{exact:true})).toBeVisible();await panel.getByRole('button',{name:'30 days',exact:true}).click();await expect(panel.locator('.lx-mistakes-row')).toHaveCount(2);
  await panel.getByRole('button',{name:'Related practice',exact:true}).first().click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation/);await expect(page.locator('.exercise-card')).toBeVisible();
 });
+
+test('new incorrect answers retain bounded local details after reload and show them in Mistake Center',async({page})=>{
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation');
+ await page.getByRole('textbox',{name:'Answer in English'}).fill('xyz incorrect answer');await page.getByRole('button',{name:'Check',exact:true}).click();await expect(page.locator('.incorrect-result')).toBeVisible();
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('em-exercises-v1')).at(-1));
+ expect(saved.correct).toBe(false);expect(saved.detail.input).toBe('xyz incorrect answer');expect(saved.detail.model).toBeTruthy();
+ await page.reload();await page.goto('/#/review');await page.getByRole('button',{name:/Mistake center/}).click();
+ const panel=page.locator('.lx-mistakes-body');await panel.getByText('Last captured mistake details',{exact:true}).click();
+ await expect(panel.getByText('xyz incorrect answer',{exact:true})).toBeVisible();await expect(panel.getByText(saved.detail.model,{exact:true}).last()).toBeVisible();
+});

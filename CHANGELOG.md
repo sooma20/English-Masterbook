@@ -3,6 +3,12 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-alpha.3] — Detailed local mistake records (candidate)
+
+- Save prompt, submitted answer and model answer for new incorrect exercises (audio text when relevant). Keep only the latest 100 captured details; retain all original result records.
+- Show last captured details separately from the latest result; never infer unavailable historical answers.
+- Validate optional versioned detail fields through existing transactional save and JSON backup paths. No external transmission or new storage key.
+
 ## [3.0.1-alpha.2] — Mistake Center foundation (candidate)
 
 - Expandable, lazy-loaded read-only mistake summary on global Smart Review; seven- and thirty-day periods, recorded failure counts and most recent result.

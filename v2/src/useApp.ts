@@ -16,7 +16,7 @@ import type {Theme} from './design/SettingsPage';
 import {normalizeRoute,parseRoute,routeHash,type Route,type Tab} from './design/navigation';
 import {validValue} from './backup';
 import {analytics,validStudy,validGoals,type Goals} from './curriculum/progress';
-import {validAttempts,type Attempt} from './exercises/engine';
+import {validAttempts,appendAttempt,type Attempt} from './exercises/engine';
 import {studyEntry,resumeIndex} from './curriculum/examples';
 import {unitsFor,levels,coverage,type CEFR} from './curriculum/catalog';
 import {BookOpen,RefreshCw,CircleHelp,ChartNoAxesColumn,Zap,Flame,Target,Brain,Volume2,Bookmark,Languages,Search,CheckCircle2,ArrowRight,CalendarDays,GraduationCap,Wrench,Network,ClipboardList,Mail,Link,Code,Plane,MessagesSquare,ChevronLeft} from 'lucide-react';
@@ -87,7 +87,7 @@ export function useApp(){
   }
   if(!saveWithActivity('em-study-v1',n,journal))return false;Study(n);N(at);return true;
  }
- function saveAttempt(a:Attempt){const n=[...attempts,a],journal=projectActivity(pendingActivity(),{...learningEvidence,attempts:n},assistantRef.current,learningPlanRef.current,Date.now(),rewardZone);if(!saveWithActivity('em-exercises-v1',n,journal))return false;Attempts(n);N(Date.now());return true;}
+ function saveAttempt(a:Attempt){const n=appendAttempt(attempts,a),journal=projectActivity(pendingActivity(),{...learningEvidence,attempts:n},assistantRef.current,learningPlanRef.current,Date.now(),rewardZone);if(!saveWithActivity('em-exercises-v1',n,journal))return false;Attempts(n);N(Date.now());return true;}
  function toggle(id:number){const n={...saved,[id]:!saved[id]};if(persist('masterbook-known',n))S(n)}
  function speak(s:string){E('');audio.play([s]);}
  const learningEvidence:Evidence=useMemo(()=>({study,reviews,attempts,grammar,conversations,placement,due:queue(activeEntries.map(e=>e.id),cards,now,0).due,reading:activity.reading,skillPractice:skillEvidence(assistant,activity.reading,now)}),[study,reviews,attempts,grammar,conversations,placement,cards,now,assistant,activity.reading]);
