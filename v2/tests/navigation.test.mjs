@@ -19,3 +19,11 @@ test('five bilingual skill groups cover every learning destination and keep dire
 });
 
 test('speaking deep links accept only known conversation identifiers and highlight Learn',()=>{const route=normalizeRoute('speaking','','coffee');assert.equal(route.lessonId,'coffee');assert.equal(activeNav('speaking'),'learn');assert.deepEqual(parseRoute(routeHash(route)),route);assert.equal(parseRoute('#/speaking?lesson=unknown').lessonId,'');});
+
+test('targeted exercise routes preserve entry zero, require a valid mode and lesson membership and never broaden invalid targets',()=>{
+ const route=normalizeRoute('exercise','','verbs-0-1','translation',undefined,0);
+ assert.deepEqual(route,{tab:'exercise',scope:'الأفعال',lessonId:'verbs-0-1',mode:'translation',entryId:0});
+ assert.deepEqual(parseRoute(routeHash(route)),route);
+ assert.deepEqual(parseRoute('#/exercise?lesson=verbs-0-1&mode=translation'),normalizeRoute('exercise','','verbs-0-1','translation'));
+ for(const h of ['#/exercise?lesson=verbs-0-1&mode=translation&entry=6','#/exercise?mode=translation&entry=0','#/exercise?lesson=verbs-0-1&entry=0','#/exercise?lesson=verbs-0-1&mode=bad&entry=0','#/exercise?lesson=verbs-0-1&mode=translation&entry=','#/exercise?lesson=verbs-0-1&mode=translation&entry=00','#/exercise?lesson=verbs-0-1&mode=translation&entry=-1','#/review?entry=0'])assert.equal(parseRoute(h).tab,'home',h);
+});

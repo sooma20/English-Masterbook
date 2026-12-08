@@ -210,7 +210,7 @@ test('mistake center shows recorded failures, filters periods and opens related 
  await page.goto('/#/review');await page.getByRole('button',{name:/Mistake center/}).click();
  const panel=page.locator('.lx-mistakes-body');await expect(panel).toBeVisible();await expect(panel.locator('.lx-mistakes-row')).toHaveCount(1);await expect(panel.locator('.lx-mistakes-row strong')).toHaveText('Check');
  await expect(panel.getByText('2 incorrect / 2 attempts',{exact:true})).toBeVisible();await panel.getByRole('button',{name:'30 days',exact:true}).click();await expect(panel.locator('.lx-mistakes-row')).toHaveCount(2);
- await panel.getByRole('button',{name:'Related practice',exact:true}).first().click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation/);await expect(page.locator('.exercise-card')).toBeVisible();
+ await panel.getByRole('button',{name:'Targeted practice',exact:true}).first().click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation/);await expect(page.locator('.exercise-card')).toBeVisible();
 });
 
 test('new incorrect answers retain bounded local details after reload and show them in Mistake Center',async({page})=>{
@@ -229,5 +229,22 @@ test('library word evidence separates modes, shows limited samples and recommend
  await card.getByText('Practice evidence', {exact:true}).click();const body=card.locator('.lx-word-evidence-body');await expect(body).toBeVisible();
  const translation=body.locator('[data-mode=translation]');await expect(translation).toContainText('1/3');await expect(translation).toContainText('33%');
  await expect(body.locator('[data-mode=choice]')).toContainText('Limited evidence');await expect(body.locator('[data-mode=listening]')).toContainText('Not tested');
- await body.getByRole('button',{name:'Related practice: Translation',exact:true}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation/);
+ await body.getByRole('button',{name:'Targeted practice: Translation',exact:true}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation.*entry=0/);
+});
+
+test('targeted retry stays on exact entry across reload, records actual lesson and returns to review',async({page})=>{
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation&entry=0');
+ await expect(page.getByRole('heading',{name:'Targeted word practice'})).toBeVisible();
+ await expect(page.locator('.lx-session-progress')).toContainText('Question 1/5');
+ await page.reload();await expect(page.getByRole('heading',{name:'Targeted word practice'})).toBeVisible();
+ for(let i=0;i<5;i++){
+  await page.getByRole('textbox',{name:'Answer in English'}).fill('Check');await page.getByRole('button',{name:'Check',exact:true}).click();
+  await expect(page.locator('.exercise-result')).toContainText('Correct');
+  await page.getByRole('button',{name:i===4?'Show results':'Next question',exact:true}).click();
+ }
+ await expect(page.locator('.lx-session-score strong')).toHaveText('100%');
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('em-exercises-v1')).map(({id,mode,lessonId,correct})=>({id,mode,lessonId,correct})));
+ expect(saved).toEqual(Array.from({length:5},()=>({id:0,mode:'translation',lessonId:'verbs-0-1',correct:true})));
+ await page.getByRole('button',{name:'Back to review',exact:true}).click();await expect(page).toHaveURL(/#\/review$/);
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation&entry=6');await expect(page).toHaveURL(/#\/home$/);
 });

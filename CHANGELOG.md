@@ -3,6 +3,12 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-alpha.5] — Targeted word practice (candidate)
+
+- Launch a five-question targeted session directly from Mistake Center or a word's practice evidence. Generate new questions for the selected entry and mode, rather than the full lesson.
+- Preserve the target in the validated route across reload; invalid targets fail safely instead of silently expanding practice. Keep lesson attribution for every submitted answer.
+- Keep ordinary practice and saved scoring intact. Targeted sessions can repeat the same entry; this is not exact historical replay or proof of durable mastery.
+
 ## [3.0.1-alpha.4] — Per-word practice evidence (candidate)
 
 - Expandable practice evidence on active library cards, with separate outcomes for all seven exercise modes over the most recent 30 days.

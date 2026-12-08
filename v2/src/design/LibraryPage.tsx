@@ -10,7 +10,7 @@ import type {Tab} from './navigation';
 import type {Attempt,Mode} from '../exercises/engine';
 import {indexWordAttempts} from '../adaptive/word-evidence';
 import {WordEvidence} from '../adaptive/WordEvidence';
-type Props={mode:'library'|'favorites'|'search';scope:string;t:(a:string,e:string)=>string;categories:readonly string[];cat:(s:string)=>string;saved:Record<number,boolean>;stateOf:(id:number)=>LearningState;nextReview:(id:number)=>string|undefined;speak:(s:string)=>void;toggle:(id:number)=>void;go:(tab:Tab,scope?:string,lesson?:string,mode?:Mode)=>void;attempts:readonly Attempt[];now:number};
+type Props={mode:'library'|'favorites'|'search';scope:string;t:(a:string,e:string)=>string;categories:readonly string[];cat:(s:string)=>string;saved:Record<number,boolean>;stateOf:(id:number)=>LearningState;nextReview:(id:number)=>string|undefined;speak:(s:string)=>void;toggle:(id:number)=>void;go:(tab:Tab,scope?:string,lesson?:string,mode?:Mode,reviewDay?:string,entryId?:number)=>void;attempts:readonly Attempt[];now:number};
 export function LibraryPage(p:Props){const {t}=p;const [query,Q]=useState(''),[category,C]=useState(p.scope),[level,L]=useState<CEFR|''>(''),[state,S]=useState<LearningState|''>(''),[filters,F]=useState(!!p.scope),[limit,Limit]=useState(30),[kind,K]=useState<SearchKind>('all'),[sort,Sort]=useState<'curriculum'|'az'|'za'>('curriculum');
 const favorites=p.mode==='favorites',global=p.mode==='search';
 const attemptIndex=useMemo(()=>indexWordAttempts(p.attempts,p.now),[p.attempts,p.now]);

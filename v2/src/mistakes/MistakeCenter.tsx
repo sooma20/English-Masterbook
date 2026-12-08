@@ -22,7 +22,7 @@ export function MistakeCenter({evidence,now,t,go}:{evidence:Evidence;now:number;
  <small>{g.wrong} {t('خطأ','incorrect')} / {g.attempts} {t('محاولة','attempts')}</small>
  <small>{g.latestCorrect?t('آخر محاولة صحيحة','Latest answer correct'):t('آخر محاولة غير صحيحة','Latest answer incorrect')}</small>
  <div>{g.lastDetail?<details><summary>{t('آخر تفاصيل خطأ محفوظة','Last captured mistake details')}</summary><small>{new Date(g.detailAt!).toLocaleString(t('ar-SA','en-GB'))}</small>{g.lastDetail.prompt&&<p dir="auto">{g.lastDetail.prompt}</p>}{g.lastDetail.audio&&<p lang="en" dir="ltr">{g.lastDetail.audio}</p>}<p>{t('إجابتك','Your answer')}: <bdi dir="auto">{g.lastDetail.input}</bdi></p><p>{t('الإجابة النموذجية','Model answer')}: <bdi dir="auto">{g.lastDetail.model}</bdi></p></details>:<small>{t('تفاصيل الإجابة غير محفوظة','Answer details unavailable')}</small>}</div>
- <button type="button" className="quick-action" onClick={()=>go('exercise',g.scope,g.lesson,g.mode)}>{t('تدريب مرتبط','Related practice')}</button></div>)}
+ <button type="button" className="quick-action" onClick={()=>go('exercise',g.scope,g.lesson,g.mode,undefined,g.id)}>{t('تدريب الكلمة','Targeted practice')}</button></div>)}
  {summary.rows.length>limit&&<button type="button" onClick={()=>L(n=>n+8)}>{t('عرض المزيد','Show more')}</button>}
  {summary.skillRows.length>0&&<div><h3>{t('أخطاء المهارات الأخرى','Other recorded skill mistakes')}</h3><small>{t('من المحاولات الحالية للقواعد والمحادثات وسجل المساعد والقراءة المتاح.','From current grammar/conversation attempts and available assistant/reading records.')}</small>{summary.skillRows.map(g=><p key={g.skill}>{t(...skillNames[g.skill])}: {g.wrong}/{g.attempts} {t('غير صحيحة','incorrect')}</p>)}</div>}
  </div>;
