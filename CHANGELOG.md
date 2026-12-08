@@ -3,6 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-alpha.4] — Per-word practice evidence (candidate)
+
+- Expandable practice evidence on active library cards, with separate outcomes for all seven exercise modes over the most recent 30 days.
+- No percentage for fewer than three observations; untested and limited samples are distinct. Display observed accuracy rather than an unsupported mastery or CEFR score.
+- Recommend related lesson practice for a mode with a recorded error; this is not exact single-word replay yet.
+- Index recent attempts once for the library. Preserve FSRS, historical IDs, results and storage.
+
 ## [3.0.1-alpha.3] — Detailed local mistake records (candidate)
 
 - Save prompt, submitted answer and model answer for new incorrect exercises (audio text when relevant). Keep only the latest 100 captured details; retain all original result records.

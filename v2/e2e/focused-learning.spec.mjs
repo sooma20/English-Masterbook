@@ -222,3 +222,12 @@ test('new incorrect answers retain bounded local details after reload and show t
  const panel=page.locator('.lx-mistakes-body');await panel.getByText('Last captured mistake details',{exact:true}).click();
  await expect(panel.getByText('xyz incorrect answer',{exact:true})).toBeVisible();await expect(panel.getByText(saved.detail.model,{exact:true}).last()).toBeVisible();
 });
+
+test('library word evidence separates modes, shows limited samples and recommends related practice',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'){const n=Date.now();localStorage.setItem('em-exercises-v1',JSON.stringify([{id:0,mode:'choice',at:n-5000,correct:true,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n-4000,correct:true,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n-3000,correct:false,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n-2000,correct:false,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n+86400000,correct:true,lessonId:'verbs-0-1'}]));}});
+ await page.goto('/#/library');const card=page.locator('.word-card').filter({has:page.getByRole('heading',{name:'Check',exact:true})}).first();
+ await card.getByText('Practice evidence', {exact:true}).click();const body=card.locator('.lx-word-evidence-body');await expect(body).toBeVisible();
+ const translation=body.locator('[data-mode=translation]');await expect(translation).toContainText('1/3');await expect(translation).toContainText('33%');
+ await expect(body.locator('[data-mode=choice]')).toContainText('Limited evidence');await expect(body.locator('[data-mode=listening]')).toContainText('Not tested');
+ await body.getByRole('button',{name:'Related practice: Translation',exact:true}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation/);
+});

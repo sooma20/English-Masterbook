@@ -664,3 +664,13 @@
 .modern-layout .lx-mistakes-row button{min-height:44px;max-width:100%;white-space:normal}
 .modern-layout .lx-mistakes-body .lx-view-switch{margin:0}
 .modern-layout .lx-mistakes-row strong[lang=en]{direction:ltr;text-align:left;unicode-bidi:isolate}
+
+/* Per-word observed evidence, not a mastery certification. */
+.modern-layout .lx-word-evidence{min-width:0;max-width:100%;margin-block:8px;overflow-wrap:anywhere}
+.modern-layout .lx-word-evidence summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;color:var(--brand);font-weight:650}
+.modern-layout .lx-word-evidence-body{display:grid;gap:8px;min-width:0;padding-block:8px}
+.modern-layout .lx-word-evidence-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
+.modern-layout .lx-word-evidence-row>span{min-width:0;overflow-wrap:anywhere}
+.modern-layout .lx-word-evidence-row small{display:block}
+.modern-layout .lx-word-evidence-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.modern-layout .lx-word-evidence .quick-action{min-height:44px;width:100%;white-space:normal}
