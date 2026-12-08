@@ -3,6 +3,12 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-alpha.2] — Mistake Center foundation (candidate)
+
+- Expandable, lazy-loaded read-only mistake summary on global Smart Review; seven- and thirty-day periods, recorded failure counts and most recent result.
+- Link word/mode groups to related lesson practice; do not claim exact historical question replay or mastery.
+- Keep FSRS queues and persisted schemas unchanged; tests for future timestamps, window filtering, missing evidence and navigation.
+
 ## [3.0.1-alpha.1] — Quality & adaptive foundation (candidate)
 
 - Prioritize unseen vocabulary within a daily plan's selected lesson; preserve previous daily assignments and review scheduling.

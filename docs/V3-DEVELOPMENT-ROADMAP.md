@@ -35,3 +35,6 @@ Baseline: production commit 69d63b6db9fa9b11abcdef37d1eadf9257db629a, release ru
 - No deletion of browser progress or recording upload; backup validation and safe downgrade guidance.
 - No new production release until reviewed and explicitly approved. Physical iPhone checks cannot be certified by WebKit emulation.
 - No promise that raw content counts are official CEFR requirements. Use observable can-do objectives and editorial quality.
+
+## Alpha 1 verified / Alpha 2 implementation
+Run 313 passed 237 unit and 150 browser tests (387 total) and zero reported npm vulnerabilities. Paired P95 baseline/candidate Chromium 21.6/20.9, Firefox 33/32, WebKit 101/164 ms; all absolute gates passed; WebKit relative target missed. Existing Render static preview tracks the old branch, so no deployment of Alpha 1 is claimed. Alpha 2 adds lazy read-only Mistake Center for the global review screen, using recorded exercise attempts grouped by word and mode plus grammar/conversation and assistant/reading skill summaries. Periods are rolling 7/30 days; historical typed answers cannot be reconstructed. Latest correct is not mastery or proof of durable correction. Related practice links to a lesson/mode, not exact historical replay. No new schema, storage key, score or FSRS changes. Exact final CI and compatible isolated preview required.

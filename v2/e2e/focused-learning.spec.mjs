@@ -204,3 +204,11 @@ test('English learning content stays LTR and left aligned in the Arabic interfac
  await page.goto('/#/placement');await page.getByRole('button',{name:'ابدأ الاختبار',exact:true}).click();await check(page.locator('.placement-question .option').first(),'ltr','left');
  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
 });
+
+test('mistake center shows recorded failures, filters periods and opens related lesson practice',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'){const n=Date.now();localStorage.setItem('em-exercises-v1',JSON.stringify([{id:0,mode:'translation',at:n-10000,correct:false,lessonId:'verbs-0-1',version:3},{id:0,mode:'translation',at:n-5000,correct:false,lessonId:'verbs-0-1',version:3},{id:1,mode:'choice',at:n-10*86400000,correct:false,lessonId:'verbs-0-1',version:3},{id:2,mode:'choice',at:n+86400000,correct:false,lessonId:'verbs-0-1',version:3}]));}});
+ await page.goto('/#/review');await page.getByRole('button',{name:/Mistake center/}).click();
+ const panel=page.locator('.lx-mistakes-body');await expect(panel).toBeVisible();await expect(panel.locator('.lx-mistakes-row')).toHaveCount(1);await expect(panel.locator('.lx-mistakes-row strong')).toHaveText('Check');
+ await expect(panel.getByText('2 incorrect / 2 attempts',{exact:true})).toBeVisible();await panel.getByRole('button',{name:'30 days',exact:true}).click();await expect(panel.locator('.lx-mistakes-row')).toHaveCount(2);
+ await panel.getByRole('button',{name:'Related practice',exact:true}).first().click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation/);await expect(page.locator('.exercise-card')).toBeVisible();
+});
