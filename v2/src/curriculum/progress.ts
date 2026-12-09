@@ -16,7 +16,8 @@ export function dayKey(d:Date){return [d.getFullYear(),String(d.getMonth()+1).pa
 export function analytics(study:StudyEvent[],attempts:Attempt[],reviewed:ReadonlySet<number>,stable:ReadonlySet<number>,activity:(StudyEvent&{legacyDay?:string})[],legacyXP:number,now=new Date(),zone?:string){
  const nowMs=now.getTime(),studied=new Set(reviewed);
  for(const e of study)if(e.at<=nowMs)studied.add(e.id);
- const byEntry=new Map<number,Attempt[]>(),modeCounts=new Map(modes.map(mode=>[mode,{total:0,correct:0}] as const));
+ const byEntry=new Map<number,Attempt[]>(),modeCounts=new Map<(typeof modes)[number],{total:number;correct:number}>();
+ for(const mode of modes)modeCounts.set(mode,{total:0,correct:0});
  const today=rewardDay(now,zone),byDay=new Map<string,Set<number>>(),bonusKeys=new Set<string>();
  const add=(e:StudyEvent,key:string)=>{if(!active.has(e.id)||key>today)return;let group=byDay.get(key);if(!group){group=new Set();byDay.set(key,group);}group.add(e.id);};
  let total=0,right=0;
