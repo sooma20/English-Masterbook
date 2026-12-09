@@ -3,6 +3,12 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-beta.1] — Stability and offline adaptive learning (candidate)
+
+- Aggregate exercise outcomes, per-mode counts, reward-day activity and daily XP keys in one pass. Keep the released calculations as a regression oracle with mixed histories and reward zones.
+- Extend the production offline acceptance journey to capture a targeted mistake, reopen its details from the lazy Mistake Center, retry the exact word and inspect the resulting practice evidence with the isolated origin stopped.
+- Performance improvement is a hypothesis pending measured CI; mandatory thresholds remain unchanged.
+
 ## [3.0.1-alpha.6] — Adaptive daily practice (candidate)
 
 - New daily plans prioritize a repeated unresolved word/mode error from the previous seven days, when compatible with the current skill priority. Due review remains first; no saved day is rewritten.
