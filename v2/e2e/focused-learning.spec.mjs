@@ -248,3 +248,17 @@ test('targeted retry stays on exact entry across reload, records actual lesson a
  await page.getByRole('button',{name:'Back to review',exact:true}).click();await expect(page).toHaveURL(/#\/review$/);
  await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation&entry=6');await expect(page).toHaveURL(/#\/home$/);
 });
+
+test('daily plan opens the assigned targeted word and exact mode',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'&&!localStorage.getItem('em-learning-plan-v1')){
+  const n=Date.now(),d=new Date(n);d.setHours(0,0,0,0);const from=d.getTime(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');d.setDate(d.getDate()+1);
+  const preferences={minutes:10,days:7,focus:'balanced',level:'A1'};
+  localStorage.setItem('em-learning-plan-v1',JSON.stringify({enabled:true,preferences,days:[{day,from,until:d.getTime(),preferences,level:'A1',weak:null,tasks:[{kind:'practice',id:'verbs-0-1',target:1,minutes:10,ids:[0],mode:'translation'}]}]}));
+ }});
+ await page.goto('/#/learning-plan');const task=page.locator('.lp-task').filter({hasText:'Answer one targeted word exercise correctly'});
+ await expect(task).toBeVisible();await expect(task.getByText('Check',{exact:true})).toBeVisible();
+ await task.getByRole('button',{name:'Open task'}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation.*entry=0/);
+ await expect(page.getByRole('heading',{name:'Targeted word practice'})).toBeVisible();
+ await page.getByRole('textbox',{name:'Answer in English'}).fill('Check');await page.getByRole('button',{name:'Check',exact:true}).click();
+ await page.goto('/#/learning-plan');await expect(page.locator('.lp-task.lp-done')).toHaveCount(1);
+});

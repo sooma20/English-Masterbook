@@ -3,6 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-alpha.6] — Adaptive daily practice (candidate)
+
+- New daily plans prioritize a repeated unresolved word/mode error from the previous seven days, when compatible with the current skill priority. Due review remains first; no saved day is rewritten.
+- Targeted assignments open the exact active entry and mode from the home and plan screens. Completion requires a correct recorded attempt in the assigned entry, lesson and mode.
+- All seven practice modes are accepted for new plans. Earlier plans remain readable; older builds may reject plans containing newly supported modes. Keep a verified backup and prefer forward recovery.
+- No changes to FSRS, XP or historical results.
+
 ## [3.0.1-alpha.5] — Targeted word practice (candidate)
 
 - Launch a five-question targeted session directly from Mistake Center or a word's practice evidence. Generate new questions for the selected entry and mode, rather than the full lesson.
