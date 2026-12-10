@@ -1,6 +1,6 @@
 # English Masterbook V3.0.1 — Release acceptance
 
-Status: RC 1 prepared; exact CI, preview deployment and physical acceptance pending. Production remains V3.0.0. PR #23 stays draft until release approval.
+Status: V3.0.1 final build prepared following explicit user approval on 2026-12-11 (Saudi date). Exact final CI and production publication pending. Physical iPhone acceptance explicitly deferred, not passed. Production remains V3.0.0 until verified deployment.
 
 ## Verified baseline
 
@@ -14,11 +14,12 @@ Status: RC 1 prepared; exact CI, preview deployment and physical acceptance pend
 
 - [x] Beta 2 exact CI, including offline adaptive journey, compact bilingual screens, rich backup restore and prior data compatibility.
 - [x] First-pass editorial inspection of all 594 headword pairs and 1,028 bilingual examples. This does not certify all distractors, alternate answers, grammar explanations or CEFR levels.
-- [ ] Verify exact RC 1 build, tests, dependency audit and performance results.
-- [ ] Verify exact preview deployment commit and version, not just a successful Git push.
-- [ ] Physical iPhone Safari and installed PWA acceptance, or explicit documented deferral by user.
-- [ ] Explicit release approval; record outstanding editorial and comparative performance issues.
-- [ ] Prepare final version metadata, verify exact final CI, merge guarded PR and verify Pages deployment and version.
+- [x] Verify exact RC 1 build, tests, dependency audit and performance results (run 322).
+- [x] Verify exact preview deployment commit and source version using Render live deployment record and GitHub package metadata.
+- [x] User explicitly approved deferral of physical iPhone Safari and installed PWA acceptance. Individual physical checks below remain pending.
+- [x] Explicit user approval of V3.0.1 publication; outstanding editorial and comparative performance issues recorded.
+- [x] Prepare final version metadata and matching release assertion without runtime changes.
+- [ ] Verify exact final CI, merge guarded PR, verify main workflow and Pages deployment/version.
 - [ ] Confirm production data remains accessible. No routine clearing of site data.
 
 ## Manual preview checklist (disposable test data)
@@ -47,3 +48,11 @@ Use the separate Render preview origin. Do not import or replace real study hist
 - Before production release, preserve a verified external backup and the prior main commit. Prefer forward recovery. Do not silently revert runtime or delete saved data. If rollback is essential, review backup compatibility and test a separate profile before touching actual history.
 - Preview and production are separate origins. No automatic transfer of study data.
 - Entry 409 remains an active passport-related example despite general-learning scope; archive/replacement requires a versioned compatibility plan. Other editorial refinements in V3-EDITORIAL-REVIEW.md remain open. No corpus changes in this RC.
+
+## RC 1 verified and final release authorization
+
+RC 1 commit 54f13c3a89cda8b88448027909eef2789013ed96, [run 322](https://github.com/sooma20/English-Masterbook/actions/runs/48638138332): 251 unit/regression + 171 browser tests passed (422 total), zero reported npm vulnerabilities; all mandatory build and acceptance gates passed. Render deploy dep-dcdhce942hec73c5i070 is live for the exact RC 1 commit, finished 2026-12-10 21:15:13 UTC. Source package version 3.0.1-rc.1 verified. RC 1 paired P95 baseline/candidate: Chromium 21.6/22.7 ms, Firefox 32/28 ms, WebKit 144/238 ms. Mandatory 250 ms absolute cap passed across engines, but WebKit relative ratio 1.653 exceeds 1.2 target and is near the absolute cap. No threshold changes. Physical-device performance is not established.
+
+The user explicitly authorized: "اعتمد V3.0.1 وأكمل النشر الرسمي مع تأجيل اختبارات iPhone الفعلية وتوثيق الملاحظات المتبقية." Release approval and physical-test deferral are recorded; this is not a claim that those tests passed. The final build changes package and lockfile version, matching release regression assertion and documentation only. Keep the prior production commit as the rollback anchor; no automatic downgrade or browser-data clearing. Personal external backup verification remains unconfirmed; advise exporting before opening/updating the production app. Actual Pages publication and saved-history acceptance remain open until verified.
+
+Outstanding maintenance: WebKit comparative performance and real iPhone Safari/PWA/audio/offline checks; versioned archive/replacement of passport-related active entry 409 and other editorial refinements, full grammar explanations and distractor semantics. New plans can contain modes unsupported by V3.0.0, so old-version reader compatibility is not guaranteed. Preserve a verified external backup and prefer forward recovery.

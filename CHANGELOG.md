@@ -3,11 +3,18 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.1-rc.1] — Release candidate (pending exact CI and acceptance)
+## [3.0.1] — Approved final release build (publication pending)
+
+- Mistake Center with period and latest-answer filters, recent captured answer details, and targeted practice of the selected word and exercise mode.
+- Independent practice evidence for all seven exercise modes; daily plans prioritize repeated recorded mistakes and preserve existing assignments.
+- Improved analytics, responsive bilingual interfaces, offline adaptive learning, and validated JSON backup/restore for legacy outcomes and richer records.
+- Final build differs from verified RC 1 only in version metadata, matching release assertion, and documentation. User approved the official release and expressly deferred physical iPhone checks; outstanding WebKit relative-performance and editorial issues remain documented. Exact final CI and Pages publication must be verified before announcing release.
+
+## [3.0.1-rc.1] — Verified release candidate
 
 - Cumulative adaptive learning, Mistake Center, targeted word practice and daily plans, with offline, mobile and backup acceptance tested on Beta 2.
 - Version metadata and release checklist only; no runtime learning, scoring, content or storage changes from verified Beta 2.
-- Production remains V3.0.0 until release approval and exact deployment verification.
+- RC 1 passed run 322 and was deployed on the separate Render preview.
 
 ## [3.0.1-beta.2] — Adaptive interface and backup acceptance (candidate)
 
