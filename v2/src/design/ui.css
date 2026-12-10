@@ -674,3 +674,16 @@
 .modern-layout .lx-word-evidence-row small{display:block}
 .modern-layout .lx-word-evidence-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .modern-layout .lx-word-evidence .quick-action{min-height:44px;width:100%;white-space:normal}
+
+/* Beta 2: adaptive controls use full card width, including long saved input. */
+.modern-layout .app-content .library-page .lx-evidence-card{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:start}
+.modern-layout .library-page .lx-evidence-card>div:first-child{min-width:0;overflow-wrap:anywhere}
+.modern-layout .library-page .lx-evidence-card>.lx-word-evidence{grid-column:1/-1;margin-block:0;border-top:1px solid var(--line)}
+.modern-layout .lx-mistakes-body .lx-view-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modern-layout .lx-mistakes-filter{display:grid;gap:6px;min-width:0;font-size:14px}
+.modern-layout .lx-mistakes-filter select{width:100%;min-width:0;max-width:100%;min-height:44px}
+.modern-layout .lx-mistake-status{width:fit-content;max-width:100%;padding:5px 8px;border-radius:8px;background:var(--danger-bg);color:var(--danger-ink);overflow-wrap:anywhere}
+.modern-layout .lx-mistake-status[data-correct=true]{background:var(--success-bg);color:var(--success-ink)}
+.modern-layout .lx-mistake-detail{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.modern-layout .lx-mistake-detail summary{min-height:44px;line-height:1.5;align-content:center;cursor:pointer}
+.modern-layout .lx-mistake-detail p,.modern-layout .lx-mistake-detail bdi{overflow-wrap:anywhere;word-break:break-word}

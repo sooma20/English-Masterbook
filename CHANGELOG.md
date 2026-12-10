@@ -3,6 +3,13 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-beta.2] — Adaptive interface and backup acceptance (candidate)
+
+- Filter Mistake Center by latest incorrect answer, preserve full-period totals and separate empty states from no recorded history.
+- Give word evidence full card width, wrap long captured text, improve touch targets and keep model answer direction independent of interface language.
+- Show the exact assigned word on the home plan and clarify backup sensitivity.
+- Add compact bilingual adaptive-view tests and actual backup UI restoration of rich records and targeted daily plans.
+
 ## [3.0.1-beta.1] — Stability and offline adaptive learning (candidate)
 
 - Aggregate exercise outcomes, per-mode counts, reward-day activity and daily XP keys in one pass. Keep the released calculations as a regression oracle with mixed histories and reward zones.
