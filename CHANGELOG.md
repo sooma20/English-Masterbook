@@ -3,14 +3,78 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.0] — Final release build (prepared; publication pending)
+## [3.0.1] — Approved final release build (publication pending)
+
+- Mistake Center with period and latest-answer filters, recent captured answer details, and targeted practice of the selected word and exercise mode.
+- Independent practice evidence for all seven exercise modes; daily plans prioritize repeated recorded mistakes and preserve existing assignments.
+- Improved analytics, responsive bilingual interfaces, offline adaptive learning, and validated JSON backup/restore for legacy outcomes and richer records.
+- Final build differs from verified RC 1 only in version metadata, matching release assertion, and documentation. User approved the official release and expressly deferred physical iPhone checks; outstanding WebKit relative-performance and editorial issues remain documented. Exact final CI and Pages publication must be verified before announcing release.
+
+## [3.0.1-rc.1] — Verified release candidate
+
+- Cumulative adaptive learning, Mistake Center, targeted word practice and daily plans, with offline, mobile and backup acceptance tested on Beta 2.
+- Version metadata and release checklist only; no runtime learning, scoring, content or storage changes from verified Beta 2.
+- RC 1 passed run 322 and was deployed on the separate Render preview.
+
+## [3.0.1-beta.2] — Adaptive interface and backup acceptance (candidate)
+
+- Filter Mistake Center by latest incorrect answer, preserve full-period totals and separate empty states from no recorded history.
+- Give word evidence full card width, wrap long captured text, improve touch targets and keep model answer direction independent of interface language.
+- Show the exact assigned word on the home plan and clarify backup sensitivity.
+- Add compact bilingual adaptive-view tests and actual backup UI restoration of rich records and targeted daily plans.
+
+## [3.0.1-beta.1] — Stability and offline adaptive learning (candidate)
+
+- Aggregate exercise outcomes, per-mode counts, reward-day activity and daily XP keys in one pass. Keep the released calculations as a regression oracle with mixed histories and reward zones.
+- Extend the production offline acceptance journey to capture a targeted mistake, reopen its details from the lazy Mistake Center, retry the exact word and inspect the resulting practice evidence with the isolated origin stopped.
+- Performance improvement is a hypothesis pending measured CI; mandatory thresholds remain unchanged.
+
+## [3.0.1-alpha.6] — Adaptive daily practice (candidate)
+
+- New daily plans prioritize a repeated unresolved word/mode error from the previous seven days, when compatible with the current skill priority. Due review remains first; no saved day is rewritten.
+- Targeted assignments open the exact active entry and mode from the home and plan screens. Completion requires a correct recorded attempt in the assigned entry, lesson and mode.
+- All seven practice modes are accepted for new plans. Earlier plans remain readable; older builds may reject plans containing newly supported modes. Keep a verified backup and prefer forward recovery.
+- No changes to FSRS, XP or historical results.
+
+## [3.0.1-alpha.5] — Targeted word practice (candidate)
+
+- Launch a five-question targeted session directly from Mistake Center or a word's practice evidence. Generate new questions for the selected entry and mode, rather than the full lesson.
+- Preserve the target in the validated route across reload; invalid targets fail safely instead of silently expanding practice. Keep lesson attribution for every submitted answer.
+- Keep ordinary practice and saved scoring intact. Targeted sessions can repeat the same entry; this is not exact historical replay or proof of durable mastery.
+
+## [3.0.1-alpha.4] — Per-word practice evidence (candidate)
+
+- Expandable practice evidence on active library cards, with separate outcomes for all seven exercise modes over the most recent 30 days.
+- No percentage for fewer than three observations; untested and limited samples are distinct. Display observed accuracy rather than an unsupported mastery or CEFR score.
+- Recommend related lesson practice for a mode with a recorded error; this is not exact single-word replay yet.
+- Index recent attempts once for the library. Preserve FSRS, historical IDs, results and storage.
+
+## [3.0.1-alpha.3] — Detailed local mistake records (candidate)
+
+- Save prompt, submitted answer and model answer for new incorrect exercises (audio text when relevant). Keep only the latest 100 captured details; retain all original result records.
+- Show last captured details separately from the latest result; never infer unavailable historical answers.
+- Validate optional versioned detail fields through existing transactional save and JSON backup paths. No external transmission or new storage key.
+
+## [3.0.1-alpha.2] — Mistake Center foundation (candidate)
+
+- Expandable, lazy-loaded read-only mistake summary on global Smart Review; seven- and thirty-day periods, recorded failure counts and most recent result.
+- Link word/mode groups to related lesson practice; do not claim exact historical question replay or mastery.
+- Keep FSRS queues and persisted schemas unchanged; tests for future timestamps, window filtering, missing evidence and navigation.
+
+## [3.0.1-alpha.1] — Quality & adaptive foundation (candidate)
+
+- Prioritize unseen vocabulary within a daily plan's selected lesson; preserve previous daily assignments and review scheduling.
+- Collect grammar and conversation skill evidence from the stored question edition, without inventing timestamps.
+- Document the verified V3.0.0 deployment and the phased development roadmap; leave released assessment and example text intact.
+
+## [3.0.0] — Released (2026-12-08 Saudi time)
 
 - Redesigned learning-first home, organized learning hub, focused lessons and finite practice sessions.
 - Dedicated listening, writing, speaking, grammar and reading studios; separate plan, progress and library views.
 - Clear selected-answer feedback, independent English LTR and Arabic RTL content direction, and responsive touch controls.
 - Preserved 594 vocabulary entries, 99 lessons, FSRS scheduling and historical assessment records; clarified two assistant distractors in the versioned V4 question bank.
 - Offline app and voice-pack readiness presented separately; local microphone practice remains temporary.
-- User approved RC3 as the release basis. Exact final build CI, remaining physical-device acceptance and production publication are pending.
+- User approved the release. Final CI and production deployment passed (run 312); physical-device acceptance and remaining editorial review are deferred.
 
 ## [3.0.0-rc.3] — Verified assessment clarity preview (2026-12-07; production approval pending)
 

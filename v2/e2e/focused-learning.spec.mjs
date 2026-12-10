@@ -204,3 +204,61 @@ test('English learning content stays LTR and left aligned in the Arabic interfac
  await page.goto('/#/placement');await page.getByRole('button',{name:'ابدأ الاختبار',exact:true}).click();await check(page.locator('.placement-question .option').first(),'ltr','left');
  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
 });
+
+test('mistake center shows recorded failures, filters periods and opens related lesson practice',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'){const n=Date.now();localStorage.setItem('em-exercises-v1',JSON.stringify([{id:0,mode:'translation',at:n-10000,correct:false,lessonId:'verbs-0-1',version:3},{id:0,mode:'translation',at:n-5000,correct:false,lessonId:'verbs-0-1',version:3},{id:1,mode:'choice',at:n-10*86400000,correct:false,lessonId:'verbs-0-1',version:3},{id:2,mode:'choice',at:n+86400000,correct:false,lessonId:'verbs-0-1',version:3}]));}});
+ await page.goto('/#/review');await page.getByRole('button',{name:/Mistake center/}).click();
+ const panel=page.locator('.lx-mistakes-body');await expect(panel).toBeVisible();await expect(panel.locator('.lx-mistakes-row')).toHaveCount(1);await expect(panel.locator('.lx-mistakes-row strong')).toHaveText('Check');
+ await expect(panel.getByText('2 incorrect / 2 attempts',{exact:true})).toBeVisible();await panel.getByRole('button',{name:'30 days',exact:true}).click();await expect(panel.locator('.lx-mistakes-row')).toHaveCount(2);
+ await panel.getByRole('button',{name:'Targeted practice',exact:true}).first().click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation/);await expect(page.locator('.exercise-card')).toBeVisible();
+});
+
+test('new incorrect answers retain bounded local details after reload and show them in Mistake Center',async({page})=>{
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation');
+ await page.getByRole('textbox',{name:'Answer in English'}).fill('xyz incorrect answer');await page.getByRole('button',{name:'Check',exact:true}).click();await expect(page.locator('.incorrect-result')).toBeVisible();
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('em-exercises-v1')).at(-1));
+ expect(saved.correct).toBe(false);expect(saved.detail.input).toBe('xyz incorrect answer');expect(saved.detail.model).toBeTruthy();
+ await page.reload();await page.goto('/#/review');await page.getByRole('button',{name:/Mistake center/}).click();
+ const panel=page.locator('.lx-mistakes-body');await panel.getByText('Last captured mistake details',{exact:true}).click();
+ await expect(panel.getByText('xyz incorrect answer',{exact:true})).toBeVisible();await expect(panel.getByText(saved.detail.model,{exact:true}).last()).toBeVisible();
+});
+
+test('library word evidence separates modes, shows limited samples and recommends related practice',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'){const n=Date.now();localStorage.setItem('em-exercises-v1',JSON.stringify([{id:0,mode:'choice',at:n-5000,correct:true,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n-4000,correct:true,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n-3000,correct:false,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n-2000,correct:false,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n+86400000,correct:true,lessonId:'verbs-0-1'}]));}});
+ await page.goto('/#/library');const card=page.locator('.word-card').filter({has:page.getByRole('heading',{name:'Check',exact:true})}).first();
+ await card.getByText('Practice evidence', {exact:true}).click();const body=card.locator('.lx-word-evidence-body');await expect(body).toBeVisible();
+ const translation=body.locator('[data-mode=translation]');await expect(translation).toContainText('1/3');await expect(translation).toContainText('33%');
+ await expect(body.locator('[data-mode=choice]')).toContainText('Limited evidence');await expect(body.locator('[data-mode=listening]')).toContainText('Not tested');
+ await body.getByRole('button',{name:'Targeted practice: Translation',exact:true}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation.*entry=0/);
+});
+
+test('targeted retry stays on exact entry across reload, records actual lesson and returns to review',async({page})=>{
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation&entry=0');
+ await expect(page.getByRole('heading',{name:'Targeted word practice'})).toBeVisible();
+ await expect(page.locator('.lx-session-progress')).toContainText('Question 1/5');
+ await page.reload();await expect(page.getByRole('heading',{name:'Targeted word practice'})).toBeVisible();
+ for(let i=0;i<5;i++){
+  await page.getByRole('textbox',{name:'Answer in English'}).fill('Check');await page.getByRole('button',{name:'Check',exact:true}).click();
+  await expect(page.locator('.exercise-result')).toContainText('Correct');
+  await page.getByRole('button',{name:i===4?'Show results':'Next question',exact:true}).click();
+ }
+ await expect(page.locator('.lx-session-score strong')).toHaveText('100%');
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('em-exercises-v1')).map(({id,mode,lessonId,correct})=>({id,mode,lessonId,correct})));
+ expect(saved).toEqual(Array.from({length:5},()=>({id:0,mode:'translation',lessonId:'verbs-0-1',correct:true})));
+ await page.getByRole('button',{name:'Back to review',exact:true}).click();await expect(page).toHaveURL(/#\/review$/);
+ await page.goto('/#/exercise?lesson=verbs-0-1&mode=translation&entry=6');await expect(page).toHaveURL(/#\/home$/);
+});
+
+test('daily plan opens the assigned targeted word and exact mode',async({page})=>{
+ await page.addInitScript(()=>{if(location.protocol==='http:'&&!localStorage.getItem('em-learning-plan-v1')){
+  const n=Date.now(),d=new Date(n);d.setHours(0,0,0,0);const from=d.getTime(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');d.setDate(d.getDate()+1);
+  const preferences={minutes:10,days:7,focus:'balanced',level:'A1'};
+  localStorage.setItem('em-learning-plan-v1',JSON.stringify({enabled:true,preferences,days:[{day,from,until:d.getTime(),preferences,level:'A1',weak:null,tasks:[{kind:'practice',id:'verbs-0-1',target:1,minutes:10,ids:[0],mode:'translation'}]}]}));
+ }});
+ await page.goto('/#/learning-plan');const task=page.locator('.lp-task').filter({hasText:'Answer one targeted word exercise correctly'});
+ await expect(task).toBeVisible();await expect(task.getByText('Check',{exact:true})).toBeVisible();
+ await task.getByRole('button',{name:'Open task'}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation.*entry=0/);
+ await expect(page.getByRole('heading',{name:'Targeted word practice'})).toBeVisible();
+ await page.getByRole('textbox',{name:'Answer in English'}).fill('Check');await page.getByRole('button',{name:'Check',exact:true}).click();
+ await page.goto('/#/learning-plan');await expect(page.locator('.lp-task.lp-done')).toHaveCount(1);
+});

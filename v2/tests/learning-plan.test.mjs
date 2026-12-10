@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {emptyLearningPlan,validLearningPlan,validPreferences,createDailyPlan,ensureDay,dailyProgress,taskProgress,weeklyReport,nextWeek,taskRoute,profile,learningPlanKey} from '../src/learning-plan/engine.ts';
 import {emptyPlacement,changePlacement,nextQuestion} from '../src/placement/engine.ts';
-import {grammarById} from '../src/grammar/content.ts';
+import {grammarById,grammarQuestions} from '../src/grammar/content.ts';
+import {units} from '../src/curriculum/catalog.ts';
+import {moduleSkillEvidence} from '../src/integration/evidence.ts';
 import {changeGrammar,validGrammar} from '../src/grammar/progress.ts';
 import {conversationById} from '../src/conversations/content.ts';
 import {changeConversation,questionsFor,validConversations} from '../src/conversations/progress.ts';
@@ -22,3 +24,48 @@ test('grammar and conversation completion timestamps persist after retry and old
 test('weekly report counts only generated plans and labels estimated completed activity minutes',()=>{const e=empty(),s=ensureDay({...emptyLearningPlan(),enabled:true},e,now,true),d=s.days[0],v=d.tasks.find(t=>t.kind==='vocabulary');e.study=v.ids.map(id=>({id,at:now}));const report=weeklyReport(s,e,now);assert.equal(report.days.length,7);assert.equal(report.plannedDays,1);assert.equal(report.done,1);assert.equal(report.minutes,v.minutes);assert.equal(report.planned,d.tasks.length);});
 test('all daily task recommendations open actual valid routes',()=>{const e=empty();e.due=[0,1,2];for(const level of ['A1','A2','B1','B2','C1'])for(const focus of ['balanced','daily','work']){const d=createDailyPlan({...prefs(),level,focus},e,now);for(const task of d.tasks){const x=taskRoute(task),r=normalizeRoute(x.tab,x.scope,x.id);assert.equal(r.tab,x.tab);assert.equal(r.lessonId,x.id);assert.deepEqual(parseRoute(routeHash(r)),r);}}assert.equal(activeNav('learning-plan'),'learning-plan');assert.equal(parseRoute('#/learning-plan').tab,'learning-plan');});
 test('validated learning plans round-trip through backups and malformed plans cannot overwrite data',()=>{const p=ensureDay({...emptyLearningPlan(),enabled:true},empty(),now,true),a=store({[learningPlanKey]:JSON.stringify(p),'em-grammar-v1':'{}','em-conversations-v1':'{}','masterbook-known':'{"0":true}'}),b=store({other:'keep'});restoreBackup(b,exportBackup(a));assert.deepEqual(JSON.parse(b.getItem(learningPlanKey)),p);assert.equal(b.getItem('other'),'keep');const old={format:'english-masterbook',schema:1,createdAt:new Date(now).toISOString(),data:{'em-language':'ar'}};assert.doesNotThrow(()=>parseBackup(old));const broken=JSON.parse(JSON.stringify(p));broken.days[0].tasks[0].id='unknown';assert.equal(validLearningPlan(broken),false);assert.throws(()=>restoreBackup(b,{...old,data:{[learningPlanKey]:broken}}));assert.deepEqual(JSON.parse(b.getItem(learningPlanKey)),p);});
+
+test('new daily vocabulary assignments prioritize unseen words within the selected lesson; future evidence is ignored',()=>{
+ const e=empty(),yesterday=new Date(now);yesterday.setDate(yesterday.getDate()-1);
+ const ids=units.flatMap(u=>u.lessons.flatMap(l=>l.entryIds));
+ e.study=ids.filter(id=>id!==4&&id!==5).map(id=>({id,at:yesterday.getTime()}));
+ e.study.push({id:5,at:now+60000});
+ e.reviews=[{id:4,at:yesterday.getTime(),grade:3}];
+ const plan=createDailyPlan({...prefs(),level:'A1',minutes:25},e,now),v=plan.tasks.find(t=>t.kind==='vocabulary');
+ assert.equal(v.id,'verbs-0-1');assert.deepEqual(v.ids,[5,0,1,2,3,4]);assert.equal(v.target,6);
+ const state={...emptyLearningPlan(),enabled:true,days:[plan]};e.study.push({id:5,at:now});
+ assert.equal(ensureDay(state,e,now,true),state);
+ assert.ok(validLearningPlan(state));
+});
+test('module evidence uses historical editions and ignores missing or future timestamps',()=>{
+ const old=grammarQuestions('be',1),current=grammarQuestions('present-simple',2),role=questionsFor('coffee','role0',1);
+ const grammar={
+  be:{studied:true,answers:[old[0].answer,(old[1].answer+1)%old[1].options.length,old[2].answer],bank:1,best:2,attempts:1,updatedAt:now+1,answeredAt:[now-1,null,now+1]},
+  'present-simple':{studied:true,answers:[(current[0].answer+1)%current[0].options.length],bank:2,best:0,attempts:0,updatedAt:now,answeredAt:[now]}
+ };
+ const conversations={coffee:{studied:true,updatedAt:now,role0:{answers:[role[0].answer],bank:1,best:0,attempts:0,answeredAt:[now]},role1:{answers:[],best:0,attempts:0},quiz:{answers:[],best:0,attempts:0}}};
+ assert.deepEqual(moduleSkillEvidence(grammar,conversations,now),[
+  {skill:'grammar',correct:true,at:now-1,topicId:'be'},
+  {skill:'grammar',correct:false,at:now,topicId:'present-simple'},
+  {skill:'communication',correct:true,at:now}
+ ]);
+ const before=JSON.stringify({grammar,conversations});moduleSkillEvidence(grammar,conversations,now);assert.equal(JSON.stringify({grammar,conversations}),before);
+});
+
+test('new daily plans target repeated unresolved errors and retain exact saved scope',()=>{
+ const e=empty(),p={...prefs(),level:'A1',minutes:25};
+ const a={id:0,mode:'translation',at:now-1000,correct:false,lessonId:'verbs-0-1'};
+ e.attempts=[a,{...a,at:now-500},{...a,id:1,at:now+100}];
+ const plan=createDailyPlan(p,e,now),task=plan.tasks.find(t=>t.kind==='practice');
+ assert.equal(task.id,'verbs-0-1');assert.deepEqual(task.ids,[0]);assert.equal(task.mode,'translation');
+ const route=taskRoute(task,plan.day);assert.equal(route.entryId,0);
+ const normalized=normalizeRoute(route.tab,route.scope,route.id,route.mode,route.reviewDay,route.entryId);
+ assert.equal(normalized.entryId,0);assert.deepEqual(parseRoute(routeHash(normalized)),normalized);
+ const state={...emptyLearningPlan(),enabled:true,preferences:p,days:[plan]};
+ assert.ok(validLearningPlan(state));assert.equal(taskProgress(task,plan,e,now).complete,false);
+ e.attempts.push({...a,id:1,at:now,correct:true});assert.equal(taskProgress(task,plan,e,now).complete,false);
+ e.attempts.push({...a,mode:'choice',at:now,correct:true});assert.equal(taskProgress(task,plan,e,now).complete,false);
+ e.attempts.push({...a,at:now,correct:true});assert.equal(taskProgress(task,plan,e,now).complete,true);
+ assert.equal(ensureDay(state,e,now,true),state);
+ const src=store({[learningPlanKey]:JSON.stringify(state)}),dst=store();restoreBackup(dst,exportBackup(src));assert.deepEqual(JSON.parse(dst.getItem(learningPlanKey)),state);
+});

@@ -1,6 +1,6 @@
 # English Masterbook 3.0.0 — release acceptance
 
-Status: **User approval received; V3.0.0 final build prepared, not published. Exact final CI and outstanding manual acceptance pending.**
+Status: **V3.0.0 released to production on 2026-12-08 Saudi time. Outstanding manual acceptance is deferred, not certified passed.**
 Candidate branch: feature/learning-experience-v3, PR #22.
 Production remains the separately deployed main branch until explicit approval.
 Preview: https://english-masterbook-v3-preview.onrender.com/
@@ -79,3 +79,6 @@ User confirmed the RC2 direction problem was fixed. Follow-up review of placemen
 
 ## Final version preparation
 User replied اعتمد after the RC3 acceptance summary. Version metadata and matching release assertion are now 3.0.0; release notes and documentation are updated. The application logic, question banks, storage schemas and content are unchanged from RC3. The user confirmed answer selection and English direction earlier; this does not establish physical iPhone audio, airplane-mode reopening, backup/restore or remaining editorial acceptance. No production merge or tag has been made. Final CI and remaining release gates must be satisfied before publication. Do not infer a waiver of outstanding checks from approval alone.
+
+## Production verification
+PR #22 merged exact candidate 6943ef0145e31308b7fd6da2e533b57ce316c17b into main at 69d63b6db9fa9b11abcdef37d1eadf9257db629a. [Run 312](https://github.com/sooma20/English-Masterbook/actions/runs/47923312250) completed successfully: 235 unit/regression tests, 150 browser tests, zero reported npm vulnerabilities; Pages deploy success at 2026-12-07 21:47:05 UTC. Source version 3.0.0 confirmed at merge commit. User reported publication completed. Physical iPhone, personal backup and remaining editorial verification remain deferred. Future maintenance uses a separate branch; preserve all IDs, assessment editions and storage schema.

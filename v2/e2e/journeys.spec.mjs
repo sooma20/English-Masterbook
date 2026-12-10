@@ -80,7 +80,10 @@ test('production offline cold lazy routes, persisted data and local text safety'
   await open(page,'learning-plan','My learning plan',base);await page.getByRole('group',{name:'Plan view'}).getByRole('button',{name:'Schedule',exact:true}).click();await expect(page.locator('.lp-schedule')).toHaveCount(7);
   await open(page,'review?lesson=verbs-0-1','Smart review',base);await button(page,'Reveal meaning').click();await button(page,'Good').click();await expect(page.getByTestId('review-session-count')).toHaveText('1');
   await page.reload();await expect(page.locator('#page-title')).toHaveText('Smart review');await expect.poll(async()=> (await data(page,'em-reviews-v1'))?.length).toBe(1);
-  await open(page,'library','Library',base);await page.getByLabel('Sort vocabulary').selectOption('az');await expect(page.locator('.word-card')).toHaveCount(30);
+  await open(page,'exercise?lesson=verbs-0-1&mode=translation&entry=0','Interactive exercises',base);await expect(page.getByRole('heading',{name:'Targeted word practice'})).toBeVisible();await page.getByRole('textbox',{name:'Answer in English'}).fill('xyz offline mistake');await button(page,'Check').click();await expect(page.locator('.incorrect-result')).toBeVisible();
+  await expect.poll(async()=> (await data(page,'em-exercises-v1'))?.at(-1)?.detail?.input).toBe('xyz offline mistake');
+  await open(page,'review','Smart review',base);await page.getByRole('button',{name:/Mistake center/}).click();const mistakes=page.locator('.lx-mistakes-body');await mistakes.getByText('Last captured mistake details',{exact:true}).click();await expect(mistakes.getByText('xyz offline mistake',{exact:true})).toBeVisible();await mistakes.getByRole('button',{name:'Targeted practice',exact:true}).click();await expect(page).toHaveURL(/exercise.*lesson=verbs-0-1.*mode=translation.*entry=0/);await page.getByRole('textbox',{name:'Answer in English'}).fill('Check');await button(page,'Check').click();await expect(page.locator('.exercise-result')).toContainText('Correct');
+  await open(page,'library','Library',base);const evidence=page.locator('.word-card').filter({has:page.getByRole('heading',{name:'Check',exact:true})});await evidence.getByText('Practice evidence',{exact:true}).click();await expect(evidence.locator('[data-mode=translation]')).toContainText('1/2');await page.getByLabel('Sort vocabulary').selectOption('az');await expect(page.locator('.word-card')).toHaveCount(30);
   await open(page,'progress','Progress',base);await expect(page.locator('.progress-primary .metrics')).toBeVisible();expect(external).toEqual([]);
  }finally{if(browserName==='chromium')await context.setOffline(false);await server.stop();}
 });
@@ -115,4 +118,18 @@ test('grammar learning and activity roll back together after injected storage fa
  await button(page,'Studied — start practice').click();
  await expect.poll(async()=> (await data(page,'em-grammar-v1'))?.be?.studied).toBe(true);
  await expect.poll(async()=> (await data(page,'em-learning-activity-v1'))?.events?.some(e=>e.kind==='grammar'&&e.id==='be')).toBe(true);
+});
+
+test('backup UI restores rich mistake details and adaptive plan without dropping legacy outcomes',async({page})=>{
+ await open(page,'backup','Data protection');await writer(page);
+ const n=Date.now(),d=new Date(n);d.setHours(0,0,0,0);const from=d.getTime(),day=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');d.setDate(d.getDate()+1);
+ const preferences={minutes:10,days:7,focus:'balanced',level:'A1'};
+ const plan={enabled:true,preferences,days:[{day,from,until:d.getTime(),preferences,level:'A1',weak:null,tasks:[{kind:'practice',id:'verbs-0-1',target:1,minutes:10,ids:[0],mode:'translation'}]}]};
+ const attempts=[{id:1,mode:'choice',at:n-1000,correct:true,lessonId:'verbs-0-1'},{id:0,mode:'translation',at:n-500,correct:false,lessonId:'verbs-0-1',version:3,detail:{schema:1,prompt:'يفحص',input:'wrong imported answer',model:'Check'}}];
+ const backup={format:'english-masterbook',schema:1,createdAt:new Date(n).toISOString(),data:{'em-language':'en','em-exercises-v1':attempts,'em-learning-plan-v1':plan}};
+ await page.locator('input[type=file]').setInputFiles({name:'adaptive.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});await expect(page.getByText('Backup preview',{exact:true})).toBeVisible();await page.getByRole('checkbox').check();
+ await Promise.all([page.waitForEvent('load',{timeout:20000}),button(page,'Confirm restore').click()]);await writer(page);
+ await expect.poll(()=>data(page,'em-exercises-v1')).toEqual(attempts);await expect.poll(()=>data(page,'em-learning-plan-v1')).toEqual(plan);
+ await open(page,'home','Learn English the smart, engaging way');await expect(page.locator('.lx-task-list')).toContainText('Targeted word practice');await expect(page.locator('.lx-task-list')).toContainText('Check');
+ await open(page,'review','Smart review');await page.getByRole('button',{name:/Mistake center/}).click();await page.getByText('Last captured mistake details',{exact:true}).click();await expect(page.getByText('wrong imported answer',{exact:true})).toBeVisible();
 });

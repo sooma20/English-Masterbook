@@ -1,14 +1,15 @@
 import {MAX_STORED_TIME} from '../calendar.ts';
 import {units,levels,type CEFR} from '../curriculum/catalog.ts';
 import {dayKey,lessonStats,type StudyEvent} from '../curriculum/progress.ts';
-import type {Attempt} from '../exercises/engine.ts';
+import {modes,type Attempt,type Mode} from '../exercises/engine.ts';
+import {dailyPracticeTarget} from '../adaptive/daily-target.ts';
 import type {ReviewEvent} from '../review.ts';
 import {grammarTopics,grammarById} from '../grammar/content.ts';
 import {grammarStats,type GrammarProgress} from '../grammar/progress.ts';
 import {conversations,conversationById} from '../conversations/content.ts';
 import {conversationStats,questionsFor,type ConversationProgress} from '../conversations/progress.ts';
 import {placementResult,type PlacementState} from '../placement/engine.ts';
-import {readingCorrect,type ReadingAttempt,type SkillEvidence} from '../integration/evidence.ts';
+import {readingCorrect,moduleSkillEvidence,type ReadingAttempt,type SkillEvidence} from '../integration/evidence.ts';
 import {skills,type Skill} from '../placement/content.ts';
 export const learningPlanKey='em-learning-plan-v1';
 export const durations=[10,15,20,25,30,45] as const;
@@ -16,7 +17,7 @@ export const frequencies=[3,5,7] as const;
 export const focuses=['balanced','daily','work'] as const;
 export type Preferences={minutes:number;days:number;focus:typeof focuses[number];level:CEFR|'auto'};
 export type Kind='review'|'vocabulary'|'grammar'|'conversation'|'practice'|'reading';
-export type Task={kind:Kind;id:string;target:number;minutes:number;ids:number[];mode?:'listening'|'situation'|'blank'|'choice'};
+export type Task={kind:Kind;id:string;target:number;minutes:number;ids:number[];mode?:Mode};
 export type DailyPlan={day:string;from:number;until:number;preferences:Preferences;level:CEFR;weak:Skill|null;tasks:Task[]};
 export type LearningPlanState={preferences:Preferences;enabled:boolean;days:DailyPlan[]};
 export type Evidence={study:StudyEvent[];reviews:ReviewEvent[];attempts:Attempt[];grammar:GrammarProgress;conversations:ConversationProgress;placement:PlacementState;due:number[];skillPractice?:SkillEvidence[];reading?:ReadingAttempt[]};
@@ -33,7 +34,7 @@ export function validPreferences(x:unknown):x is Preferences{
 function validDay(x:unknown):x is string{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x;}
 function validTask(x:unknown):x is Task{
  if(!object(x)||typeof x.id!=='string'||!int(x.minutes,5,45)||!int(x.target,1,20)||!Array.isArray(x.ids)||!x.ids.every(id=>active.has(id))||new Set(x.ids).size!==x.ids.length)return false;
- if(x.mode!==undefined&&(x.kind!=='practice'||!['listening','situation','blank','choice'].some(m=>m===x.mode)))return false;
+ if(x.mode!==undefined&&(x.kind!=='practice'||!modes.some(m=>m===x.mode)))return false;
  if(x.kind==='review')return x.id==='review'&&x.ids.length===x.target;
  if(x.kind==='reading')return conversationById.has(x.id)&&x.target===1&&!x.ids.length;
  if(x.kind==='grammar')return grammarById.has(x.id)&&x.target===1&&!x.ids.length;
@@ -55,7 +56,7 @@ export function profile(p:Preferences,e:Evidence,now:number):{level:CEFR;weak:Sk
  const base=p.level==='auto'?(result?.level??'A1'):p.level;
  const estimates=result?.rows.filter(r=>r.level!==null).slice().sort((a,b)=>levels.indexOf(a.level!)-levels.indexOf(b.level!)||(a.accuracy??0)-(b.accuracy??0))??[];
  const recent=e.attempts.filter(a=>a.at<=now&&a.at>=now-7*86400000);
- const currentModuleEvidence:SkillEvidence[]=[...Object.entries(e.grammar).flatMap(([id,g])=>g.answers.flatMap((choice,i)=>{const at=g.answeredAt?.[i];return at==null?[]:[{skill:'grammar' as const,correct:choice===grammarById.get(id)?.questions[i]?.answer,at}];})),...Object.entries(e.conversations).flatMap(([id,c])=>(['role0','role1','quiz'] as const).flatMap(mode=>c[mode].answers.flatMap((choice,i)=>{const at=c[mode].answeredAt?.[i];return at==null?[]:[{skill:mode==='quiz'?'reading' as const:'communication' as const,correct:choice===questionsFor(id,mode)[i]?.answer,at}];})))];
+ const currentModuleEvidence=moduleSkillEvidence(e.grammar,e.conversations,now);
  const practice=[...(e.skillPractice??[]),...currentModuleEvidence].filter(a=>a.at<=now&&a.at>=now-7*86400000);
  const modeSkill=(m:Attempt['mode']):Skill=>m==='listening'||m==='dictation'?'listening':m==='choice'||m==='translation'?'vocabulary':m==='situation'?'communication':'grammar';
  const buckets=skills.map(skill=>({skill,rows:[...recent.filter(a=>modeSkill(a.mode)===skill),...practice.filter(a=>a.skill===skill)]}));
@@ -70,7 +71,11 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  const pool=lessons.slice().sort((a,b)=>distance(a.unit.level,pr.skillLevel('vocabulary'))-distance(b.unit.level,pr.skillLevel('vocabulary'))||Number(desired.includes(b.unit.category))-Number(desired.includes(a.unit.category))||a.lesson.entryIds.filter(id=>studied.has(id)).length/a.lesson.entryIds.length-b.lesson.entryIds.filter(id=>studied.has(id)).length/b.lesson.entryIds.length);
  const incomplete=pool.filter(x=>!lessonStats(x.lesson.entryIds,studied,new Set(),validAttempts).complete);
  const v=incomplete.find(x=>x.lesson.entryIds.some(id=>!todayStudy.has(id)))??pool.find(x=>x.lesson.entryIds.some(id=>!todayStudy.has(id)))??pool[0];
- const words=v.lesson.entryIds.filter(id=>!todayStudy.has(id));const targetWords=(words.length?words:v.lesson.entryIds).slice(0,p.minutes>=25?6:3);
+ // Keep the selected lesson and time budget; prefer genuinely unseen entries
+ // before restudy candidates, without rewriting any previously assigned day.
+ const words=v.lesson.entryIds.filter(id=>!todayStudy.has(id));
+ const eligible=words.length?words:v.lesson.entryIds;
+ const targetWords=[...eligible.filter(id=>!studied.has(id)),...eligible.filter(id=>studied.has(id))].slice(0,p.minutes>=25?6:3);
  const reviewIds=[...new Set(e.due)].filter(id=>active.has(id)&&!todayReview.has(id)).slice(0,Math.min(10,Math.max(2,Math.floor(p.minutes/3))));
  const grammarDone=new Set(grammarStats(e.grammar).rows.filter(r=>r.complete).map(r=>r.id)),convDone=new Set(conversationStats(e.conversations).rows.filter(r=>r.complete).map(r=>r.id));
  const g=grammarTopics.filter(x=>!grammarDone.has(x.id)).sort((a,b)=>distance(a.level,pr.skillLevel('grammar'))-distance(b.level,pr.skillLevel('grammar')))[0];
@@ -84,7 +89,10 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  if(reviewIds.length)candidates.unshift(task('review','review',reviewIds.length,reviewIds));
  if(g)candidates.push(task('grammar',g.id,1));
  if(c)candidates.push(task('conversation',c.id,1));
- const exercise=task('practice',practice.lesson.id,1,practice.lesson.entryIds);exercise.mode=pr.weak==='listening'?'listening':pr.weak==='communication'?'situation':pr.weak==='grammar'?'blank':'choice';candidates.push(pr.weak==='reading'?task('reading',reading.id,1):exercise);
+ const target=pr.weak==='reading'?null:dailyPracticeTarget(e.attempts,now,w.from,pr.weak,pr.skillLevel(practiceSkill));
+ const exercise=task('practice',target?.lesson??practice.lesson.id,1,target?[target.id]:practice.lesson.entryIds);
+ exercise.mode=target?.mode??(pr.weak==='listening'?'listening':pr.weak==='communication'?'situation':pr.weak==='grammar'?'blank':'choice');
+ candidates.push(pr.weak==='reading'?task('reading',reading.id,1):exercise);
  const priorities:Record<Kind,number>={review:0,vocabulary:3,grammar:4,conversation:5,practice:6,reading:6};
  // Rotate secondary activities when the time budget cannot fit all of them.
  const rotation=Math.floor(Date.parse(w.day+'T00:00:00Z')/86400000)%4;
@@ -95,6 +103,7 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  if(pr.weak==='communication')priorities.conversation=1;
  if(pr.weak==='vocabulary')priorities.vocabulary=1;
  if(pr.weak==='reading')priorities.reading=1;
+ if(target)priorities.practice=Math.min(priorities.practice,2);
  const tasks=candidates.sort((a,b)=>priorities[a.kind]-priorities[b.kind]).slice(0,Math.min(5,Math.floor(p.minutes/5)));
  const base=Math.floor(p.minutes/tasks.length/5)*5;tasks.forEach(t=>t.minutes=base);tasks[0].minutes+=p.minutes-base*tasks.length;
  return {...w,preferences:{...p},level:pr.level,weak:pr.weak,tasks};
@@ -124,10 +133,10 @@ export function weeklyReport(s:LearningPlanState,e:Evidence,now:number){
  return {days,...totals};
 }
 export function nextWeek(p:Preferences,now:number){return Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);return {day:dayKey(d),scheduled:scheduled(d,p),minutes:scheduled(d,p)?p.minutes:0};});}
-export function taskRoute(t:Task,day?:string):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading';scope:string;id:string;ar:string;en:string;mode?:Task['mode'];reviewDay?:string}{
+export function taskRoute(t:Task,day?:string):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading';scope:string;id:string;ar:string;en:string;mode?:Task['mode'];reviewDay?:string;entryId?:number}{
  if(t.kind==='review')return {tab:'review',scope:'',id:'',ar:'المراجعة الذكية',en:'Smart review',...(day?{reviewDay:day}:{})};
  if(t.kind==='grammar'){const g=grammarById.get(t.id)!;return {tab:'grammar',scope:'',id:t.id,ar:g.ar,en:g.en};}
  if(t.kind==='reading'){const c=conversationById.get(t.id)!;return {tab:'reading',scope:'',id:t.id,ar:c.ar,en:c.en};}
  if(t.kind==='conversation'){const c=conversationById.get(t.id)!;return {tab:'conversations',scope:'',id:t.id,ar:c.ar,en:c.en};}
- const l=lessonById.get(t.id)!;return {tab:t.kind==='practice'?'exercise':'lesson',scope:l.unit.category,id:t.id,ar:l.unit.ar,en:l.unit.en,...(t.kind==='practice'&&t.mode?{mode:t.mode}:{})};
+ const l=lessonById.get(t.id)!;return {tab:t.kind==='practice'?'exercise':'lesson',scope:l.unit.category,id:t.id,ar:l.unit.ar,en:l.unit.en,...(t.kind==='practice'&&t.mode?{mode:t.mode,...(t.ids.length===1?{entryId:t.ids[0]}:{})}:{})};
 }

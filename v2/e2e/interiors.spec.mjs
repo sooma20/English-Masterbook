@@ -57,3 +57,24 @@ test('new learning views fit compact portrait and landscape in both languages',a
   }
  }
 });
+
+test('adaptive cards and captured details stay within compact bilingual layouts',async({page})=>{
+ test.setTimeout(120000);
+ await page.addInitScript(()=>{if(location.protocol==='http:'&&!localStorage.getItem('em-exercises-v1')){const n=Date.now();localStorage.setItem('em-exercises-v1',JSON.stringify([{id:0,mode:'translation',at:n-5000,correct:false,lessonId:'verbs-0-1',detail:{schema:1,prompt:'يفحص',input:'x'.repeat(500),model:'Check'}},{id:1,mode:'choice',at:n-4000,correct:false,lessonId:'verbs-0-1'},{id:1,mode:'choice',at:n-3000,correct:true,lessonId:'verbs-0-1'}]));if(!localStorage.getItem('em-language'))localStorage.setItem('em-language',JSON.stringify('en'));}});
+ await page.goto('/#/home');
+ for(const language of ['en','ar']){
+  await page.evaluate(lang=>{localStorage.setItem('em-language',JSON.stringify(lang));localStorage.setItem('em-theme-v1',JSON.stringify(lang==='ar'?'dark':'light'));},language);await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('dir',language==='ar'?'rtl':'ltr');
+  for(const viewport of [{width:320,height:640},{width:390,height:844},{width:844,height:390}]){
+   await page.setViewportSize(viewport);await page.goto('/#/review');const toggle=page.locator('.lx-mistakes-toggle');await expect(toggle).toBeVisible();if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
+   const panel=page.locator('.lx-mistakes-body');await expect(panel.locator('.lx-mistakes-row')).toHaveCount(2);
+   await panel.locator('select').selectOption('latest-wrong');await expect(panel.locator('.lx-mistakes-row')).toHaveCount(1);await panel.locator('.lx-mistake-detail summary').click();
+   await expect(panel.locator('.lx-mistake-detail bdi').first()).toHaveText('x'.repeat(500));
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
+   expect(await panel.locator('.lx-mistake-detail summary').evaluate(e=>e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(43.5);
+   await page.goto('/#/library');const card=page.locator('.word-card').filter({has:page.getByRole('heading',{name:'Check',exact:true})}).first();await card.locator('.lx-word-evidence summary').click();
+   await expect(card.locator('.lx-word-evidence-body')).toBeVisible();await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2);
+   expect(await card.locator('.lx-word-evidence summary').evaluate(e=>e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(43.5);
+  }
+ }
+});

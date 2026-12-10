@@ -9,7 +9,27 @@ export const modes=['choice','blank','order','translation','listening','dictatio
 export type Mode=typeof modes[number];
 export const exerciseVersion=3;
 export type Exercise={id:number;mode:Mode;prompt:string;answer:string;options:string[];audio?:string;hint?:string;context?:{ar:string;en:string};blankFocus?:'target'|'context';accepted?:string[];version?:number};
-export type Attempt={id:number;mode:Mode;at:number;correct:boolean;lessonId:string;version?:number};
+export type MistakeDetail={schema:1;prompt:string;input:string;model:string;audio?:string};
+export type Attempt={id:number;mode:Mode;at:number;correct:boolean;lessonId:string;version?:number;detail?:MistakeDetail};
+export const mistakeDetailLimit=100;
+function validMistakeDetail(value:unknown,mode:Mode):value is MistakeDetail{
+ if(!value||typeof value!=='object'||Array.isArray(value))return false;
+ const d=value as Record<string,unknown>,bounded=(s:unknown):s is string=>typeof s==='string'&&s.length<=500,nonempty=(s:unknown):s is string=>bounded(s)&&!!s.trim();
+ const audio=mode==='listening'||mode==='dictation';
+ return Object.keys(d).every(k=>['schema','prompt','input','model','audio'].includes(k))&&d.schema===1&&bounded(d.prompt)&&nonempty(d.input)&&nonempty(d.model)&&(audio?d.prompt===''&&nonempty(d.audio):!!d.prompt.trim()&&d.audio===undefined);
+}
+// Keep the submitted result even if a detail is too large to store. Only failed
+// answers need text; correctness continues to use the existing scorer.
+export function recordedAttempt(q:Exercise,input:string,lessonId:string,at:number):Attempt{
+ const ok=correct(q,input),a:Attempt={id:q.id,mode:q.mode,at,correct:ok,lessonId,version:q.version};
+ if(!ok){const detail:MistakeDetail={schema:1,prompt:q.prompt,input,model:q.answer,...(q.audio===undefined?{}:{audio:q.audio})};if(validMistakeDetail(detail,q.mode))a.detail=detail;}
+ return a;
+}
+export function appendAttempt(history:readonly Attempt[],a:Attempt):Attempt[]{
+ const next=[...history,a];let kept=0;
+ for(let i=next.length-1;i>=0;i--)if(next[i].detail&&++kept>mistakeDetailLimit){const {detail:_,...result}=next[i];next[i]=result;}
+ return next;
+}
 export function normalize(s:string){return s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:،؟]/g,'').trim().replace(/\s+/g,' ');}
 export function correct(q:Pick<Exercise,'answer'|'accepted'|'mode'>|Pick<Exercise,'answer'|'accepted'>,input:string){const mode='mode' in q?q.mode:undefined;const key=mode==='choice'||mode==='listening'?optionKey:mode==='blank'||mode==='dictation'||mode==='order'||mode==='translation'||mode==='situation'?writtenKey:normalize;return [q.answer,...(mode==='dictation'?[]:q.accepted??[])].some(a=>key(a)===key(input));}
 // Explicit equivalent answers only; never remove negation or guess semantic equivalence.
@@ -28,4 +48,4 @@ export function makeExercise(ids:number[],mode:Mode,rng=Math.random):Exercise|un
  if(mode==='situation'){const opts=exampleOptions(e,ex,rng);if(opts.length<2)return;return {...base,prompt:ex.ar,answer:ex.en,options:opts};}
  const blank=makeBlank(e,rng);return blank?{...base,...blank}:undefined;
 }
-export function validAttempts(raw:unknown):Attempt[]{return Array.isArray(raw)?raw.filter((v):v is Attempt=>!!v&&Number.isInteger(v.id)&&hasExamples(v.id)&&modes.includes(v.mode)&&Number.isFinite(v.at)&&v.at>=0&&v.at<=MAX_STORED_TIME&&typeof v.correct==='boolean'&&(v.version===undefined||v.version===1||v.version===2||v.version===3)&&typeof v.lessonId==='string'&&(v.lessonId===''||lessonEntries.get(v.lessonId)?.has(v.id)===true)):[];}
+export function validAttempts(raw:unknown):Attempt[]{return Array.isArray(raw)?raw.filter((v):v is Attempt=>!!v&&Number.isInteger(v.id)&&hasExamples(v.id)&&modes.includes(v.mode)&&Number.isFinite(v.at)&&v.at>=0&&v.at<=MAX_STORED_TIME&&typeof v.correct==='boolean'&&(v.version===undefined||v.version===1||v.version===2||v.version===3)&&typeof v.lessonId==='string'&&(v.lessonId===''||lessonEntries.get(v.lessonId)?.has(v.id)===true)&&(v.detail===undefined||(!v.correct&&validMistakeDetail(v.detail,v.mode)))):[];}

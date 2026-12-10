@@ -653,3 +653,37 @@
 .modern-layout .app-content .lx-answer-text{display:block}
 .modern-layout .app-content .lx-reading-passage p:not([lang=ar]){direction:ltr;text-align:left}
 .modern-layout .app-content .exercise-order[dir=ltr]{direction:ltr;justify-content:flex-start}
+
+/* Mistake Center: lazy, read-only evidence, isolated content direction. */
+.modern-layout .lx-mistakes{min-width:0;overflow-wrap:anywhere}
+.modern-layout .lx-mistakes-toggle{width:100%;text-align:start;min-height:44px}
+.modern-layout .lx-mistakes-toggle span{display:grid;gap:4px;min-width:0}
+.modern-layout .lx-mistakes [hidden]{display:none!important}
+.modern-layout .lx-mistakes-body{display:grid;gap:12px;padding-block:12px}
+.modern-layout .lx-mistakes-row{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.modern-layout .lx-mistakes-row button{min-height:44px;max-width:100%;white-space:normal}
+.modern-layout .lx-mistakes-body .lx-view-switch{margin:0}
+.modern-layout .lx-mistakes-row strong[lang=en]{direction:ltr;text-align:left;unicode-bidi:isolate}
+
+/* Per-word observed evidence, not a mastery certification. */
+.modern-layout .lx-word-evidence{min-width:0;max-width:100%;margin-block:8px;overflow-wrap:anywhere}
+.modern-layout .lx-word-evidence summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;color:var(--brand);font-weight:650}
+.modern-layout .lx-word-evidence-body{display:grid;gap:8px;min-width:0;padding-block:8px}
+.modern-layout .lx-word-evidence-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
+.modern-layout .lx-word-evidence-row>span{min-width:0;overflow-wrap:anywhere}
+.modern-layout .lx-word-evidence-row small{display:block}
+.modern-layout .lx-word-evidence-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.modern-layout .lx-word-evidence .quick-action{min-height:44px;width:100%;white-space:normal}
+
+/* Beta 2: adaptive controls use full card width, including long saved input. */
+.modern-layout .app-content .library-page .lx-evidence-card{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:start}
+.modern-layout .library-page .lx-evidence-card>div:first-child{min-width:0;overflow-wrap:anywhere}
+.modern-layout .library-page .lx-evidence-card>.lx-word-evidence{grid-column:1/-1;margin-block:0;border-top:1px solid var(--line)}
+.modern-layout .lx-mistakes-body .lx-view-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modern-layout .lx-mistakes-filter{display:grid;gap:6px;min-width:0;font-size:14px}
+.modern-layout .lx-mistakes-filter select{width:100%;min-width:0;max-width:100%;min-height:44px}
+.modern-layout .lx-mistake-status{width:fit-content;max-width:100%;padding:5px 8px;border-radius:8px;background:var(--danger-bg);color:var(--danger-ink);overflow-wrap:anywhere}
+.modern-layout .lx-mistake-status[data-correct=true]{background:var(--success-bg);color:var(--success-ink)}
+.modern-layout .lx-mistake-detail{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.modern-layout .lx-mistake-detail summary{min-height:44px;line-height:1.5;align-content:center;cursor:pointer}
+.modern-layout .lx-mistake-detail p,.modern-layout .lx-mistake-detail bdi{overflow-wrap:anywhere;word-break:break-word}
