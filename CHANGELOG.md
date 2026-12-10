@@ -3,6 +3,12 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
+## [3.0.1-rc.1] — Release candidate (pending exact CI and acceptance)
+
+- Cumulative adaptive learning, Mistake Center, targeted word practice and daily plans, with offline, mobile and backup acceptance tested on Beta 2.
+- Version metadata and release checklist only; no runtime learning, scoring, content or storage changes from verified Beta 2.
+- Production remains V3.0.0 until release approval and exact deployment verification.
+
 ## [3.0.1-beta.2] — Adaptive interface and backup acceptance (candidate)
 
 - Filter Mistake Center by latest incorrect answer, preserve full-period totals and separate empty states from no recorded history.
