@@ -101,6 +101,106 @@ export const independentReading:Comprehension[]=[
       "en": "Alternative explanations mean that an association alone is insufficient evidence of causation.",
       "ar": "تعني التفسيرات البديلة أن الارتباط وحده ليس دليلاً كافياً على السببية."
     }
+  },
+  {
+    "id": "v5-read-a1-pet",
+    "level": "A1",
+    "en": "A pet at home",
+    "ar": "حيوان أليف في المنزل",
+    "skill": "reading",
+    "passage": "Lina has a small cat called Coco. Every morning she gives Coco food and fresh water. Coco likes to sleep on the blue chair in the living room. Lina plays with her cat after school.",
+    "translation": "لدى لينا قطة صغيرة اسمها كوكو. تعطيها كل صباح الطعام والماء العذب. تحب كوكو النوم على الكرسي الأزرق في غرفة المعيشة. تلعب لينا مع قطتها بعد المدرسة.",
+    "prompt": "Where does Coco like to sleep?",
+    "options": [
+      "On the bed",
+      "On the blue chair",
+      "Under the table"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Coco likes to sleep on the blue chair.",
+      "ar": "تحب كوكو النوم على الكرسي الأزرق."
+    }
+  },
+  {
+    "id": "v5-read-a2-bicycle",
+    "level": "A2",
+    "en": "A repaired bicycle",
+    "ar": "دراجة تم إصلاحها",
+    "skill": "reading",
+    "passage": "Omar wanted to ride his bicycle to the park, but one tyre was flat. He took it to a repair shop in the morning. The mechanic replaced the damaged inner tube and checked the brakes. By lunchtime the bicycle was ready, so Omar rode to the park in the afternoon.",
+    "translation": "أراد عمر الذهاب إلى الحديقة بدراجته، لكن أحد إطاراتها كان فارغاً من الهواء. أخذها إلى ورشة إصلاح صباحاً. استبدل الميكانيكي الأنبوب الداخلي التالف وفحص المكابح. أصبحت الدراجة جاهزة بحلول وقت الغداء، فذهب عمر بها إلى الحديقة بعد الظهر.",
+    "prompt": "What did the mechanic replace?",
+    "options": [
+      "The brakes",
+      "The seat",
+      "The inner tube"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The mechanic replaced the damaged inner tube.",
+      "ar": "استبدل الميكانيكي الأنبوب الداخلي التالف."
+    }
+  },
+  {
+    "id": "v5-read-b1-neighbours",
+    "level": "B1",
+    "en": "A neighbourhood project",
+    "ar": "مشروع في الحي",
+    "skill": "reading",
+    "passage": "When an empty space near their apartment building became full of rubbish, several neighbours decided to turn it into a small garden. They collected tools, asked the owner for permission and agreed to work on Saturday mornings. Not everyone knew how to grow plants, but experienced gardeners shared their knowledge. Within a few months, the space became somewhere residents could meet and relax.",
+    "translation": "عندما امتلأت مساحة خالية قرب مبنى شققهم بالنفايات، قرر عدد من الجيران تحويلها إلى حديقة صغيرة. جمعوا الأدوات وطلبوا الإذن من المالك واتفقوا على العمل صباح كل سبت. لم يكن الجميع يعرفون كيفية زراعة النباتات، لكن ذوي الخبرة شاركوا معرفتهم. وخلال بضعة أشهر أصبحت المساحة مكاناً يمكن للسكان الالتقاء والاسترخاء فيه.",
+    "prompt": "How did the group deal with different levels of gardening experience?",
+    "options": [
+      "Experienced gardeners shared what they knew",
+      "They employed only professional gardeners",
+      "They cancelled the project"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Experienced residents helped those who were new to gardening.",
+      "ar": "ساعد السكان ذوو الخبرة من كانوا حديثي العهد بالبستنة."
+    }
+  },
+  {
+    "id": "v5-read-b2-repair",
+    "level": "B2",
+    "en": "Repair rather than replace",
+    "ar": "الإصلاح بدلاً من الاستبدال",
+    "skill": "reading",
+    "passage": "A community centre began hosting monthly repair sessions, where volunteers help residents fix household items. Although some repairs require specialist equipment, many common faults can be resolved with basic tools and patience. The organisers stress that the sessions are not intended to replace qualified professionals. Their aim is to encourage people to assess whether an item can be repaired before buying a replacement, while recognising when expert help is necessary.",
+    "translation": "بدأ مركز مجتمعي تنظيم جلسات إصلاح شهرية يساعد فيها المتطوعون السكان على إصلاح الأدوات المنزلية. ورغم أن بعض الإصلاحات تتطلب معدات متخصصة، يمكن معالجة كثير من الأعطال الشائعة باستخدام أدوات بسيطة وقليل من الصبر. ويؤكد المنظمون أن الجلسات لا تهدف إلى الاستعاضة عن المهنيين المؤهلين. بل يسعون إلى تشجيع الناس على تقييم إمكانية إصلاح الشيء قبل شراء بديل له، مع إدراك متى تكون مساعدة المختص ضرورية.",
+    "prompt": "What distinction do the organisers make?",
+    "options": [
+      "All repairs should be performed at home",
+      "Repair sessions encourage assessment but do not replace expert help",
+      "Replacement is always cheaper than repair"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The organisers distinguish accessible repairs from work requiring qualified professionals.",
+      "ar": "يميز المنظمون بين الإصلاحات الممكنة بالأدوات البسيطة والعمل الذي يتطلب مهنيين مؤهلين."
+    }
+  },
+  {
+    "id": "v5-read-c1-archives",
+    "level": "C1",
+    "en": "What archives omit",
+    "ar": "ما تغفله الأرشيفات",
+    "skill": "reading",
+    "passage": "Digital archives have made historical documents available to a much wider audience. Nevertheless, their apparent comprehensiveness can be misleading. Decisions about which records to preserve, digitise and describe influence what researchers are able to discover. Groups that produced fewer written records may remain underrepresented, even if the surviving documents are meticulously catalogued. Researchers should therefore examine not only the contents of an archive but also the processes that shaped its collection, and seek complementary evidence where possible.",
+    "translation": "أتاحت الأرشيفات الرقمية الوثائق التاريخية لجمهور أوسع بكثير. ومع ذلك، قد يكون مظهر شموليتها مضللاً. فالقرارات المتعلقة بالسجلات التي تُحفظ وتُرقمن وتُوصف تؤثر في ما يستطيع الباحثون اكتشافه. وقد تظل الفئات التي أنتجت سجلات مكتوبة أقل ممثلة تمثيلاً ناقصاً، حتى لو فُهرست الوثائق الباقية بعناية فائقة. لذلك ينبغي للباحثين دراسة محتويات الأرشيف والعمليات التي شكلت مجموعته معاً، والبحث عن أدلة تكميلية حيثما أمكن.",
+    "prompt": "What methodological approach does the author advocate?",
+    "options": [
+      "Treating digital archives as complete records",
+      "Rejecting all carefully catalogued documents",
+      "Examining how collections were formed and seeking other evidence"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The author recommends considering selection processes as well as surviving records.",
+      "ar": "يوصي الكاتب بالنظر في عمليات الانتقاء إلى جانب السجلات الباقية."
+    }
   }
 ];
 export const independentListening:Comprehension[]=[
@@ -203,6 +303,106 @@ export const independentListening:Comprehension[]=[
       "en": "The speaker recommends gathering wider evidence through an extended trial.",
       "ar": "يوصي المتحدث بجمع أدلة أوسع من خلال تمديد التجربة."
     }
+  },
+  {
+    "id": "v5-listen-a1-breakfast",
+    "level": "A1",
+    "en": "Breakfast order",
+    "ar": "طلب الإفطار",
+    "skill": "listening",
+    "audio": "I'd like a cheese sandwich and a cup of tea, please. No sugar in the tea.",
+    "translation": "أود شطيرة جبن وكوب شاي من فضلك. دون سكر في الشاي.",
+    "prompt": "What does the customer want to drink?",
+    "options": [
+      "Coffee",
+      "Orange juice",
+      "Tea"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The customer asks for a cup of tea.",
+      "ar": "يطلب الزبون كوباً من الشاي."
+    }
+  },
+  {
+    "id": "v5-listen-a2-swimming",
+    "level": "A2",
+    "en": "Swimming lesson",
+    "ar": "درس سباحة",
+    "skill": "listening",
+    "audio": "Your swimming lesson is on Thursday at half past six. Please bring a towel. You can borrow a swimming cap from reception if you don't have one.",
+    "translation": "درس السباحة الخاص بك يوم الخميس عند السادسة والنصف. يرجى إحضار منشفة. يمكنك استعارة قبعة سباحة من الاستقبال إذا لم تكن لديك واحدة.",
+    "prompt": "What must the learner bring?",
+    "options": [
+      "A towel",
+      "A swimming cap",
+      "A bottle of shampoo"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "The speaker asks the learner to bring a towel.",
+      "ar": "يطلب المتحدث من المتعلم إحضار منشفة."
+    }
+  },
+  {
+    "id": "v5-listen-b1-parcel",
+    "level": "B1",
+    "en": "A delivery update",
+    "ar": "تحديث بشأن شحنة",
+    "skill": "listening",
+    "audio": "Hello, I'm calling about your delivery. We tried to deliver the parcel this morning, but nobody was at home. We can try again tomorrow, or you can collect it from our local office before six today. Please call us back to let us know which option you prefer.",
+    "translation": "مرحباً، أتصل بخصوص توصيل شحنتك. حاولنا تسليم الطرد هذا الصباح، لكن لم يكن أحد في المنزل. يمكننا المحاولة غداً، أو يمكنك استلامه من مكتبنا المحلي قبل السادسة اليوم. يرجى الاتصال بنا لتخبرنا بالخيار الذي تفضله.",
+    "prompt": "What should the recipient do?",
+    "options": [
+      "Pay for a new parcel",
+      "Call back to choose a delivery option",
+      "Wait at the office until tomorrow"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The caller asks the recipient to indicate their preferred option by phone.",
+      "ar": "يطلب المتصل من المستلم تحديد الخيار المفضل عبر الهاتف."
+    }
+  },
+  {
+    "id": "v5-listen-b2-museum",
+    "level": "B2",
+    "en": "A museum announcement",
+    "ar": "إعلان من متحف",
+    "skill": "listening",
+    "audio": "Due to conservation work, the paintings in the east gallery are temporarily unavailable. Visitors who have already booked a guided tour may join an alternative tour of the sculpture collection at no additional charge. If you would rather visit the paintings on another date, our reception staff can help you rearrange your booking.",
+    "translation": "بسبب أعمال الصيانة والحفظ، لا يمكن مشاهدة اللوحات في القاعة الشرقية مؤقتاً. يستطيع الزوار الذين حجزوا جولة إرشادية الانضمام إلى جولة بديلة في مجموعة المنحوتات دون رسوم إضافية. وإذا كنتم تفضلون مشاهدة اللوحات في موعد آخر، يمكن لموظفي الاستقبال مساعدتكم على تعديل حجزكم.",
+    "prompt": "Which option is offered at no additional charge?",
+    "options": [
+      "A private tour of the paintings",
+      "A membership for the museum",
+      "An alternative sculpture tour"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The announcement offers a sculpture tour as a free alternative.",
+      "ar": "يعرض الإعلان جولة في المنحوتات بديلاً دون تكلفة إضافية."
+    }
+  },
+  {
+    "id": "v5-listen-c1-workshop",
+    "level": "C1",
+    "en": "Reviewing a workshop",
+    "ar": "تقييم ورشة عمل",
+    "skill": "listening",
+    "audio": "Participants rated the workshop highly, but we should be cautious about equating satisfaction with learning. The questionnaire was completed immediately after the session, so it tells us little about whether participants retained the material or applied it later. I propose contacting a sample of attendees in three months and asking them for specific examples of how they used what they learned.",
+    "translation": "قيّم المشاركون ورشة العمل تقييماً مرتفعاً، لكن ينبغي أن نحذر من مساواة الرضا بالتعلم. فقد استُكمل الاستبيان فور انتهاء الجلسة، ولذلك لا يخبرنا إلا بالقليل عن مدى احتفاظ المشاركين بالمادة أو تطبيقها لاحقاً. أقترح التواصل مع عينة من الحاضرين بعد ثلاثة أشهر وطلب أمثلة محددة على كيفية استخدامهم ما تعلموه.",
+    "prompt": "Why does the speaker propose a follow-up?",
+    "options": [
+      "To assess whether learning was retained and applied",
+      "To replace the workshop with a questionnaire",
+      "To increase the original satisfaction ratings"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Immediate satisfaction does not establish lasting learning or application.",
+      "ar": "لا يثبت الرضا الفوري استمرار التعلم أو تطبيقه."
+    }
   }
 ];
 export const independentWriting:WritingTask[]=[
@@ -274,6 +474,76 @@ export const independentWriting:WritingTask[]=[
       "Distinguish potential benefits from demonstrated effects",
       "Address counterarguments and practical limitations",
       "Propose relevant evidence and a qualified conclusion"
+    ]
+  },
+  {
+    "id": "writing-a1-room",
+    "level": "A1",
+    "en": "Describe your room",
+    "ar": "صف غرفتك",
+    "prompt": "Write 30–50 words about a room. Say what is in it, where two things are and what you like about it.",
+    "instruction": "اكتب 30–50 كلمة عن غرفة. اذكر محتوياتها ومكان شيئين فيها وما تحبه فيها.",
+    "model": "My room is small and bright. There is a bed next to the window. My books are on a shelf above the desk. I have a green chair. I like my room because it is quiet.",
+    "criteria": [
+      "Name several objects",
+      "Describe two locations",
+      "Give one reason you like the room"
+    ]
+  },
+  {
+    "id": "writing-a2-return",
+    "level": "A2",
+    "en": "Return an item",
+    "ar": "إرجاع سلعة",
+    "prompt": "Write 50–70 words to a shop explaining why you want to return an item. Include when you bought it, the problem and your request.",
+    "instruction": "اكتب 50–70 كلمة إلى متجر تشرح فيها سبب رغبتك في إرجاع سلعة. اذكر موعد شرائها والمشكلة وطلبك.",
+    "model": "Dear Customer Service, I bought a blue jacket from your shop last Saturday. Unfortunately, it is too small for me. I have not worn it outside, and I still have the receipt. Could I exchange it for a larger size? If that size is not available, I would like a refund. Thank you for your help.",
+    "criteria": [
+      "Identify the item and purchase date",
+      "Explain the reason for returning it",
+      "Make a polite request"
+    ]
+  },
+  {
+    "id": "writing-b1-advice",
+    "level": "B1",
+    "en": "Advice for a new neighbour",
+    "ar": "نصائح لجار جديد",
+    "prompt": "Write 80–120 words giving a new neighbour practical advice about settling into your area. Suggest two activities and explain why they are useful.",
+    "instruction": "اكتب 80–120 كلمة تقدم فيها لجار جديد نصائح عملية للاستقرار في منطقتك. اقترح نشاطين واشرح فائدتهما.",
+    "model": "Welcome to the neighbourhood! I suggest visiting the small market on Saturday morning. You can buy fresh vegetables there and meet people who live nearby. It is also worth joining the walking group that meets outside the library every Wednesday. The members are friendly, and they know many interesting places in the area. If you need information about local buses, ask at the community centre. They have free maps and can explain the different routes. I hope these suggestions help you feel at home. Please let me know if you have any questions.",
+    "criteria": [
+      "Give two practical suggestions",
+      "Explain the benefit of each",
+      "Use a friendly and appropriate tone"
+    ]
+  },
+  {
+    "id": "writing-b2-library",
+    "level": "B2",
+    "en": "A library improvement proposal",
+    "ar": "مقترح لتحسين المكتبة",
+    "prompt": "Write 120–160 words proposing two improvements to a public library. Explain who would benefit, consider a possible limitation and recommend which improvement should come first.",
+    "instruction": "اكتب 120–160 كلمة تقترح فيها تحسينين لمكتبة عامة. اشرح من سيستفيد وناقش قيداً محتملاً وحدد التحسين الذي ينبغي البدء به.",
+    "model": "Our public library could become more useful by extending its evening opening hours and creating a dedicated quiet study area. Longer hours would particularly benefit people who work during the day and students who need somewhere to study after classes. A quiet area, meanwhile, would provide a suitable environment for readers who find the busy main room distracting. Both proposals would involve costs. Extending opening hours would require additional staffing, whereas creating a quiet area might reduce the space available for other activities. I recommend introducing the quiet area first, using an existing room and gathering feedback from visitors. The library could then survey demand for evening access before committing to a permanent change in its timetable. This gradual approach would allow the management to improve services without assuming that every proposed change is equally urgent.",
+    "criteria": [
+      "Explain two improvements and beneficiaries",
+      "Consider a realistic limitation",
+      "Prioritise one change with reasons"
+    ]
+  },
+  {
+    "id": "writing-c1-digital",
+    "level": "C1",
+    "en": "Evaluate a digital access proposal",
+    "ar": "تقييم مقترح للإتاحة الرقمية",
+    "prompt": "Write 150–200 words evaluating a proposal to replace all paper notices from a local authority with digital messages. Discuss efficiency, accessibility and a practical compromise.",
+    "instruction": "اكتب 150–200 كلمة تقيّم فيها مقترح استبدال جميع الإشعارات الورقية الصادرة عن جهة محلية برسائل رقمية. ناقش الكفاءة وإمكانية الوصول وحلاً وسطاً عملياً.",
+    "model": "Replacing paper notices with digital messages could reduce printing costs and enable a local authority to distribute information more rapidly. Digital updates can also be corrected without producing another printed notice, which is particularly valuable when arrangements change unexpectedly. However, the proposal assumes that residents have reliable internet access and sufficient confidence to use online services. Even those who own a suitable device may overlook messages because of technical difficulties or the sheer volume of digital communication. A universal transition could therefore exclude some of the people who most need timely information. Rather than eliminating paper immediately, the authority should make digital delivery the default while retaining an accessible paper option. Residents should be able to select their preferred channel without completing a complicated application. The authority could monitor delivery failures, feedback and operating costs during a trial period before reviewing the policy. This approach acknowledges the potential efficiencies of digital communication without treating accessibility as an inconvenience. Ultimately, the effectiveness of the system should be measured by whether residents receive and understand important information, not merely by reductions in printing expenditure.",
+    "criteria": [
+      "Weigh efficiency against accessibility",
+      "Identify a practical compromise",
+      "Develop a qualified evidence-oriented conclusion"
     ]
   }
 ];
