@@ -4,13 +4,13 @@ A mobile-first, bilingual, offline-capable English-learning PWA.
 تطبيق تفاعلي ثنائي اللغة لتعلّم الإنجليزية، مصمم للجوال وقابل للاستخدام دون اتصال.
 
 **Production / التطبيق المنشور:** [English Masterbook](https://sooma20.github.io/English-Masterbook/)  
-**Design preview / معاينة التصميم:** V3.2.0-alpha.1 — first General English expansion, exact CI pending. Production V3.0.1 verified live ([run 324](https://github.com/sooma20/English-Masterbook/actions/runs/48657136307)); the existing isolated Render preview still serves RC 1 of V3.0.1.
+**Design preview / معاينة التصميم:** V3.2.0-alpha.2 — general curriculum and independent skill foundation, exact CI pending. Production V3.0.1 verified live ([run 324](https://github.com/sooma20/English-Masterbook/actions/runs/48657136307)); the existing isolated Render preview still serves RC 1 of V3.0.1.
 
 [English](#english) · [العربية](#العربية) · [Screenshots / لقطات الشاشة](#screenshots--لقطات-الشاشة) · [Changelog](CHANGELOG.md) · [V3 release checklist](docs/RELEASE-3.0.0.md) · [Development roadmap](docs/V3-DEVELOPMENT-ROADMAP.md) · [V3.0.1 acceptance checklist](docs/RELEASE-3.0.1.md)
 
 ## English
 
-**Curriculum expansion candidate:** 618 total entries (538 active), 103 lessons, 13 paths, and 1,100 bilingual example pairs. First batch adds 24 A1 general English entries with three examples each, in Home and rooms, Family members, Food and meals, and Feelings and needs. Prior examples and IDs are unchanged; assessment banks remain on their released editions. [Expansion plan](docs/V3.2-CURRICULUM-PLAN.md).
+**Curriculum expansion candidate:** 678 total entries (598 active), 113 lessons, 13 paths, 1,280 bilingual example pairs, 25 grammar topics/200 questions and 15 dialogues. Adds 84 general entries across A1–C1, five independent reading passages, five listening items and five free-writing tasks. The independent practice studio is session-only; new vocabulary and reading/listening questions also enter the persistent personalized quiz through additive IDs. Historical assessment editions remain unchanged. [Expansion plan](docs/V3.2-CURRICULUM-PLAN.md).
 
 Learn vocabulary and expressions in context, build confidence through reading, listening and speaking practice, and schedule reviews using the FSRS algorithm.
 

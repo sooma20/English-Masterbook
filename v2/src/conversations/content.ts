@@ -1,9 +1,10 @@
+import {generalConversations} from './general-dialogues.ts';
 import type {CEFR} from '../curriculum/catalog.ts';
 export type Bilingual={en:string;ar:string};
 export type ConversationLine=Bilingual&{speaker:0|1;options:string[];answer:number};
 export type ConversationQuestion={kind:'choice'|'blank';prompt:string;options:string[];answer:number;explanation:Bilingual};
 export type Conversation={id:string;level:CEFR;category:'daily'|'work';en:string;ar:string;speakers:[Bilingual,Bilingual];lines:ConversationLine[];vocabulary:Bilingual[];questions:ConversationQuestion[]};
-export const conversations:Conversation[]=[
+export const conversationsV1:Conversation[]=[
   {
     "id": "coffee",
     "level": "A1",
@@ -1295,5 +1296,6 @@ export const conversations:Conversation[]=[
     ]
   }
 ];
+export const conversations:Conversation[]=[...conversationsV1,...generalConversations];
 export const conversationById=new Map(conversations.map(c=>[c.id,c]));
 export function roleLines(id:string,role:0|1){return conversationById.get(id)?.lines.filter(l=>l.speaker===role)??[];}

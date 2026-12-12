@@ -687,3 +687,5 @@
 .modern-layout .lx-mistake-detail{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .modern-layout .lx-mistake-detail summary{min-height:44px;line-height:1.5;align-content:center;cursor:pointer}
 .modern-layout .lx-mistake-detail p,.modern-layout .lx-mistake-detail bdi{overflow-wrap:anywhere;word-break:break-word}
+
+.modern-layout .lx-independent{display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}.modern-layout .lx-independent select,.modern-layout .lx-independent textarea{max-width:100%;width:100%;min-height:44px}.modern-layout .lx-independent textarea{resize:vertical}.modern-layout .lx-independent label{display:grid;gap:6px}.modern-layout .lx-independent .option{width:100%}.modern-layout .lx-independent .lx-studio-model{white-space:pre-wrap;overflow-wrap:anywhere}.modern-layout .lx-independent .lx-writing-criteria{display:grid;gap:8px}.modern-layout .lx-independent .lx-writing-criteria label{display:flex;gap:8px;align-items:center;min-height:44px}.modern-layout .lx-independent .lx-writing-criteria input{width:auto;min-height:20px}

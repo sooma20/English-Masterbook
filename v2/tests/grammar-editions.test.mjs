@@ -6,12 +6,12 @@ import {grammarAttemptBank,grammarBestTotal,grammarStats,validGrammar,changeGram
 import {parseBackup} from '../src/backup.ts';
 import {optionKey} from '../src/exercises/distractors.ts';
 const now=Date.now(),id='be';
-test('160 total questions, 100 new, immutable prefix, unique prompts and normalized answer options',()=>{
- assert.equal(grammarTopics.reduce((n,t)=>n+t.questions.length,0),160);
+test('200 total questions, 100 prior added, immutable prefix, unique prompts and normalized answer options',()=>{
+ assert.equal(grammarTopics.reduce((n,t)=>n+t.questions.length,0),200);
  assert.equal(Object.values(grammarExtraQuestions).flat().length,100);
  for(const t of grammarTopics){
   const old=grammarTopicsV1.find(x=>x.id===t.id);
-  assert.deepEqual(t.questions.slice(0,3),old.questions);
+  if(old)assert.deepEqual(t.questions.slice(0,3),old.questions);else assert.deepEqual(grammarQuestions(t.id,1),t.questions);
   assert.equal(new Set(t.questions.map(q=>optionKey(q.prompt))).size,8);
   for(const q of t.questions){assert.equal(q.prompt.split('___').length,2);assert.equal(q.options.length,3);assert.equal(new Set(q.options.map(optionKey)).size,3);assert.equal(q.options.filter(o=>optionKey(o)===optionKey(q.options[q.answer])).length,1);}
  }

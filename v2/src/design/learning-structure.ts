@@ -21,6 +21,7 @@ export const practiceDestinations:readonly Destination[]=[
  {id:'practice',tab:'exercise',ar:'كل التمارين',en:'All exercises',descriptionAr:'سبعة أنواع من التدريب',descriptionEn:'Seven practice modes'},
  {id:'quiz',tab:'quiz',ar:'اختبار سريع',en:'Quick quiz',descriptionAr:'اختبار معاني الكلمات',descriptionEn:'Test vocabulary meanings'},
  {id:'placement',tab:'placement',ar:'تحديد المستوى',en:'Placement test',descriptionAr:'تقييم تقديري',descriptionEn:'Estimate your level'},
+ {id:'independent',tab:'assistant',lesson:'skills-practice',ar:'تدريبات مستقلة',en:'Independent practice',descriptionAr:'القراءة والاستماع والكتابة الحرة',descriptionEn:'Reading, listening and free writing'},
  {id:'assistant',tab:'assistant',ar:'مساعد التعلم',en:'Learning assistant',descriptionAr:'شرح وتصحيح وتوصيات محلية',descriptionEn:'Local explanations and recommendations'}
 ];
 export const libraryDestinations:readonly Destination[]=[

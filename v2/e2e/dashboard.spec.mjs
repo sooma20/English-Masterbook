@@ -3,7 +3,7 @@ import {installKokoroFixture} from './kokoro-fixture.mjs';
 test.beforeEach(async({context})=>installKokoroFixture(context));
 test('redesigned dashboard uses actual data, routes and inline dialogue with settings-only voice selection',async({page})=>{
  await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();await expect(page.locator('.dashboard-feature')).toHaveCount(0);await expect(page.getByRole('button',{name:'Next lesson',exact:true})).toBeVisible();
- await expect(page.locator('.home-lesson-count')).toHaveText('0/103');await expect(page.locator('.lx-progress-link')).toContainText('0 XP');
+ await expect(page.locator('.home-lesson-count')).toHaveText('0/113');await expect(page.locator('.lx-progress-link')).toContainText('0 XP');
  await expect(page.locator('.dashboard-voices,.dashboard-voice-select')).toHaveCount(0);
  await expect(page.getByRole('heading',{name:'Pronunciation voices',exact:true})).toHaveCount(0);
  await page.goto('/#/settings');

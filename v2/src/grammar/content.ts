@@ -1,3 +1,4 @@
+import {generalGrammarTopics} from './general-topics.ts';
 import {grammarExtraQuestions} from './extra-questions.ts';
 import type {CEFR} from '../curriculum/catalog.ts';
 export type GrammarQuestion={prompt:string;options:string[];answer:number};
@@ -1085,7 +1086,7 @@ export const grammarTopicsV1:GrammarTopic[]=[
   }
 ];
 export type GrammarBank=1|2;
-const grammarV1ById=new Map(grammarTopicsV1.map(t=>[t.id,t]));
-export const grammarTopics:GrammarTopic[]=grammarTopicsV1.map(t=>({...t,questions:[...t.questions,...grammarExtraQuestions[t.id]]}));
+const grammarV1ById=new Map([...grammarTopicsV1,...generalGrammarTopics].map(t=>[t.id,t]));
+export const grammarTopics:GrammarTopic[]=[...grammarTopicsV1.map(t=>({...t,questions:[...t.questions,...grammarExtraQuestions[t.id]]})),...generalGrammarTopics];
 export const grammarById=new Map(grammarTopics.map(t=>[t.id,t]));
 export function grammarQuestions(id:string,bank:GrammarBank=2){return (bank===1?grammarV1ById:grammarById).get(id)?.questions??[];}

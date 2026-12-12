@@ -1,5 +1,5 @@
 import type {Unit} from './catalog.ts';
-// General English edition 1; append-only IDs. Examples live in the lazy bank.
+// Additive general English editions. Never reuse or renumber released IDs.
 export const generalEntries=[
   {
     "id": 594,
@@ -168,6 +168,426 @@ export const generalEntries=[
     "english": "Sad",
     "arabic": "حزين",
     "wordType": "Adjective"
+  },
+  {
+    "id": 618,
+    "category": "المحادثة اليومية",
+    "english": "Wash",
+    "arabic": "يغسل",
+    "wordType": "Verb"
+  },
+  {
+    "id": 619,
+    "category": "المحادثة اليومية",
+    "english": "Cook",
+    "arabic": "يطبخ",
+    "wordType": "Verb"
+  },
+  {
+    "id": 620,
+    "category": "المحادثة اليومية",
+    "english": "Walk",
+    "arabic": "يمشي",
+    "wordType": "Verb"
+  },
+  {
+    "id": 621,
+    "category": "المحادثة اليومية",
+    "english": "Open",
+    "arabic": "يفتح",
+    "wordType": "Verb"
+  },
+  {
+    "id": 622,
+    "category": "المحادثة اليومية",
+    "english": "Close",
+    "arabic": "يغلق",
+    "wordType": "Verb"
+  },
+  {
+    "id": 623,
+    "category": "المحادثة اليومية",
+    "english": "Study",
+    "arabic": "يدرس",
+    "wordType": "Verb"
+  },
+  {
+    "id": 624,
+    "category": "المحادثة اليومية",
+    "english": "Shirt",
+    "arabic": "قميص",
+    "wordType": "Noun"
+  },
+  {
+    "id": 625,
+    "category": "المحادثة اليومية",
+    "english": "Dress",
+    "arabic": "فستان",
+    "wordType": "Noun"
+  },
+  {
+    "id": 626,
+    "category": "المحادثة اليومية",
+    "english": "Coat",
+    "arabic": "معطف",
+    "wordType": "Noun"
+  },
+  {
+    "id": 627,
+    "category": "المحادثة اليومية",
+    "english": "Hat",
+    "arabic": "قبعة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 628,
+    "category": "المحادثة اليومية",
+    "english": "Shoe",
+    "arabic": "حذاء (فردة)",
+    "wordType": "Noun"
+  },
+  {
+    "id": 629,
+    "category": "المحادثة اليومية",
+    "english": "Sock",
+    "arabic": "جورب",
+    "wordType": "Noun"
+  },
+  {
+    "id": 630,
+    "category": "المحادثة اليومية",
+    "english": "Library",
+    "arabic": "مكتبة (للقراءة والاستعارة)",
+    "wordType": "Noun"
+  },
+  {
+    "id": 631,
+    "category": "المحادثة اليومية",
+    "english": "Pharmacy",
+    "arabic": "صيدلية",
+    "wordType": "Noun"
+  },
+  {
+    "id": 632,
+    "category": "المحادثة اليومية",
+    "english": "Museum",
+    "arabic": "متحف",
+    "wordType": "Noun"
+  },
+  {
+    "id": 633,
+    "category": "المحادثة اليومية",
+    "english": "Bakery",
+    "arabic": "مخبز",
+    "wordType": "Noun"
+  },
+  {
+    "id": 634,
+    "category": "المحادثة اليومية",
+    "english": "Market",
+    "arabic": "سوق",
+    "wordType": "Noun"
+  },
+  {
+    "id": 635,
+    "category": "المحادثة اليومية",
+    "english": "Park",
+    "arabic": "حديقة عامة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 636,
+    "category": "المحادثة اليومية",
+    "english": "Headache",
+    "arabic": "صداع",
+    "wordType": "Noun"
+  },
+  {
+    "id": 637,
+    "category": "المحادثة اليومية",
+    "english": "Cough",
+    "arabic": "سعال",
+    "wordType": "Noun"
+  },
+  {
+    "id": 638,
+    "category": "المحادثة اليومية",
+    "english": "Fever",
+    "arabic": "حمّى",
+    "wordType": "Noun"
+  },
+  {
+    "id": 639,
+    "category": "المحادثة اليومية",
+    "english": "Medicine",
+    "arabic": "دواء",
+    "wordType": "Noun"
+  },
+  {
+    "id": 640,
+    "category": "المحادثة اليومية",
+    "english": "Dentist",
+    "arabic": "طبيب أسنان",
+    "wordType": "Noun"
+  },
+  {
+    "id": 641,
+    "category": "المحادثة اليومية",
+    "english": "Nurse",
+    "arabic": "ممرّض أو ممرّضة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 642,
+    "category": "المحادثة اليومية",
+    "english": "Consider",
+    "arabic": "يدرس أو يفكّر في",
+    "wordType": "Verb"
+  },
+  {
+    "id": 643,
+    "category": "المحادثة اليومية",
+    "english": "Choose",
+    "arabic": "يختار",
+    "wordType": "Verb"
+  },
+  {
+    "id": 644,
+    "category": "المحادثة اليومية",
+    "english": "Avoid",
+    "arabic": "يتجنّب",
+    "wordType": "Verb"
+  },
+  {
+    "id": 645,
+    "category": "المحادثة اليومية",
+    "english": "Suggest",
+    "arabic": "يقترح",
+    "wordType": "Verb"
+  },
+  {
+    "id": 646,
+    "category": "المحادثة اليومية",
+    "english": "Decide",
+    "arabic": "يقرّر",
+    "wordType": "Verb"
+  },
+  {
+    "id": 647,
+    "category": "المحادثة اليومية",
+    "english": "Compare",
+    "arabic": "يقارن",
+    "wordType": "Verb"
+  },
+  {
+    "id": 648,
+    "category": "المحادثة اليومية",
+    "english": "Trust",
+    "arabic": "ثقة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 649,
+    "category": "المحادثة اليومية",
+    "english": "Respect",
+    "arabic": "احترام",
+    "wordType": "Noun"
+  },
+  {
+    "id": 650,
+    "category": "المحادثة اليومية",
+    "english": "Advice",
+    "arabic": "نصيحة أو نصائح",
+    "wordType": "Noun"
+  },
+  {
+    "id": 651,
+    "category": "المحادثة اليومية",
+    "english": "Misunderstanding",
+    "arabic": "سوء فهم",
+    "wordType": "Noun"
+  },
+  {
+    "id": 652,
+    "category": "المحادثة اليومية",
+    "english": "Agreement",
+    "arabic": "اتفاق",
+    "wordType": "Noun"
+  },
+  {
+    "id": 653,
+    "category": "المحادثة اليومية",
+    "english": "Argument",
+    "arabic": "جدال",
+    "wordType": "Noun"
+  },
+  {
+    "id": 654,
+    "category": "المحادثة اليومية",
+    "english": "Community",
+    "arabic": "مجتمع محلي",
+    "wordType": "Noun"
+  },
+  {
+    "id": 655,
+    "category": "المحادثة اليومية",
+    "english": "Equality",
+    "arabic": "مساواة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 656,
+    "category": "المحادثة اليومية",
+    "english": "Diversity",
+    "arabic": "تنوّع",
+    "wordType": "Noun"
+  },
+  {
+    "id": 657,
+    "category": "المحادثة اليومية",
+    "english": "Participation",
+    "arabic": "مشاركة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 658,
+    "category": "المحادثة اليومية",
+    "english": "Opportunity",
+    "arabic": "فرصة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 659,
+    "category": "المحادثة اليومية",
+    "english": "Influence",
+    "arabic": "تأثير",
+    "wordType": "Noun"
+  },
+  {
+    "id": 660,
+    "category": "المحادثة اليومية",
+    "english": "Assume",
+    "arabic": "يفترض",
+    "wordType": "Verb"
+  },
+  {
+    "id": 661,
+    "category": "المحادثة اليومية",
+    "english": "Interpret",
+    "arabic": "يفسّر",
+    "wordType": "Verb"
+  },
+  {
+    "id": 662,
+    "category": "المحادثة اليومية",
+    "english": "Evaluate",
+    "arabic": "يقيّم",
+    "wordType": "Verb"
+  },
+  {
+    "id": 663,
+    "category": "المحادثة اليومية",
+    "english": "Justify",
+    "arabic": "يبرّر",
+    "wordType": "Verb"
+  },
+  {
+    "id": 664,
+    "category": "المحادثة اليومية",
+    "english": "Acknowledge",
+    "arabic": "يقرّ بـ",
+    "wordType": "Verb"
+  },
+  {
+    "id": 665,
+    "category": "المحادثة اليومية",
+    "english": "Distinguish",
+    "arabic": "يميّز",
+    "wordType": "Verb"
+  },
+  {
+    "id": 666,
+    "category": "المحادثة اليومية",
+    "english": "Nuance",
+    "arabic": "فارق دقيق",
+    "wordType": "Noun"
+  },
+  {
+    "id": 667,
+    "category": "المحادثة اليومية",
+    "english": "Assumption",
+    "arabic": "افتراض",
+    "wordType": "Noun"
+  },
+  {
+    "id": 668,
+    "category": "المحادثة اليومية",
+    "english": "Implication",
+    "arabic": "تبعة أو دلالة ضمنية",
+    "wordType": "Noun"
+  },
+  {
+    "id": 669,
+    "category": "المحادثة اليومية",
+    "english": "Inference",
+    "arabic": "استنتاج",
+    "wordType": "Noun"
+  },
+  {
+    "id": 670,
+    "category": "المحادثة اليومية",
+    "english": "Prejudice",
+    "arabic": "تحيّز مسبق",
+    "wordType": "Noun"
+  },
+  {
+    "id": 671,
+    "category": "المحادثة اليومية",
+    "english": "Consensus",
+    "arabic": "توافق في الآراء",
+    "wordType": "Noun"
+  },
+  {
+    "id": 672,
+    "category": "المحادثة اليومية",
+    "english": "Mitigate",
+    "arabic": "يخفّف من",
+    "wordType": "Verb"
+  },
+  {
+    "id": 673,
+    "category": "المحادثة اليومية",
+    "english": "Scrutinize",
+    "arabic": "يفحص بدقة",
+    "wordType": "Verb"
+  },
+  {
+    "id": 674,
+    "category": "المحادثة اليومية",
+    "english": "Infer",
+    "arabic": "يستنتج",
+    "wordType": "Verb"
+  },
+  {
+    "id": 675,
+    "category": "المحادثة اليومية",
+    "english": "Articulate",
+    "arabic": "يعبّر بوضوح",
+    "wordType": "Verb"
+  },
+  {
+    "id": 676,
+    "category": "المحادثة اليومية",
+    "english": "Refute",
+    "arabic": "يدحض",
+    "wordType": "Verb"
+  },
+  {
+    "id": 677,
+    "category": "المحادثة اليومية",
+    "english": "Reassess",
+    "arabic": "يعيد تقييم",
+    "wordType": "Verb"
   }
 ];
 export const generalUnits:Unit[]=[
@@ -247,6 +667,206 @@ export const generalUnits:Unit[]=[
           615,
           616,
           617
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a1-daily-routine",
+    "category": "المحادثة اليومية",
+    "level": "A1",
+    "en": "Daily routines",
+    "ar": "الروتين اليومي",
+    "lessons": [
+      {
+        "id": "general-a1-daily-routine-1",
+        "entryIds": [
+          618,
+          619,
+          620,
+          621,
+          622,
+          623
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a1-clothes",
+    "category": "المحادثة اليومية",
+    "level": "A1",
+    "en": "Clothes",
+    "ar": "الملابس",
+    "lessons": [
+      {
+        "id": "general-a1-clothes-1",
+        "entryIds": [
+          624,
+          625,
+          626,
+          627,
+          628,
+          629
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a2-city",
+    "category": "المحادثة اليومية",
+    "level": "A2",
+    "en": "Places in town",
+    "ar": "أماكن المدينة",
+    "lessons": [
+      {
+        "id": "general-a2-city-1",
+        "entryIds": [
+          630,
+          631,
+          632,
+          633,
+          634,
+          635
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a2-health",
+    "category": "المحادثة اليومية",
+    "level": "A2",
+    "en": "Everyday health",
+    "ar": "الصحة اليومية",
+    "lessons": [
+      {
+        "id": "general-a2-health-1",
+        "entryIds": [
+          636,
+          637,
+          638,
+          639,
+          640,
+          641
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b1-decisions",
+    "category": "المحادثة اليومية",
+    "level": "B1",
+    "en": "Making decisions",
+    "ar": "اتخاذ القرارات",
+    "lessons": [
+      {
+        "id": "general-b1-decisions-1",
+        "entryIds": [
+          642,
+          643,
+          644,
+          645,
+          646,
+          647
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b1-relationships",
+    "category": "المحادثة اليومية",
+    "level": "B1",
+    "en": "Relationships and communication",
+    "ar": "العلاقات والتواصل",
+    "lessons": [
+      {
+        "id": "general-b1-relationships-1",
+        "entryIds": [
+          648,
+          649,
+          650,
+          651,
+          652,
+          653
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b2-society",
+    "category": "المحادثة اليومية",
+    "level": "B2",
+    "en": "Society and participation",
+    "ar": "المجتمع والمشاركة",
+    "lessons": [
+      {
+        "id": "general-b2-society-1",
+        "entryIds": [
+          654,
+          655,
+          656,
+          657,
+          658,
+          659
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b2-reasoning",
+    "category": "المحادثة اليومية",
+    "level": "B2",
+    "en": "Reasoning and discussion",
+    "ar": "التفكير والمناقشة",
+    "lessons": [
+      {
+        "id": "general-b2-reasoning-1",
+        "entryIds": [
+          660,
+          661,
+          662,
+          663,
+          664,
+          665
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-c1-analysis",
+    "category": "المحادثة اليومية",
+    "level": "C1",
+    "en": "Critical analysis",
+    "ar": "التحليل النقدي",
+    "lessons": [
+      {
+        "id": "general-c1-analysis-1",
+        "entryIds": [
+          666,
+          667,
+          668,
+          669,
+          670,
+          671
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-c1-academic-verbs",
+    "category": "المحادثة اليومية",
+    "level": "C1",
+    "en": "Precise academic verbs",
+    "ar": "أفعال أكاديمية دقيقة",
+    "lessons": [
+      {
+        "id": "general-c1-academic-verbs-1",
+        "entryIds": [
+          672,
+          673,
+          674,
+          675,
+          676,
+          677
         ]
       }
     ]
