@@ -9,7 +9,7 @@ export function loadExamples():Promise<void>{
  if(ready)return Promise.resolve();
  if(!pending)pending=import('./examples-bank.json',{with:{type:'json'}}).then(({default:data})=>{
   const rows=data as Record<string,Example[]>;
-  if(Object.keys(rows).length!==known.size||ids.some(id=>!Array.isArray(rows[String(id)])||rows[String(id)].length!==2||rows[String(id)].some(e=>typeof e.en!=='string'||!e.en.trim()||typeof e.ar!=='string'||!e.ar.trim())))throw Error('Invalid curriculum examples');
+  if(Object.keys(rows).length!==known.size||ids.some(id=>!Array.isArray(rows[String(id)])||rows[String(id)].length!==(id<594?2:3)||rows[String(id)].some(e=>typeof e.en!=='string'||!e.en.trim()||typeof e.ar!=='string'||!e.ar.trim())))throw Error('Invalid curriculum examples');
   Object.assign(examples,rows);ready=true;
  }).catch(error=>{pending=undefined;throw error;});
  return pending;

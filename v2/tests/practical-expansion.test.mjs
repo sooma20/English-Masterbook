@@ -12,7 +12,7 @@ import {filterEntries,searchCurriculum,entryLevel} from '../src/design/library.t
 import {parseBackup} from '../src/backup.ts';
 test('four practical paths contain 48 unique appended IDs and 96 bilingual examples',()=>{
  assert.equal(practicalPaths.length,4);assert.equal(practicalUnits.length,8);assert.equal(practicalEntries.length,48);
- assert.deepEqual(practicalEntries.map(e=>e.id),Array.from({length:48},(_,i)=>546+i));assert.equal(entries.length,594);
+ assert.deepEqual(practicalEntries.map(e=>e.id),Array.from({length:48},(_,i)=>546+i));assert.equal(entries.length,618);
  const seen=new Set(entries.slice(0,546).map(e=>optionKey(e.english)));
  for(const e of practicalEntries){assert.ok(!seen.has(optionKey(e.english)),e.english);seen.add(optionKey(e.english));assert.equal(studyEntry(e.id).wordType,e.wordType);assert.equal(examples[e.id].length,2);assert.notEqual(examples[e.id][0].en,examples[e.id][1].en);assert.ok(examples[e.id].every(x=>x.en&&x.ar));}
  for(const p of practicalPaths){assert.equal(practicalEntries.filter(e=>e.category===p.category).length,12);assert.equal(practicalUnits.filter(u=>u.category===p.category).length,2);}
@@ -31,5 +31,5 @@ test('all new entries use all seven modes and preserve route, example search and
    assert.deepEqual(parseBackup({format:'english-masterbook',schema:1,createdAt:new Date(at).toISOString(),data}).data,data);
   }
  }
- assert.equal(units.flatMap(u=>u.lessons).length,99);
+ assert.equal(units.flatMap(u=>u.lessons).length,103);
 });
