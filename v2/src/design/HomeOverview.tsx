@@ -23,7 +23,7 @@ export function HomeOverview({app}:{app:AppController}){
  const word=dailyWord(new Date(now)),today=dayKey(new Date(now)),day=learningPlan.days.find(d=>d.day===today),daily=day?dailyProgress(day,learningEvidence,now):null;
  const status=planStatus(learningPlan.enabled,daily?.total,daily?.completed,scheduled(new Date(now),learningPlan.preferences)),latest=placement.history.at(-1),estimated=latest?placementResult(latest).level:null;
  const date=new Intl.DateTimeFormat(app.lang==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long'}).format(new Date(now));
- const labels={review:['المراجعة الذكية','Smart review'],vocabulary:['دراسة المفردات','Vocabulary study'],grammar:['القواعد','Grammar practice'],conversation:['المحادثة','Conversation practice'],practice:['تمارين المفردات','Vocabulary practice'],reading:['القراءة','Reading']} as const;
+ const labels={review:['المراجعة الذكية','Smart review'],vocabulary:['دراسة المفردات','Vocabulary study'],grammar:['القواعد','Grammar practice'],conversation:['المحادثة','Conversation practice'],practice:['تمارين المفردات','Vocabulary practice'],reading:['القراءة','Reading'],independent:['الفهم المستقل','Independent comprehension']} as const;
  return <div className="home-dashboard new-home-dashboard lx-home">
  <WelcomeHero app={app}/>
  <div className="lx-home-actions">
