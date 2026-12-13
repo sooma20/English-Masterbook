@@ -15,5 +15,6 @@ export function validIndependentAttempt(x:unknown):x is IndependentAttempt{
 const key=(a:IndependentAttempt)=>JSON.stringify([a.id,a.choice,a.at]);
 export function validIndependent(x:unknown):x is IndependentProgress{return Array.isArray(x)&&x.every(validIndependentAttempt)&&new Set(x.map(key)).size===x.length;}
 export function addIndependent(p:IndependentProgress,a:IndependentAttempt):IndependentProgress{return !validIndependentAttempt(a)||p.some(v=>key(v)===key(a))?p:[...p,a];}
+export function independentCorrect(a:IndependentAttempt){return validIndependentAttempt(a)&&itemFor(a.id)?.answer===a.choice;}
 export function independentEvidence(p:IndependentProgress,now:number):SkillEvidence[]{return p.flatMap(a=>{const q=itemFor(a.id);return q&&a.at<=now?[{skill:q.skill,correct:a.choice===q.answer,at:a.at}]:[];});}
 export function latestIndependent(p:IndependentProgress,id:string){return p.reduce<IndependentAttempt|undefined>((last,a)=>a.id===id&&(!last||a.at>=last.at)?a:last,undefined);}

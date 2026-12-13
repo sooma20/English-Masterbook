@@ -45,7 +45,7 @@ export function projectActivity(s:ActivityState,e:Evidence,assistant:AssistantSt
  if(assistant.quiz?.answers.length)for(const at of assistant.quiz.answeredAt??[assistant.quiz.at])add('assistant','assistant',at);
  for(const a of s.reading)add('reading',a.id,a.at,readingCorrect(a));
  const completedPlans=new Set(s.events.filter(x=>x.kind==='plan'&&x.done).map(x=>x.day)),pending=plan.days.filter(d=>!completedPlans.has(d.day)&&d.from<=now);
- if(pending.length){const sort=<T extends {at:number}>(items:T[])=>items.slice().sort((a,b)=>a.at-b.at),study=sort(e.study),reviews=sort(e.reviews),attempts=sort(e.attempts),reading=sort(e.reading??[]);for(const d of pending){const sliced={...e,study:range(study,d.from,d.until),reviews:range(reviews,d.from,d.until),attempts:range(attempts,d.from,d.until),reading:range(reading,d.from,d.until)};const p=dailyProgress(d,sliced,now);if(p.total>0&&p.completed===p.total)rows.push({kind:'plan',id:'plan',day:d.day,done:true});}}
+ if(pending.length){const sort=<T extends {at:number}>(items:T[])=>items.slice().sort((a,b)=>a.at-b.at),study=sort(e.study),reviews=sort(e.reviews),attempts=sort(e.attempts),reading=sort(e.reading??[]),independent=sort(e.independent??[]);for(const d of pending){const sliced={...e,study:range(study,d.from,d.until),reviews:range(reviews,d.from,d.until),attempts:range(attempts,d.from,d.until),reading:range(reading,d.from,d.until),independent:range(independent,d.from,d.until)};const p=dailyProgress(d,sliced,now);if(p.total>0&&p.completed===p.total)rows.push({kind:'plan',id:'plan',day:d.day,done:true});}}
  return rememberLessons(mergeActivity(s,rows),e,now);
 }
 export type TimelineKind=ActivityKind|'study'|'review'|'exercise'|'quiz';

@@ -92,7 +92,7 @@ export function useApp(){
  function saveAttempt(a:Attempt){const n=appendAttempt(attempts,a),journal=projectActivity(pendingActivity(),{...learningEvidence,attempts:n},assistantRef.current,learningPlanRef.current,Date.now(),rewardZone);if(!saveWithActivity('em-exercises-v1',n,journal))return false;Attempts(n);N(Date.now());return true;}
  function toggle(id:number){const n={...saved,[id]:!saved[id]};if(persist('masterbook-known',n))S(n)}
  function speak(s:string){E('');audio.play([s]);}
- const learningEvidence:Evidence=useMemo(()=>({study,reviews,attempts,grammar,conversations,placement,due:queue(activeEntries.map(e=>e.id),cards,now,0).due,reading:activity.reading,skillPractice:[...skillEvidence(assistant,activity.reading,now),...independentEvidence(independent,now)]}),[study,reviews,attempts,grammar,conversations,placement,cards,now,assistant,activity.reading,independent]);
+ const learningEvidence:Evidence=useMemo(()=>({study,reviews,attempts,grammar,conversations,placement,due:queue(activeEntries.map(e=>e.id),cards,now,0).due,reading:activity.reading,independent,skillPractice:[...skillEvidence(assistant,activity.reading,now),...independentEvidence(independent,now)]}),[study,reviews,attempts,grammar,conversations,placement,cards,now,assistant,activity.reading,independent]);
  const projectedActivity=useMemo(()=>projectActivity(activity,learningEvidence,assistant,learningPlan,now,rewardZone),[activity,learningEvidence,assistant,learningPlan,now]);
  const integration=useMemo(()=>integratedStats(projectedActivity,learningEvidence,legacy,vocabularyStats.xp,now,rewardZone),[projectedActivity,learningEvidence,legacy,vocabularyStats.xp,now]);
  const learningStreak=integration.streak;
