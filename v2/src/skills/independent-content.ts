@@ -815,5 +815,75 @@ export const independentWriting:WritingTask[]=[
       "Explain how to identify useful evidence",
       "Reach a nuanced conclusion"
     ]
+  },
+  {
+    "id": "writing-a1-breakfast",
+    "level": "A1",
+    "en": "My breakfast",
+    "ar": "وجبة إفطاري",
+    "prompt": "Write 30–50 words about your usual breakfast. Say what you eat, what you drink and when you eat.",
+    "instruction": "اكتب 30–50 كلمة عن إفطارك المعتاد. اذكر ما تأكله وما تشربه ومتى تتناول الإفطار.",
+    "model": "I eat breakfast at seven every morning. I usually have bread, eggs and an apple. I drink a glass of milk. On Fridays I eat with my family in the kitchen.",
+    "criteria": [
+      "Name foods",
+      "Name a drink",
+      "Give a time"
+    ]
+  },
+  {
+    "id": "writing-a2-directions",
+    "level": "A2",
+    "en": "Directions to my house",
+    "ar": "إرشادات الوصول إلى منزلي",
+    "prompt": "Write 50–70 words giving a visitor directions from a bus stop to your house. Include two landmarks and a final instruction.",
+    "instruction": "اكتب 50–70 كلمة ترشد فيها زائراً من موقف الحافلة إلى منزلك. اذكر معلمين بارزين وتعليمة أخيرة.",
+    "model": "When you get off the bus, walk straight along King Street until you see the bakery. Turn left there and continue past the small park. My house is opposite the pharmacy, next to a building with a red door. Please ring the bell marked Ahmed when you arrive. I will come downstairs to meet you.",
+    "criteria": [
+      "Give a clear route",
+      "Include two landmarks",
+      "End with an arrival instruction"
+    ]
+  },
+  {
+    "id": "writing-b1-mistake",
+    "level": "B1",
+    "en": "Learning from a mistake",
+    "ar": "التعلم من خطأ",
+    "prompt": "Write 80–120 words about a mistake you made while organising an activity. Explain what happened, how you responded and what you would do differently.",
+    "instruction": "اكتب 80–120 كلمة عن خطأ ارتكبته أثناء تنظيم نشاط. اشرح ما حدث وكيف تعاملت معه وما ستفعله بطريقة مختلفة.",
+    "model": "Last month I organised a picnic for several friends. I chose a lovely spot beside a river, but I forgot to check whether there were any toilets nearby. When we arrived, we realised that the nearest facilities were a long walk away. I apologised and suggested moving to a park closer to the town centre. Everyone agreed, and we still had an enjoyable afternoon. Since then, I have made a short checklist before planning group activities. Next time, I will visit the location in advance and ask everyone about their needs before choosing a place.",
+    "criteria": [
+      "Describe the mistake",
+      "Explain your response",
+      "Identify a future improvement"
+    ]
+  },
+  {
+    "id": "writing-b2-noise",
+    "level": "B2",
+    "en": "Responding to neighbourhood noise",
+    "ar": "التعامل مع الضوضاء في الحي",
+    "prompt": "Write 120–160 words proposing a fair solution to noise in a residential building. Consider two perspectives and suggest a practical agreement.",
+    "instruction": "اكتب 120–160 كلمة تقترح فيها حلاً عادلاً للضوضاء في مبنى سكني. تناول وجهتي نظر واقترح اتفاقاً عملياً.",
+    "model": "Residents in our building have recently complained about noise from evening gatherings. People who start work early need sufficient rest, while other residents reasonably wish to invite friends into their homes. A complete ban on gatherings would be unnecessarily restrictive and difficult to enforce. Instead, I suggest agreeing on quiet hours between ten at night and seven in the morning. During these hours, residents should keep music at a low volume and avoid moving heavy furniture. Anyone planning an unusually large gathering could inform nearby neighbours in advance, although this would not remove the obligation to respect quiet hours. The building manager could arrange a short meeting to discuss the proposal and collect suggestions from residents who cannot attend. After one month, the agreement should be reviewed to see whether complaints have decreased. This approach protects people's rest without preventing ordinary social activities.",
+    "criteria": [
+      "Represent both perspectives",
+      "Propose specific measures",
+      "Explain why the agreement is fair"
+    ]
+  },
+  {
+    "id": "writing-c1-metrics",
+    "level": "C1",
+    "en": "When performance measures distort behaviour",
+    "ar": "عندما تشوّه مؤشرات الأداء السلوك",
+    "prompt": "Write 150–200 words evaluating the use of numerical targets to assess public services. Discuss their benefits, unintended incentives and safeguards.",
+    "instruction": "اكتب 150–200 كلمة تقيّم فيها استخدام الأهداف الرقمية لتقييم الخدمات العامة. ناقش فوائدها والحوافز غير المقصودة والضمانات الوقائية.",
+    "model": "Numerical targets can make public services more accountable by identifying delays and allowing managers to compare performance over time. However, a measure becomes problematic when meeting the target takes precedence over achieving the underlying objective. A service assessed solely by the number of enquiries resolved each day, for instance, may encourage staff to close straightforward cases quickly while postponing complex ones. The resulting statistics could suggest improvement even as the experience of vulnerable users deteriorates. Abandoning measurement altogether would nevertheless make it harder to identify persistent shortcomings or justify the allocation of additional resources. A more defensible approach would combine quantitative indicators with qualitative evidence, including feedback from users whose cases required substantial assistance. Managers should also examine how outcomes vary across different groups rather than relying exclusively on aggregate figures. Periodic reviews could establish whether particular targets are producing undesirable incentives and whether alternative measures would better reflect service quality. Ultimately, indicators should inform professional judgement rather than replace it. Their value depends on how accurately they represent the outcomes that the institution exists to deliver.",
+    "criteria": [
+      "Explain the value of measurement",
+      "Analyse unintended incentives",
+      "Propose safeguards and a qualified conclusion"
+    ]
   }
 ];

@@ -317,6 +317,41 @@ export const independentCatalog:readonly IndependentMeta[]=[
     "en": "Assess the value of online reviews",
     "ar": "تقييم قيمة المراجعات الإلكترونية",
     "skill": "writing"
+  },
+  {
+    "id": "writing-a1-breakfast",
+    "level": "A1",
+    "en": "My breakfast",
+    "ar": "وجبة إفطاري",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-a2-directions",
+    "level": "A2",
+    "en": "Directions to my house",
+    "ar": "إرشادات الوصول إلى منزلي",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-b1-mistake",
+    "level": "B1",
+    "en": "Learning from a mistake",
+    "ar": "التعلم من خطأ",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-b2-noise",
+    "level": "B2",
+    "en": "Responding to neighbourhood noise",
+    "ar": "التعامل مع الضوضاء في الحي",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-c1-metrics",
+    "level": "C1",
+    "en": "When performance measures distort behaviour",
+    "ar": "عندما تشوّه مؤشرات الأداء السلوك",
+    "skill": "writing"
   }
 ];
 export const independentById=new Map(independentCatalog.map(x=>[x.id,x]));
