@@ -545,5 +545,75 @@ export const independentWriting:WritingTask[]=[
       "Identify a practical compromise",
       "Develop a qualified evidence-oriented conclusion"
     ]
+  },
+  {
+    "id": "writing-a1-weekend",
+    "level": "A1",
+    "en": "My weekend",
+    "ar": "عطلة نهاية الأسبوع",
+    "prompt": "Write 30–50 words about your weekend. Say what you do, where you go and who you meet.",
+    "instruction": "اكتب 30–50 كلمة عن عطلة نهاية الأسبوع. اذكر ما تفعله وأين تذهب ومن تقابل.",
+    "model": "On Saturday I go to the park with my sister. We walk near the lake and buy some juice. On Sunday I stay at home and cook lunch. In the evening I call my friend.",
+    "criteria": [
+      "Describe weekend activities",
+      "Name a place",
+      "Say who you meet"
+    ]
+  },
+  {
+    "id": "writing-a2-appointment",
+    "level": "A2",
+    "en": "Change an appointment",
+    "ar": "تغيير موعد",
+    "prompt": "Write 50–70 words asking to change an appointment. Give a reason and suggest two alternative times.",
+    "instruction": "اكتب 50–70 كلمة تطلب فيها تغيير موعد. اذكر السبب واقترح وقتين بديلين.",
+    "model": "Hello, I have an appointment with you on Tuesday morning, but I need to take my mother to the station at that time. Could we meet on Wednesday at ten instead? I am also free on Thursday afternoon after three. Please let me know which time is better for you. Thank you for your understanding.",
+    "criteria": [
+      "Explain the reason",
+      "Offer two alternative times",
+      "Make a polite request"
+    ]
+  },
+  {
+    "id": "writing-b1-recipe",
+    "level": "B1",
+    "en": "Explain a favourite recipe",
+    "ar": "شرح وصفة مفضلة",
+    "prompt": "Write 80–120 words explaining how to prepare a simple meal. Include ingredients, ordered steps and a serving suggestion.",
+    "instruction": "اكتب 80–120 كلمة تشرح فيها طريقة إعداد وجبة بسيطة. اذكر المكونات والخطوات بالترتيب واقتراحاً للتقديم.",
+    "model": "My favourite quick meal is a vegetable omelette. You need two eggs, a small onion, a tomato, some oil and a little salt. First, chop the onion and tomato into small pieces. Heat the oil in a frying pan and cook the onion until it becomes soft. Next, add the tomato and stir for a minute. Beat the eggs in a bowl with the salt, then pour them into the pan. Cook until the eggs are completely set. Serve the omelette with bread and a fresh salad. You can also add herbs if you like.",
+    "criteria": [
+      "List ingredients",
+      "Sequence the preparation clearly",
+      "Suggest how to serve the meal"
+    ]
+  },
+  {
+    "id": "writing-b2-volunteer",
+    "level": "B2",
+    "en": "Recommend a volunteer programme",
+    "ar": "التوصية ببرنامج تطوعي",
+    "prompt": "Write 120–160 words recommending a volunteer programme for young adults. Explain two benefits, a challenge and a practical response.",
+    "instruction": "اكتب 120–160 كلمة توصي فيها ببرنامج تطوعي للشباب. اشرح فائدتين وتحدياً وحلاً عملياً.",
+    "model": "I recommend establishing a weekend gardening programme for young adults in our town. Participants could help maintain public gardens while learning practical skills from experienced volunteers. The programme would also create opportunities for people from different backgrounds to meet and work towards a shared goal. Unlike a formal course, it would allow participants to see the results of their efforts immediately. However, regular attendance might be difficult for those who have jobs or family responsibilities. To address this challenge, organisers should offer short shifts and allow volunteers to register for individual sessions rather than commit to every weekend. Basic equipment and clear instructions should be provided so that beginners can participate safely. A small trial involving one garden would help organisers understand demand before expanding the programme. Feedback from volunteers and local residents could guide future improvements.",
+    "criteria": [
+      "Explain two benefits",
+      "Address a realistic challenge",
+      "Recommend a feasible implementation"
+    ]
+  },
+  {
+    "id": "writing-c1-reviews",
+    "level": "C1",
+    "en": "Assess the value of online reviews",
+    "ar": "تقييم قيمة المراجعات الإلكترونية",
+    "prompt": "Write 150–200 words assessing whether online customer reviews should guide purchasing decisions. Consider bias, useful evidence and a balanced approach.",
+    "instruction": "اكتب 150–200 كلمة تقيّم فيها مدى ملاءمة الاعتماد على مراجعات العملاء الإلكترونية في قرارات الشراء. ناقش التحيز والأدلة المفيدة ونهجاً متوازناً.",
+    "model": "Online customer reviews can provide information that conventional product descriptions rarely convey, particularly concerning durability, usability and after-sales service. Nevertheless, their apparent independence should not be mistaken for reliability. People who have unusually positive or negative experiences may be more inclined to publish reviews, while incentives can influence the opinions that appear on a platform. Consequently, an average rating may conceal substantial differences in customer expectations and circumstances. A more informative approach is to examine recurring observations across detailed reviews, paying attention to whether reviewers describe comparable conditions of use. Recent comments may be especially relevant when a product has undergone significant changes, although older accounts can still reveal long-term weaknesses. Consumers should also distinguish factual descriptions from subjective preferences and consult independent testing where available. None of these precautions guarantees a satisfactory purchase, but together they reduce dependence on isolated anecdotes. Ultimately, reviews are best regarded as one source of evidence among several, rather than as a substitute for evaluating whether a product meets an individual's actual requirements.",
+    "criteria": [
+      "Evaluate selection and incentive bias",
+      "Explain how to identify useful evidence",
+      "Reach a nuanced conclusion"
+    ]
   }
 ];
