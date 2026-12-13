@@ -9,10 +9,10 @@ const wrap=data=>({format:'english-masterbook',schema:1,createdAt:new Date(at).t
 test('independent comprehension attempts preserve genuine choices and evidence without writing scores',()=>{
  let p=[];
  for(const q of [...independentReading,...independentListening])p=addIndependent(p,{id:q.id,choice:q.answer,at});
- assert.equal(p.length,20);assert.ok(validIndependent(p));assert.equal(independentEvidence(p,at).filter(x=>x.correct).length,20);
+ assert.equal(p.length,30);assert.ok(validIndependent(p));assert.equal(independentEvidence(p,at).filter(x=>x.correct).length,30);
  const wrong={id:r.id,choice:(r.answer+1)%3,at:at+1};const next=addIndependent(p,wrong);
- assert.equal(p.length,20);assert.equal(next.length,21);assert.equal(latestIndependent(next,r.id).choice,wrong.choice);
- assert.equal(independentEvidence(next,at+1).at(-1).correct,false);assert.equal(independentEvidence(next,at).length,20);
+ assert.equal(p.length,30);assert.equal(next.length,31);assert.equal(latestIndependent(next,r.id).choice,wrong.choice);
+ assert.equal(independentEvidence(next,at+1).at(-1).correct,false);assert.equal(independentEvidence(next,at).length,30);
  assert.equal(addIndependent(next,wrong),next);
  for(const a of [{id:independentWriting[0].id,choice:0,at},{id:l.id,choice:3,at},{id:r.id,choice:0,at:-1},{id:'v5-word-594',choice:0,at},{id:r.id,choice:0,at,correct:true}]){assert.equal(validIndependent([a]),false);assert.equal(addIndependent(next,a),next);}
  assert.equal(validIndependent([wrong,wrong]),false);

@@ -201,6 +201,106 @@ export const independentReading:Comprehension[]=[
       "en": "The author recommends considering selection processes as well as surviving records.",
       "ar": "يوصي الكاتب بالنظر في عمليات الانتقاء إلى جانب السجلات الباقية."
     }
+  },
+  {
+    "id": "v5-read-a1-park",
+    "level": "A1",
+    "en": "A morning in the park",
+    "ar": "صباح في الحديقة",
+    "skill": "reading",
+    "passage": "Ali goes to the park on Sunday morning. He takes a bottle of water and an apple. He walks with his sister for thirty minutes. Then they sit under a tree and eat their snacks.",
+    "translation": "يذهب علي إلى الحديقة صباح الأحد. يأخذ زجاجة ماء وتفاحة. يمشي مع أخته لمدة ثلاثين دقيقة. ثم يجلسان تحت شجرة ويتناولان وجبتيهما الخفيفتين.",
+    "prompt": "Who walks with Ali?",
+    "options": [
+      "His brother",
+      "His sister",
+      "His father"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "He walks with his sister.",
+      "ar": "يمشي مع أخته."
+    }
+  },
+  {
+    "id": "v5-read-a2-course",
+    "level": "A2",
+    "en": "An evening art course",
+    "ar": "دورة فن مسائية",
+    "skill": "reading",
+    "passage": "Nora signed up for an evening art course at the community centre. The first class was about drawing everyday objects. She brought pencils from home, but the teacher provided paper. Nora enjoyed the lesson and decided to practise drawing a different object every evening before the next class.",
+    "translation": "سجلت نورة في دورة فن مسائية في المركز المجتمعي. كان الدرس الأول عن رسم الأشياء اليومية. أحضرت أقلام الرصاص من المنزل، لكن المعلمة وفرت الورق. استمتعت نورة بالدرس وقررت التدرب على رسم شيء مختلف كل مساء قبل الدرس التالي.",
+    "prompt": "What did the teacher provide?",
+    "options": [
+      "Pencils",
+      "Paint",
+      "Paper"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The teacher provided the paper.",
+      "ar": "وفرت المعلمة الورق."
+    }
+  },
+  {
+    "id": "v5-read-b1-hiking",
+    "level": "B1",
+    "en": "Preparing for a group walk",
+    "ar": "الاستعداد لنزهة مشي جماعية",
+    "skill": "reading",
+    "passage": "A group of friends planned a walk in the hills. Their original route was quite long, but one friend had never been hiking before. Rather than leave anyone behind, they chose a shorter path with several places to rest. They checked the weather, packed lunch and agreed to walk at a comfortable pace. The trip took less time than expected, so they stopped at a village cafe afterwards.",
+    "translation": "خططت مجموعة من الأصدقاء لنزهة مشي في التلال. كان مسارهم الأصلي طويلاً نسبياً، لكن أحد الأصدقاء لم يسبق له المشي في الطبيعة. وبدلاً من ترك أي شخص خلفهم، اختاروا مساراً أقصر فيه عدة أماكن للراحة. تحققوا من الطقس وجهزوا الغداء واتفقوا على المشي بسرعة مريحة. استغرقت الرحلة وقتاً أقل من المتوقع، فتوقفوا بعدها في مقهى بالقرية.",
+    "prompt": "Why did they choose a shorter route?",
+    "options": [
+      "To accommodate a less experienced walker",
+      "To avoid bringing lunch",
+      "To reach the cafe before it opened"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "They wanted everyone, including the beginner, to enjoy the walk.",
+      "ar": "أرادوا أن يستمتع الجميع بالنزهة، بمن فيهم المبتدئ."
+    }
+  },
+  {
+    "id": "v5-read-b2-food-waste",
+    "level": "B2",
+    "en": "Reducing waste in a shared kitchen",
+    "ar": "الحد من الهدر في مطبخ مشترك",
+    "skill": "reading",
+    "passage": "Residents of a shared house noticed that food was often thrown away because nobody remembered who had bought it or when it needed to be used. They introduced a labelled shelf for items that everyone could share and agreed to plan meals together once a week. Initially, some residents worried that the system would limit their freedom to shop. In practice, it reduced unnecessary purchases while allowing each person to keep private items separately. The arrangement worked because the rules were simple and participation was voluntary.",
+    "translation": "لاحظ سكان منزل مشترك أن الطعام كثيراً ما يُرمى لأن أحداً لا يتذكر من اشتراه أو متى ينبغي استخدامه. خصصوا رفاً يحمل ملصقاً للأطعمة التي يمكن للجميع مشاركتها واتفقوا على التخطيط للوجبات معاً مرة في الأسبوع. في البداية خشي بعض السكان أن يحد النظام من حريتهم في التسوق. لكن عملياً قلل المشتريات غير الضرورية مع السماح لكل شخص بالاحتفاظ بأغراضه الخاصة منفصلة. نجح الترتيب لأن القواعد كانت بسيطة والمشاركة طوعية.",
+    "prompt": "What helped the arrangement succeed?",
+    "options": [
+      "Strict control of everyone's purchases",
+      "Simple rules and voluntary participation",
+      "Removing all private food storage"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The arrangement balanced shared resources with individual choice.",
+      "ar": "حقق الترتيب توازناً بين الموارد المشتركة وحرية الاختيار الفردي."
+    }
+  },
+  {
+    "id": "v5-read-c1-translation",
+    "level": "C1",
+    "en": "The limits of literal translation",
+    "ar": "حدود الترجمة الحرفية",
+    "skill": "reading",
+    "passage": "A translator working on a collection of humorous essays faced a recurring dilemma. Reproducing every phrase literally preserved the surface structure of the original, but often failed to convey its intended humour. Replacing culturally specific references with familiar alternatives made the essays more accessible, yet risked obscuring the setting in which they were written. Rather than adopt a single rule, the translator considered the function of each passage. Where the cultural reference was essential to the author's argument, it was retained with a brief explanation. Where the joke depended primarily on wordplay, a carefully chosen equivalent could be more faithful to the intended effect than a literal rendering.",
+    "translation": "واجه مترجم يعمل على مجموعة مقالات فكاهية معضلة متكررة. حافظت ترجمة كل عبارة حرفياً على البنية الظاهرية للأصل، لكنها كثيراً ما أخفقت في نقل الفكاهة المقصودة. وجعل استبدال الإشارات الثقافية الخاصة ببدائل مألوفة المقالات أسهل فهماً، لكنه هدد بإخفاء السياق الذي كُتبت فيه. وبدلاً من اعتماد قاعدة واحدة، نظر المترجم في وظيفة كل مقطع. فعندما كانت الإشارة الثقافية ضرورية لحجة الكاتب، أبقاها مع شرح موجز. وعندما اعتمدت النكتة أساساً على التلاعب بالألفاظ، كان اختيار مقابل مدروس أكثر وفاءً للأثر المقصود من الترجمة الحرفية.",
+    "prompt": "Which principle guided the translator's decisions?",
+    "options": [
+      "Always preserve the original wording",
+      "Always replace unfamiliar cultural references",
+      "Consider the purpose and intended effect of each passage"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The translator chose a strategy according to each passage's function.",
+      "ar": "اختار المترجم الاستراتيجية وفق وظيفة كل مقطع."
+    }
   }
 ];
 export const independentListening:Comprehension[]=[
@@ -402,6 +502,106 @@ export const independentListening:Comprehension[]=[
     "explanation": {
       "en": "Immediate satisfaction does not establish lasting learning or application.",
       "ar": "لا يثبت الرضا الفوري استمرار التعلم أو تطبيقه."
+    }
+  },
+  {
+    "id": "v5-listen-a1-station",
+    "level": "A1",
+    "en": "A train announcement",
+    "ar": "إعلان عن قطار",
+    "skill": "listening",
+    "audio": "The train to York leaves from platform three at ten o'clock. Please have your ticket ready.",
+    "translation": "يغادر القطار المتجه إلى يورك من الرصيف الثالث عند الساعة العاشرة. يرجى تجهيز تذكرتكم.",
+    "prompt": "Which platform does the train leave from?",
+    "options": [
+      "Platform three",
+      "Platform two",
+      "Platform ten"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "The announcement says platform three.",
+      "ar": "يذكر الإعلان الرصيف الثالث."
+    }
+  },
+  {
+    "id": "v5-listen-a2-clothes",
+    "level": "A2",
+    "en": "Trying on a jacket",
+    "ar": "تجربة ارتداء سترة",
+    "skill": "listening",
+    "audio": "This jacket is available in blue and green. We don't have your size in blue today, but we have a green one you can try on. The blue jackets will arrive next Monday.",
+    "translation": "تتوفر هذه السترة باللونين الأزرق والأخضر. لا يتوفر مقاسك باللون الأزرق اليوم، لكن لدينا سترة خضراء يمكنك تجربتها. ستصل السترات الزرقاء يوم الاثنين المقبل.",
+    "prompt": "Which jacket can the customer try on today?",
+    "options": [
+      "A blue jacket",
+      "A green jacket",
+      "A black jacket"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The green jacket is available in the customer's size.",
+      "ar": "السترة الخضراء متوفرة بمقاس الزبون."
+    }
+  },
+  {
+    "id": "v5-listen-b1-class",
+    "level": "B1",
+    "en": "An extra practice session",
+    "ar": "جلسة تدريب إضافية",
+    "skill": "listening",
+    "audio": "Just a reminder that our usual photography class finishes next week. Several students asked for more practice with outdoor lighting, so I have arranged an optional session on Saturday morning. It is included in the course fee. If you want to join us, please send me a message by Thursday so I know how many people to expect.",
+    "translation": "أذكركم بأن دورة التصوير المعتادة تنتهي الأسبوع المقبل. طلب عدة طلاب مزيداً من التدريب على الإضاءة الخارجية، لذلك رتبت جلسة اختيارية صباح السبت. وهي مشمولة في رسوم الدورة. إذا أردتم الانضمام إلينا، يرجى إرسال رسالة إلي بحلول الخميس حتى أعرف عدد الحاضرين المتوقع.",
+    "prompt": "Why should students send a message by Thursday?",
+    "options": [
+      "To pay an additional fee",
+      "To receive their final grades",
+      "To help the teacher estimate attendance"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The teacher needs to know how many people will attend.",
+      "ar": "تحتاج المعلمة إلى معرفة عدد الأشخاص الذين سيحضرون."
+    }
+  },
+  {
+    "id": "v5-listen-b2-booking",
+    "level": "B2",
+    "en": "A holiday booking update",
+    "ar": "تحديث حجز عطلة",
+    "skill": "listening",
+    "audio": "I'm getting in touch regarding your cottage reservation. The owners have offered you an earlier check-in because the previous guests are leaving on Thursday rather than Friday. There is no extra charge, but the cleaning team still needs until midday to prepare the property. If you prefer your original arrival time, no action is required. Otherwise, please confirm the new time with us before travelling.",
+    "translation": "أتواصل معكم بشأن حجز الكوخ. عرض المالكون عليكم تسجيل دخول أبكر لأن الضيوف السابقين سيغادرون يوم الخميس بدلاً من الجمعة. لا توجد رسوم إضافية، لكن فريق التنظيف يحتاج حتى الظهر لتجهيز المكان. إذا كنتم تفضلون وقت الوصول الأصلي فلا يلزم اتخاذ أي إجراء. وإلا يرجى تأكيد الوقت الجديد معنا قبل السفر.",
+    "prompt": "What must guests do if they want the earlier check-in?",
+    "options": [
+      "Confirm the new arrival time",
+      "Pay for extra cleaning",
+      "Cancel the original reservation"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Guests only need to confirm if they want to change the arrival time.",
+      "ar": "لا يحتاج الضيوف إلى التأكيد إلا إذا أرادوا تغيير وقت الوصول."
+    }
+  },
+  {
+    "id": "v5-listen-c1-design",
+    "level": "C1",
+    "en": "Assessing a design proposal",
+    "ar": "تقييم مقترح تصميم",
+    "skill": "listening",
+    "audio": "The proposed redesign is visually appealing, and I can see why it has attracted enthusiastic feedback. My concern is that the consultation has mainly involved people who already use the service regularly. Those who find the current layout confusing may have stopped using it altogether and are therefore absent from the sample. Before approving the redesign, I would like us to observe a group of unfamiliar users completing everyday tasks. Their difficulties might reveal issues that experienced users no longer notice.",
+    "translation": "التصميم الجديد المقترح جذاب بصرياً، وأتفهم سبب تلقيه آراء متحمسة. ما يقلقني هو أن المشاورات شملت في الغالب أشخاصاً يستخدمون الخدمة بانتظام بالفعل. وربما توقف من يجدون التصميم الحالي مربكاً عن استخدامه تماماً، ولذلك غابوا عن العينة. قبل اعتماد التصميم الجديد، أود أن نراقب مجموعة من المستخدمين غير المعتادين على الخدمة وهم ينجزون مهام يومية. فقد تكشف الصعوبات التي يواجهونها عن مشكلات لم يعد المستخدمون ذوو الخبرة يلاحظونها.",
+    "prompt": "What limitation in the consultation concerns the speaker?",
+    "options": [
+      "The redesign has received no feedback",
+      "The sample may exclude people who struggled with the service",
+      "Experienced users were deliberately excluded"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Regular users may not represent people who found the service difficult and stopped using it.",
+      "ar": "قد لا يمثل المستخدمون المنتظمون الأشخاص الذين وجدوا الخدمة صعبة وتوقفوا عن استخدامها."
     }
   }
 ];

@@ -74,6 +74,41 @@ export const independentCatalog:readonly IndependentMeta[]=[
     "skill": "reading"
   },
   {
+    "id": "v5-read-a1-park",
+    "level": "A1",
+    "en": "A morning in the park",
+    "ar": "صباح في الحديقة",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-a2-course",
+    "level": "A2",
+    "en": "An evening art course",
+    "ar": "دورة فن مسائية",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-b1-hiking",
+    "level": "B1",
+    "en": "Preparing for a group walk",
+    "ar": "الاستعداد لنزهة مشي جماعية",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-b2-food-waste",
+    "level": "B2",
+    "en": "Reducing waste in a shared kitchen",
+    "ar": "الحد من الهدر في مطبخ مشترك",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-c1-translation",
+    "level": "C1",
+    "en": "The limits of literal translation",
+    "ar": "حدود الترجمة الحرفية",
+    "skill": "reading"
+  },
+  {
     "id": "v5-listen-a1-shop",
     "level": "A1",
     "en": "Shop opening hours",
@@ -141,6 +176,41 @@ export const independentCatalog:readonly IndependentMeta[]=[
     "level": "C1",
     "en": "Reviewing a workshop",
     "ar": "تقييم ورشة عمل",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-a1-station",
+    "level": "A1",
+    "en": "A train announcement",
+    "ar": "إعلان عن قطار",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-a2-clothes",
+    "level": "A2",
+    "en": "Trying on a jacket",
+    "ar": "تجربة ارتداء سترة",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-b1-class",
+    "level": "B1",
+    "en": "An extra practice session",
+    "ar": "جلسة تدريب إضافية",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-b2-booking",
+    "level": "B2",
+    "en": "A holiday booking update",
+    "ar": "تحديث حجز عطلة",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-c1-design",
+    "level": "C1",
+    "en": "Assessing a design proposal",
+    "ar": "تقييم مقترح تصميم",
     "skill": "listening"
   },
   {
