@@ -301,6 +301,106 @@ export const independentReading:Comprehension[]=[
       "en": "The translator chose a strategy according to each passage's function.",
       "ar": "اختار المترجم الاستراتيجية وفق وظيفة كل مقطع."
     }
+  },
+  {
+    "id": "v5-read-a1-school",
+    "level": "A1",
+    "en": "A school bag",
+    "ar": "حقيبة مدرسية",
+    "skill": "reading",
+    "passage": "Lina has a new green school bag. She puts two books, a pencil and a bottle of water in it. Her lunch is in a yellow box. She walks to school with her sister every morning.",
+    "translation": "لدى لينا حقيبة مدرسية خضراء جديدة. تضع فيها كتابين وقلم رصاص وزجاجة ماء. غداؤها في علبة صفراء. تذهب سيراً إلى المدرسة مع أختها كل صباح.",
+    "prompt": "What colour is Lina's lunch box?",
+    "options": [
+      "Yellow",
+      "Green",
+      "Blue"
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Her lunch is in a yellow box.",
+      "ar": "غداؤها في علبة صفراء."
+    }
+  },
+  {
+    "id": "v5-read-a2-birthday",
+    "level": "A2",
+    "en": "A birthday surprise",
+    "ar": "مفاجأة عيد ميلاد",
+    "skill": "reading",
+    "passage": "On Friday, Adam planned a surprise for his friend Maya. He invited four friends to his flat and baked a chocolate cake. Maya thought they were going to watch a film together. When she arrived at seven, everyone was waiting in the living room. They ate the cake first and watched the film later.",
+    "translation": "خطط آدم يوم الجمعة لمفاجأة صديقته مايا. دعا أربعة أصدقاء إلى شقته وخبز كعكة بالشوكولاتة. ظنت مايا أنهما سيشاهدان فيلماً معاً. عندما وصلت في السابعة، كان الجميع ينتظرون في غرفة المعيشة. تناولوا الكعكة أولاً وشاهدوا الفيلم لاحقاً.",
+    "prompt": "What did the group do before watching the film?",
+    "options": [
+      "They went to a restaurant.",
+      "They ate the cake.",
+      "They bought a present."
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The group ate the cake before watching the film.",
+      "ar": "تناولت المجموعة الكعكة قبل مشاهدة الفيلم."
+    }
+  },
+  {
+    "id": "v5-read-b1-community-kitchen",
+    "level": "B1",
+    "en": "A community kitchen",
+    "ar": "مطبخ مجتمعي",
+    "skill": "reading",
+    "passage": "A neighbourhood group started a weekly cooking session at a community centre. At first, the organisers hoped to teach simple recipes to people who lived alone. However, several participants asked whether they could bring their own family recipes instead. The organisers changed the format: each week, a different person now demonstrates a dish, while the rest help prepare it. The group has also created a shared recipe notebook. The sessions have become less formal than originally planned, but attendance has increased because participants feel that their own knowledge is valued.",
+    "translation": "بدأت مجموعة من سكان الحي جلسة طبخ أسبوعية في مركز مجتمعي. في البداية، أمل المنظمون في تعليم وصفات بسيطة للأشخاص الذين يعيشون بمفردهم. لكن عدة مشاركين سألوا عما إذا كان بإمكانهم إحضار وصفاتهم العائلية بدلاً من ذلك. غيّر المنظمون طريقة الجلسات: يعرض الآن شخص مختلف كل أسبوع طريقة إعداد طبق، بينما يساعد الباقون في تحضيره. وأنشأت المجموعة أيضاً دفتراً مشتركاً للوصفات. أصبحت الجلسات أقل رسمية مما خُطط له أصلاً، لكن الحضور ازداد لأن المشاركين يشعرون بأن معارفهم موضع تقدير.",
+    "prompt": "Why did attendance increase?",
+    "options": [
+      "The centre lowered its fees.",
+      "The organisers offered longer lessons.",
+      "Participants could share their own knowledge."
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Participants became contributors rather than only learners.",
+      "ar": "أصبح المشاركون مساهمين لا مجرد متعلمين."
+    }
+  },
+  {
+    "id": "v5-read-b2-water-garden",
+    "level": "B2",
+    "en": "A garden that uses less water",
+    "ar": "حديقة تستهلك مياهاً أقل",
+    "skill": "reading",
+    "passage": "When a housing association decided to redesign its communal garden, residents initially disagreed about replacing the lawn. Some valued its appearance, while others pointed out that watering it during dry months was expensive. Instead of removing all the grass, the association kept a small central lawn for children and replaced the surrounding areas with drought-tolerant plants. Volunteers also installed a system to collect rainwater from a nearby roof. After one summer, water consumption had fallen, although maintenance costs had not yet decreased because the new plants needed regular care while becoming established. The committee therefore decided to evaluate the project over several seasons rather than judge it on the first year's figures alone.",
+    "translation": "عندما قررت جمعية سكنية إعادة تصميم حديقتها المشتركة، اختلف السكان في البداية بشأن استبدال المسطح العشبي. قدّر بعضهم مظهره، بينما أشار آخرون إلى ارتفاع تكلفة ريه خلال الأشهر الجافة. وبدلاً من إزالة العشب كله، أبقت الجمعية مساحة عشبية صغيرة في الوسط للأطفال واستبدلت المناطق المحيطة بنباتات تتحمل الجفاف. كما ركّب المتطوعون نظاماً لجمع مياه الأمطار من سطح قريب. بعد صيف واحد، انخفض استهلاك المياه، لكن تكاليف الصيانة لم تنخفض بعد لأن النباتات الجديدة احتاجت إلى رعاية منتظمة أثناء استقرارها. لذلك قررت اللجنة تقييم المشروع على مدى عدة فصول بدلاً من الحكم عليه استناداً إلى أرقام السنة الأولى وحدها.",
+    "prompt": "Why did the committee postpone its final evaluation?",
+    "options": [
+      "Early maintenance costs might not represent long-term performance.",
+      "Water consumption had increased.",
+      "Residents had decided to remove every plant."
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "The plants needed extra care during establishment, so first-year figures were incomplete evidence.",
+      "ar": "احتاجت النباتات إلى رعاية إضافية في مرحلة الاستقرار، ولذلك لم تكن أرقام السنة الأولى دليلاً كافياً."
+    }
+  },
+  {
+    "id": "v5-read-c1-historical-exhibits",
+    "level": "C1",
+    "en": "Uncertainty in historical exhibitions",
+    "ar": "عدم اليقين في المعارض التاريخية",
+    "skill": "reading",
+    "passage": "A museum preparing an exhibition on an abandoned settlement discovered that its collection contained several objects whose original purpose could not be established with certainty. Earlier catalogues had assigned precise functions to them, but subsequent scholarship suggested that these descriptions relied on assumptions rather than direct evidence. The curators debated whether to omit the objects or present them alongside competing interpretations. They eventually chose the latter approach, distinguishing what was known about each object from what could only be inferred. Some visitors initially found the labels less satisfying than conventional descriptions, yet interviews revealed that many appreciated seeing how historical knowledge is constructed. The exhibition demonstrated that communicating uncertainty need not undermine an institution's authority; it can instead help audiences understand the evidential basis and provisional nature of its claims.",
+    "translation": "اكتشف متحف يعد معرضاً عن مستوطنة مهجورة أن مجموعته تضم عدة قطع لا يمكن تحديد غرضها الأصلي على وجه اليقين. كانت الفهارس السابقة قد نسبت إليها وظائف محددة، لكن الدراسات اللاحقة أشارت إلى أن هذه الأوصاف استندت إلى افتراضات لا إلى أدلة مباشرة. ناقش القيّمون على المعرض ما إذا كان ينبغي استبعاد القطع أم عرضها إلى جانب تفسيرات متنافسة. اختاروا في النهاية النهج الثاني، فميّزوا بين ما هو معروف عن كل قطعة وما لا يمكن سوى استنتاجه. وجد بعض الزوار في البداية أن البطاقات التوضيحية أقل إرضاءً من الأوصاف التقليدية، إلا أن المقابلات كشفت أن كثيرين قدّروا معرفة كيفية بناء المعرفة التاريخية. وأظهر المعرض أن الإفصاح عن عدم اليقين لا يقوّض بالضرورة موثوقية المؤسسة، بل يمكن أن يساعد الجمهور على فهم الأساس الاستدلالي لادعاءاتها وطبيعتها القابلة للمراجعة.",
+    "prompt": "What does the exhibition suggest about institutional authority?",
+    "options": [
+      "Authority requires presenting a single definite interpretation.",
+      "Transparency about uncertainty can improve understanding of claims.",
+      "Uncertain objects should always be removed."
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "Showing evidence and its limitations helps visitors understand how claims are formed.",
+      "ar": "يساعد عرض الأدلة وحدودها الزوار على فهم كيفية بناء الادعاءات."
+    }
   }
 ];
 export const independentListening:Comprehension[]=[
@@ -602,6 +702,106 @@ export const independentListening:Comprehension[]=[
     "explanation": {
       "en": "Regular users may not represent people who found the service difficult and stopped using it.",
       "ar": "قد لا يمثل المستخدمون المنتظمون الأشخاص الذين وجدوا الخدمة صعبة وتوقفوا عن استخدامها."
+    }
+  },
+  {
+    "id": "v5-listen-a1-phone-call",
+    "level": "A1",
+    "en": "A call from a friend",
+    "ar": "مكالمة من صديق",
+    "skill": "listening",
+    "audio": "Hi, Sara. It's Emma. I'm at the cinema now. Our film starts at six thirty, not seven. I've got your ticket. Please meet me by the front door at six fifteen.",
+    "translation": "مرحباً سارة. معك إيما. أنا في السينما الآن. يبدأ فيلمنا في السادسة والنصف، وليس السابعة. تذكرتك معي. قابليني من فضلك عند الباب الأمامي في السادسة والربع.",
+    "prompt": "When should Sara meet Emma?",
+    "options": [
+      "At six thirty",
+      "At seven",
+      "At six fifteen"
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "Emma asks Sara to meet her at six fifteen.",
+      "ar": "تطلب إيما من سارة مقابلتها في السادسة والربع."
+    }
+  },
+  {
+    "id": "v5-listen-a2-dentist-message",
+    "level": "A2",
+    "en": "A change of appointment",
+    "ar": "تغيير موعد",
+    "skill": "listening",
+    "audio": "Hello, this is the receptionist at Oak Dental Clinic. I'm calling about your appointment on Tuesday morning. The dentist will be away that day, so we can offer you Wednesday at eleven or Thursday at two. Please call us before five today to confirm which time suits you. You don't need to book a new appointment online.",
+    "translation": "مرحباً، معك موظف الاستقبال في عيادة أوك للأسنان. أتصل بشأن موعدك صباح الثلاثاء. سيكون طبيب الأسنان غائباً ذلك اليوم، ولذلك يمكننا أن نعرض عليك الأربعاء في الحادية عشرة أو الخميس في الثانية. اتصل بنا قبل الخامسة اليوم لتأكيد الوقت الذي يناسبك. لا تحتاج إلى حجز موعد جديد عبر الإنترنت.",
+    "prompt": "What should the patient do today?",
+    "options": [
+      "Call the clinic to choose a new time.",
+      "Book a new appointment online.",
+      "Visit the clinic at two."
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "The receptionist asks the patient to call before five to confirm a new time.",
+      "ar": "يطلب موظف الاستقبال من المريض الاتصال قبل الخامسة لتأكيد موعد جديد."
+    }
+  },
+  {
+    "id": "v5-listen-b1-sports-centre",
+    "level": "B1",
+    "en": "An announcement at a sports centre",
+    "ar": "إعلان في مركز رياضي",
+    "skill": "listening",
+    "audio": "Good afternoon, everyone. A quick reminder for people attending the beginners' tennis course this weekend. Because the outdoor courts are being cleaned, Saturday's lesson will take place in the sports hall. Please wear shoes suitable for indoor use. You won't need to bring a racket if you don't own one; we have some available at reception. Sunday's lesson will return to the outdoor courts, as long as the weather stays dry. We will send a message on Saturday evening if anything changes.",
+    "translation": "مساء الخير للجميع. تذكير سريع لمن يحضرون دورة التنس للمبتدئين في نهاية هذا الأسبوع. بسبب تنظيف الملاعب الخارجية، سيقام درس السبت في الصالة الرياضية. يرجى ارتداء أحذية مناسبة للاستخدام داخل الصالة. لن تحتاجوا إلى إحضار مضرب إذا لم يكن لديكم واحد؛ تتوفر بعض المضارب في الاستقبال. سيعود درس الأحد إلى الملاعب الخارجية ما دام الطقس جافاً. سنرسل رسالة مساء السبت إذا تغير أي شيء.",
+    "prompt": "Where will Saturday's lesson take place?",
+    "options": [
+      "On the outdoor courts",
+      "In the sports hall",
+      "At reception"
+    ],
+    "answer": 1,
+    "explanation": {
+      "en": "The outdoor courts are being cleaned, so Saturday's lesson is indoors.",
+      "ar": "تُنظف الملاعب الخارجية، لذلك سيقام درس السبت داخل الصالة."
+    }
+  },
+  {
+    "id": "v5-listen-b2-book-club",
+    "level": "B2",
+    "en": "A book club organiser's message",
+    "ar": "رسالة من منظم نادٍ للكتاب",
+    "skill": "listening",
+    "audio": "Before we decide which book to discuss next month, I'd like to address the feedback from our last meeting. Several members said they struggled to finish the novel within two weeks, particularly those balancing work and family commitments. Rather than choose a shorter book every time, I suggest that we alternate between shorter and longer selections and allow an additional week for the latter. We could also circulate a few optional discussion questions in advance, so people who haven't finished reading can still contribute without having the ending revealed. Let me know whether that sounds workable before I finalise the schedule.",
+    "translation": "قبل أن نقرر الكتاب الذي سنناقشه الشهر المقبل، أود تناول الملاحظات الواردة من اجتماعنا الأخير. قال عدة أعضاء إنهم واجهوا صعوبة في إنهاء الرواية خلال أسبوعين، خصوصاً من يوازنون بين العمل والالتزامات العائلية. وبدلاً من اختيار كتاب أقصر في كل مرة، أقترح التناوب بين الكتب الأقصر والأطول وإتاحة أسبوع إضافي للأخيرة. ويمكننا أيضاً توزيع بعض أسئلة النقاش الاختيارية مسبقاً، حتى يتمكن من لم ينتهوا من القراءة من المشاركة دون كشف النهاية لهم. أخبروني ما إذا كان ذلك قابلاً للتطبيق قبل أن أعتمد الجدول.",
+    "prompt": "What change does the organiser suggest for longer books?",
+    "options": [
+      "Remove them from the reading list.",
+      "Discuss their endings in advance.",
+      "Allow an extra week to read them."
+    ],
+    "answer": 2,
+    "explanation": {
+      "en": "The organiser proposes alternating book lengths and giving more time for longer selections.",
+      "ar": "يقترح المنظم التناوب بين أطوال الكتب وإتاحة وقت إضافي للكتب الأطول."
+    }
+  },
+  {
+    "id": "v5-listen-c1-restoration",
+    "level": "C1",
+    "en": "Preserving a historic building",
+    "ar": "الحفاظ على مبنى تاريخي",
+    "skill": "listening",
+    "audio": "The difficulty with this restoration proposal is not simply the cost of replacing damaged materials. Some of the proposed alterations would make the building easier to maintain, but they would also remove features that reveal how it was originally constructed. We should distinguish between interventions necessary for public safety and changes made primarily for convenience. Wherever possible, I would favour repairs that can be reversed without damaging the original structure. That would preserve options for future conservators, who may have access to techniques we do not currently possess. I'm not arguing that the building should remain untouched; rather, our interventions should be proportionate to the problem and supported by a clear record of what has been changed.",
+    "translation": "لا تكمن صعوبة مقترح الترميم هذا في تكلفة استبدال المواد التالفة فحسب. فبعض التعديلات المقترحة ستجعل صيانة المبنى أسهل، لكنها ستزيل أيضاً سمات تكشف كيفية تشييده أصلاً. ينبغي أن نميز بين التدخلات الضرورية للسلامة العامة والتغييرات التي تُجرى أساساً للتيسير. وحيثما أمكن، أفضّل إصلاحات يمكن التراجع عنها دون إلحاق الضرر بالبنية الأصلية. فمن شأن ذلك إبقاء الخيارات مفتوحة أمام مختصي الترميم في المستقبل، الذين قد تتوفر لهم تقنيات لا نملكها حالياً. لا أدعو إلى ترك المبنى دون أي تدخل، بل إلى أن تتناسب تدخلاتنا مع المشكلة وتستند إلى سجل واضح لما تم تغييره.",
+    "prompt": "Why does the speaker favour reversible repairs?",
+    "options": [
+      "They preserve options for future conservation work.",
+      "They guarantee that all repairs will be cheaper.",
+      "They eliminate the need for safety improvements."
+    ],
+    "answer": 0,
+    "explanation": {
+      "en": "Future conservators may have better techniques, so reversible repairs preserve their choices.",
+      "ar": "قد تتوفر لمختصي الترميم مستقبلاً تقنيات أفضل، لذلك تحافظ الإصلاحات القابلة للتراجع على خياراتهم."
     }
   }
 ];

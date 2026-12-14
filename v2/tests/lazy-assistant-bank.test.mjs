@@ -9,7 +9,7 @@ import {readFile} from 'node:fs/promises';
 test('deduplicated JSON preserves every released question and metadata used by scoring',()=>{
  assert.equal(practiceV1.length,536);assert.equal(practiceV2.length,596);
  assert.equal(data.bodies.length,620);assert.equal(data.editions.flat().length,1132);
- assert.equal(metadata.size,full.size);assert.equal(practiceQuestions.length,2468);
+ assert.equal(metadata.size,full.size);assert.equal(practiceQuestions.length,2478);
  for(const q of practiceQuestions){
   const m=metadata.get(q.id);assert.ok(m,q.id);
   assert.equal(m.answer,q.answer);assert.equal(m.optionCount,q.options.length);

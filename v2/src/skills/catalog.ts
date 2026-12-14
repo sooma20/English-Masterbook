@@ -109,6 +109,41 @@ export const independentCatalog:readonly IndependentMeta[]=[
     "skill": "reading"
   },
   {
+    "id": "v5-read-a1-school",
+    "level": "A1",
+    "en": "A school bag",
+    "ar": "حقيبة مدرسية",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-a2-birthday",
+    "level": "A2",
+    "en": "A birthday surprise",
+    "ar": "مفاجأة عيد ميلاد",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-b1-community-kitchen",
+    "level": "B1",
+    "en": "A community kitchen",
+    "ar": "مطبخ مجتمعي",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-b2-water-garden",
+    "level": "B2",
+    "en": "A garden that uses less water",
+    "ar": "حديقة تستهلك مياهاً أقل",
+    "skill": "reading"
+  },
+  {
+    "id": "v5-read-c1-historical-exhibits",
+    "level": "C1",
+    "en": "Uncertainty in historical exhibitions",
+    "ar": "عدم اليقين في المعارض التاريخية",
+    "skill": "reading"
+  },
+  {
     "id": "v5-listen-a1-shop",
     "level": "A1",
     "en": "Shop opening hours",
@@ -211,6 +246,41 @@ export const independentCatalog:readonly IndependentMeta[]=[
     "level": "C1",
     "en": "Assessing a design proposal",
     "ar": "تقييم مقترح تصميم",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-a1-phone-call",
+    "level": "A1",
+    "en": "A call from a friend",
+    "ar": "مكالمة من صديق",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-a2-dentist-message",
+    "level": "A2",
+    "en": "A change of appointment",
+    "ar": "تغيير موعد",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-b1-sports-centre",
+    "level": "B1",
+    "en": "An announcement at a sports centre",
+    "ar": "إعلان في مركز رياضي",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-b2-book-club",
+    "level": "B2",
+    "en": "A book club organiser's message",
+    "ar": "رسالة من منظم نادٍ للكتاب",
+    "skill": "listening"
+  },
+  {
+    "id": "v5-listen-c1-restoration",
+    "level": "C1",
+    "en": "Preserving a historic building",
+    "ar": "الحفاظ على مبنى تاريخي",
     "skill": "listening"
   },
   {
