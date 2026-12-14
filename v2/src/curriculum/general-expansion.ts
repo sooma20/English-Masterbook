@@ -798,6 +798,216 @@ export const generalEntries=[
     "english": "Resilient",
     "arabic": "قادر على التعافي والصمود",
     "wordType": "Adjective"
+  },
+  {
+    "id": 708,
+    "category": "المحادثة اليومية",
+    "english": "Cat",
+    "arabic": "قط",
+    "wordType": "Noun"
+  },
+  {
+    "id": 709,
+    "category": "المحادثة اليومية",
+    "english": "Dog",
+    "arabic": "كلب",
+    "wordType": "Noun"
+  },
+  {
+    "id": 710,
+    "category": "المحادثة اليومية",
+    "english": "Bird",
+    "arabic": "طائر",
+    "wordType": "Noun"
+  },
+  {
+    "id": 711,
+    "category": "المحادثة اليومية",
+    "english": "Horse",
+    "arabic": "حصان",
+    "wordType": "Noun"
+  },
+  {
+    "id": 712,
+    "category": "المحادثة اليومية",
+    "english": "Rabbit",
+    "arabic": "أرنب",
+    "wordType": "Noun"
+  },
+  {
+    "id": 713,
+    "category": "المحادثة اليومية",
+    "english": "Duck",
+    "arabic": "بطة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 714,
+    "category": "المحادثة اليومية",
+    "english": "Drawing",
+    "arabic": "رسم",
+    "wordType": "Noun"
+  },
+  {
+    "id": 715,
+    "category": "المحادثة اليومية",
+    "english": "Photography",
+    "arabic": "تصوير فوتوغرافي",
+    "wordType": "Noun"
+  },
+  {
+    "id": 716,
+    "category": "المحادثة اليومية",
+    "english": "Gardening",
+    "arabic": "بستنة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 717,
+    "category": "المحادثة اليومية",
+    "english": "Knitting",
+    "arabic": "حياكة بالإبر",
+    "wordType": "Noun"
+  },
+  {
+    "id": 718,
+    "category": "المحادثة اليومية",
+    "english": "Dancing",
+    "arabic": "رقص",
+    "wordType": "Noun"
+  },
+  {
+    "id": 719,
+    "category": "المحادثة اليومية",
+    "english": "Camping",
+    "arabic": "تخييم",
+    "wordType": "Noun"
+  },
+  {
+    "id": 720,
+    "category": "المحادثة اليومية",
+    "english": "Semester",
+    "arabic": "فصل دراسي",
+    "wordType": "Noun"
+  },
+  {
+    "id": 721,
+    "category": "المحادثة اليومية",
+    "english": "Curriculum",
+    "arabic": "منهج دراسي",
+    "wordType": "Noun"
+  },
+  {
+    "id": 722,
+    "category": "المحادثة اليومية",
+    "english": "Revision",
+    "arabic": "مراجعة دراسية",
+    "wordType": "Noun"
+  },
+  {
+    "id": 723,
+    "category": "المحادثة اليومية",
+    "english": "Scholarship",
+    "arabic": "منحة دراسية",
+    "wordType": "Noun"
+  },
+  {
+    "id": 724,
+    "category": "المحادثة اليومية",
+    "english": "Attendance",
+    "arabic": "حضور",
+    "wordType": "Noun"
+  },
+  {
+    "id": 725,
+    "category": "المحادثة اليومية",
+    "english": "Assessment",
+    "arabic": "تقييم",
+    "wordType": "Noun"
+  },
+  {
+    "id": 726,
+    "category": "المحادثة اليومية",
+    "english": "Credibility",
+    "arabic": "مصداقية",
+    "wordType": "Noun"
+  },
+  {
+    "id": 727,
+    "category": "المحادثة اليومية",
+    "english": "Coverage",
+    "arabic": "تغطية إعلامية",
+    "wordType": "Noun"
+  },
+  {
+    "id": 728,
+    "category": "المحادثة اليومية",
+    "english": "Headline",
+    "arabic": "عنوان رئيسي",
+    "wordType": "Noun"
+  },
+  {
+    "id": 729,
+    "category": "المحادثة اليومية",
+    "english": "Misinformation",
+    "arabic": "معلومات خاطئة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 730,
+    "category": "المحادثة اليومية",
+    "english": "Disclosure",
+    "arabic": "إفصاح",
+    "wordType": "Noun"
+  },
+  {
+    "id": 731,
+    "category": "المحادثة اليومية",
+    "english": "Perspective",
+    "arabic": "وجهة نظر",
+    "wordType": "Noun"
+  },
+  {
+    "id": 732,
+    "category": "المحادثة اليومية",
+    "english": "Contend",
+    "arabic": "يجادل بأن",
+    "wordType": "Verb"
+  },
+  {
+    "id": 733,
+    "category": "المحادثة اليومية",
+    "english": "Concede",
+    "arabic": "يقرّ على مضض",
+    "wordType": "Verb"
+  },
+  {
+    "id": 734,
+    "category": "المحادثة اليومية",
+    "english": "Rebut",
+    "arabic": "يدحض حجة",
+    "wordType": "Verb"
+  },
+  {
+    "id": 735,
+    "category": "المحادثة اليومية",
+    "english": "Qualify",
+    "arabic": "يقيّد أو يتحفظ على",
+    "wordType": "Verb"
+  },
+  {
+    "id": 736,
+    "category": "المحادثة اليومية",
+    "english": "Elucidate",
+    "arabic": "يوضح ويجلي",
+    "wordType": "Verb"
+  },
+  {
+    "id": 737,
+    "category": "المحادثة اليومية",
+    "english": "Disentangle",
+    "arabic": "يفصل بين أمور متشابكة",
+    "wordType": "Verb"
   }
 ];
 export const generalUnits:Unit[]=[
@@ -1177,6 +1387,106 @@ export const generalUnits:Unit[]=[
           705,
           706,
           707
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a1-animals",
+    "category": "المحادثة اليومية",
+    "level": "A1",
+    "en": "Common animals",
+    "ar": "الحيوانات الشائعة",
+    "lessons": [
+      {
+        "id": "general-a1-animals-1",
+        "entryIds": [
+          708,
+          709,
+          710,
+          711,
+          712,
+          713
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a2-hobbies",
+    "category": "المحادثة اليومية",
+    "level": "A2",
+    "en": "Hobbies and creative activities",
+    "ar": "الهوايات والأنشطة الإبداعية",
+    "lessons": [
+      {
+        "id": "general-a2-hobbies-1",
+        "entryIds": [
+          714,
+          715,
+          716,
+          717,
+          718,
+          719
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b1-education",
+    "category": "المحادثة اليومية",
+    "level": "B1",
+    "en": "Learning and education",
+    "ar": "التعلم والتعليم",
+    "lessons": [
+      {
+        "id": "general-b1-education-1",
+        "entryIds": [
+          720,
+          721,
+          722,
+          723,
+          724,
+          725
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b2-media-literacy",
+    "category": "المحادثة اليومية",
+    "level": "B2",
+    "en": "Media and information literacy",
+    "ar": "الثقافة الإعلامية والمعلوماتية",
+    "lessons": [
+      {
+        "id": "general-b2-media-literacy-1",
+        "entryIds": [
+          726,
+          727,
+          728,
+          729,
+          730,
+          731
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-c1-reasoning-precision",
+    "category": "المحادثة اليومية",
+    "level": "C1",
+    "en": "Reasoning and precise argumentation",
+    "ar": "الاستدلال ودقة الحجاج",
+    "lessons": [
+      {
+        "id": "general-c1-reasoning-precision-1",
+        "entryIds": [
+          732,
+          733,
+          734,
+          735,
+          736,
+          737
         ]
       }
     ]
