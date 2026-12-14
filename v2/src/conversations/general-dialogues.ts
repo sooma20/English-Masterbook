@@ -645,5 +645,650 @@ export const generalConversations:Conversation[]=[
         }
       }
     ]
+  },
+  {
+    "id": "general-clothes-shop",
+    "level": "A1",
+    "category": "daily",
+    "en": "Buying a sweater",
+    "ar": "شراء سترة",
+    "speakers": [
+      {
+        "en": "Customer",
+        "ar": "زبون"
+      },
+      {
+        "en": "Shop assistant",
+        "ar": "موظف المتجر"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": 0,
+        "en": "Hello. Do you have this sweater in blue?",
+        "ar": "مرحباً. هل لديكم هذه السترة باللون الأزرق؟",
+        "options": [
+          "Hello. Do you have this sweater in blue?",
+          "Hello. Do you have this sweater in green?",
+          "Hello. Do you have these trousers in blue?"
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 1,
+        "en": "Yes. What size do you need?",
+        "ar": "نعم. ما المقاس الذي تحتاجه؟",
+        "options": [
+          "No. We only have green.",
+          "Yes. What size do you need?",
+          "Yes. Would you like a hat too?"
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 0,
+        "en": "Medium, please. Can I try it on?",
+        "ar": "مقاس متوسط، من فضلك. هل يمكنني تجربتها؟",
+        "options": [
+          "Small, please. Can I pay now?",
+          "Large, please. Can I see a coat?",
+          "Medium, please. Can I try it on?"
+        ],
+        "answer": 2
+      },
+      {
+        "speaker": 1,
+        "en": "Of course. The fitting room is on the right.",
+        "ar": "بالتأكيد. غرفة القياس على اليمين.",
+        "options": [
+          "Of course. The fitting room is on the right.",
+          "Of course. The fitting room is on the left.",
+          "Sorry. The fitting room is closed."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 0,
+        "en": "It fits well. How much is it?",
+        "ar": "مقاسها مناسب. كم سعرها؟",
+        "options": [
+          "It is too small. Do you have a large one?",
+          "It fits well. How much is it?",
+          "It is too big. Do you have a smaller one?"
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 1,
+        "en": "It is forty riyals.",
+        "ar": "سعرها أربعون ريالاً.",
+        "options": [
+          "It is fifty riyals.",
+          "It is twenty riyals.",
+          "It is forty riyals."
+        ],
+        "answer": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "en": "sweater",
+        "ar": "سترة صوفية"
+      },
+      {
+        "en": "try on",
+        "ar": "يجرّب الملابس"
+      },
+      {
+        "en": "fitting room",
+        "ar": "غرفة القياس"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "choice",
+        "prompt": "What size does the customer ask for?",
+        "options": [
+          "Medium",
+          "Small",
+          "Large"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "The customer asks for medium.",
+          "ar": "يطلب الزبون المقاس المتوسط."
+        }
+      },
+      {
+        "kind": "blank",
+        "prompt": "Can I try it ___?",
+        "options": [
+          "at",
+          "on",
+          "in"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "Try on means put on clothing to check the fit.",
+          "ar": "try on تعني ارتداء الملابس لتجربة مقاسها."
+        }
+      }
+    ]
+  },
+  {
+    "id": "general-library-membership",
+    "level": "A2",
+    "category": "daily",
+    "en": "Joining a library",
+    "ar": "الاشتراك في مكتبة",
+    "speakers": [
+      {
+        "en": "Visitor",
+        "ar": "زائر"
+      },
+      {
+        "en": "Librarian",
+        "ar": "أمين المكتبة"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": 0,
+        "en": "I would like to join the library. What do I need?",
+        "ar": "أود الاشتراك في المكتبة. ماذا أحتاج؟",
+        "options": [
+          "I would like to join the library. What do I need?",
+          "I would like to renew my library card.",
+          "I would like to return these books."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 1,
+        "en": "You need to show your ID and fill in this form.",
+        "ar": "عليك إبراز هويتك وتعبئة هذا النموذج.",
+        "options": [
+          "You need to bring a library card from another town.",
+          "You need to show your ID and fill in this form.",
+          "You only need to pay a fee online."
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 0,
+        "en": "Is there a fee for becoming a member?",
+        "ar": "هل توجد رسوم للاشتراك؟",
+        "options": [
+          "Is there a fee for returning books late?",
+          "Is there a fee for printing documents?",
+          "Is there a fee for becoming a member?"
+        ],
+        "answer": 2
+      },
+      {
+        "speaker": 1,
+        "en": "No, membership is free for local residents.",
+        "ar": "لا، العضوية مجانية لسكان المنطقة.",
+        "options": [
+          "No, membership is free for local residents.",
+          "Yes, membership costs twenty riyals.",
+          "No, membership is only available to students."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 0,
+        "en": "How long can I keep the books?",
+        "ar": "كم مدة استعارة الكتب؟",
+        "options": [
+          "How many books can I borrow at once?",
+          "How long can I keep the books?",
+          "Where can I find the history books?"
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 1,
+        "en": "You can borrow them for three weeks.",
+        "ar": "يمكنك استعارتها لمدة ثلاثة أسابيع.",
+        "options": [
+          "You can borrow them for one week.",
+          "You can borrow them for two months.",
+          "You can borrow them for three weeks."
+        ],
+        "answer": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "en": "fill in",
+        "ar": "يعبّئ"
+      },
+      {
+        "en": "membership",
+        "ar": "عضوية"
+      },
+      {
+        "en": "borrow",
+        "ar": "يستعير"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "choice",
+        "prompt": "How long is the loan period?",
+        "options": [
+          "One week",
+          "Three weeks",
+          "Two months"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The librarian says books can be borrowed for three weeks.",
+          "ar": "يقول أمين المكتبة إن مدة الاستعارة ثلاثة أسابيع."
+        }
+      },
+      {
+        "kind": "blank",
+        "prompt": "Membership is free ___ local residents.",
+        "options": [
+          "by",
+          "from",
+          "for"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Free for identifies who does not have to pay.",
+          "ar": "free for تحدد الفئة التي لا تدفع رسوماً."
+        }
+      }
+    ]
+  },
+  {
+    "id": "general-neighbour-noise",
+    "level": "B1",
+    "category": "daily",
+    "en": "Discussing noise with a neighbour",
+    "ar": "مناقشة الضوضاء مع جار",
+    "speakers": [
+      {
+        "en": "Resident",
+        "ar": "ساكن"
+      },
+      {
+        "en": "Neighbour",
+        "ar": "جار"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": 0,
+        "en": "Could we talk about the music last night? I had trouble sleeping.",
+        "ar": "هل يمكننا التحدث عن الموسيقى ليلة أمس؟ واجهت صعوبة في النوم.",
+        "options": [
+          "Could we talk about the music last night? I had trouble sleeping.",
+          "Could we talk about the rubbish outside?",
+          "Could we talk about the parking space?"
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 1,
+        "en": "I'm sorry. I didn't realise it was that loud.",
+        "ar": "أنا آسف. لم أدرك أنها كانت مرتفعة إلى هذه الدرجة.",
+        "options": [
+          "I'm sorry. I thought the music had stopped by eight.",
+          "I'm sorry. I didn't realise it was that loud.",
+          "I'm sorry. I was away all evening."
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 0,
+        "en": "I understand. Could you turn it down after ten in the evening?",
+        "ar": "أتفهم ذلك. هل يمكنك خفض صوتها بعد العاشرة مساءً؟",
+        "options": [
+          "I understand. Could you turn it down after six?",
+          "I understand. Could you move the speakers outside?",
+          "I understand. Could you turn it down after ten in the evening?"
+        ],
+        "answer": 2
+      },
+      {
+        "speaker": 1,
+        "en": "Absolutely. I'll use headphones if I want to listen later.",
+        "ar": "بالتأكيد. سأستخدم سماعات الرأس إذا أردت الاستماع في وقت متأخر.",
+        "options": [
+          "Absolutely. I'll use headphones if I want to listen later.",
+          "Absolutely. I'll move the speakers into the hallway.",
+          "Absolutely. I'll only play music before midnight."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 0,
+        "en": "Thanks. I appreciate your understanding.",
+        "ar": "شكراً. أقدّر تفهمك.",
+        "options": [
+          "Thanks. I'll ask you to stop playing music completely.",
+          "Thanks. I appreciate your understanding.",
+          "Thanks. I'll speak to the landlord instead."
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 1,
+        "en": "No problem. Please let me know if it happens again.",
+        "ar": "لا مشكلة. أخبرني من فضلك إذا حدث ذلك مجدداً.",
+        "options": [
+          "No problem. Please contact the landlord next time.",
+          "No problem. Please leave a note every morning.",
+          "No problem. Please let me know if it happens again."
+        ],
+        "answer": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "en": "have trouble",
+        "ar": "يواجه صعوبة"
+      },
+      {
+        "en": "turn down",
+        "ar": "يخفض الصوت"
+      },
+      {
+        "en": "headphones",
+        "ar": "سماعات رأس"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "choice",
+        "prompt": "What solution does the neighbour offer?",
+        "options": [
+          "Moving the speakers outside",
+          "Stopping all music permanently",
+          "Using headphones late at night"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "The neighbour offers to use headphones when listening later.",
+          "ar": "يعرض الجار استخدام سماعات الرأس عند الاستماع في وقت متأخر."
+        }
+      },
+      {
+        "kind": "blank",
+        "prompt": "Could you turn it ___ after ten?",
+        "options": [
+          "down",
+          "over",
+          "into"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "Turn down means reduce the volume.",
+          "ar": "turn down تعني خفض مستوى الصوت."
+        }
+      }
+    ]
+  },
+  {
+    "id": "general-repair-cafe",
+    "level": "B2",
+    "category": "daily",
+    "en": "Planning a community repair café",
+    "ar": "التخطيط لفعالية إصلاح مجتمعية",
+    "speakers": [
+      {
+        "en": "Organiser",
+        "ar": "منظم"
+      },
+      {
+        "en": "Volunteer",
+        "ar": "متطوع"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": 0,
+        "en": "I'd like to organise a repair café where residents can bring broken household items.",
+        "ar": "أود تنظيم فعالية إصلاح مجتمعية يستطيع السكان فيها إحضار الأغراض المنزلية المعطلة.",
+        "options": [
+          "I'd like to organise a repair café where residents can bring broken household items.",
+          "I'd like to organise a market where residents sell new household items.",
+          "I'd like to arrange a lecture about buying household appliances."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 1,
+        "en": "That's a promising idea, provided we recruit volunteers with the right skills.",
+        "ar": "هذه فكرة واعدة، شريطة استقطاب متطوعين ذوي مهارات مناسبة.",
+        "options": [
+          "That's a promising idea, provided we charge every visitor a high fee.",
+          "That's a promising idea, provided we recruit volunteers with the right skills.",
+          "That's a promising idea, provided we exclude all local residents."
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 0,
+        "en": "We could start with clothing and bicycles rather than electrical appliances.",
+        "ar": "يمكننا البدء بالملابس والدراجات بدلاً من الأجهزة الكهربائية.",
+        "options": [
+          "We could start with electrical appliances only.",
+          "We could start by repairing furniture and cars.",
+          "We could start with clothing and bicycles rather than electrical appliances."
+        ],
+        "answer": 2
+      },
+      {
+        "speaker": 1,
+        "en": "That would limit the risks and make the first session easier to manage.",
+        "ar": "سيحد ذلك من المخاطر ويسهّل إدارة الجلسة الأولى.",
+        "options": [
+          "That would limit the risks and make the first session easier to manage.",
+          "That would increase the number of specialist tools required.",
+          "That would make the first session impossible to manage."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 0,
+        "en": "Let's ask visitors to book a time slot so we don't get overwhelmed.",
+        "ar": "لنطلب من الزوار حجز فترة زمنية حتى لا نتعرض لضغط يفوق قدرتنا.",
+        "options": [
+          "Let's invite every visitor to arrive at the same time.",
+          "Let's ask visitors to book a time slot so we don't get overwhelmed.",
+          "Let's reserve time slots only for the organisers."
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 1,
+        "en": "Agreed. We can review the feedback before expanding the event.",
+        "ar": "متفقون. يمكننا مراجعة الملاحظات قبل توسيع الفعالية.",
+        "options": [
+          "Agreed. We should expand the event before collecting feedback.",
+          "Agreed. We can cancel the event without consulting anyone.",
+          "Agreed. We can review the feedback before expanding the event."
+        ],
+        "answer": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "en": "provided",
+        "ar": "شريطة أن"
+      },
+      {
+        "en": "time slot",
+        "ar": "فترة زمنية محددة"
+      },
+      {
+        "en": "overwhelmed",
+        "ar": "مثقل بما يفوق القدرة"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "choice",
+        "prompt": "Why do they want visitors to book time slots?",
+        "options": [
+          "To manage visitor numbers",
+          "To increase the price",
+          "To exclude local residents"
+        ],
+        "answer": 0,
+        "explanation": {
+          "en": "Booking slots helps prevent the team from being overwhelmed.",
+          "ar": "يساعد حجز الفترات الزمنية على منع الضغط المفرط على الفريق."
+        }
+      },
+      {
+        "kind": "blank",
+        "prompt": "We can review the feedback before ___ the event.",
+        "options": [
+          "expand",
+          "expanding",
+          "expanded"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "Before can be followed by an -ing form.",
+          "ar": "يمكن أن تأتي صيغة ing بعد before."
+        }
+      }
+    ]
+  },
+  {
+    "id": "general-public-space",
+    "level": "C1",
+    "category": "daily",
+    "en": "Balancing access to public space",
+    "ar": "الموازنة بين استخدامات الأماكن العامة",
+    "speakers": [
+      {
+        "en": "Urban planner",
+        "ar": "مخطط حضري"
+      },
+      {
+        "en": "Community representative",
+        "ar": "ممثل المجتمع"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": 0,
+        "en": "The proposal would pedestrianise the square, but its implications for nearby businesses need closer scrutiny.",
+        "ar": "سيحوّل المقترح الساحة إلى منطقة مخصصة للمشاة، لكن آثاره على الأنشطة التجارية المجاورة تحتاج إلى دراسة أدق.",
+        "options": [
+          "The proposal would pedestrianise the square, but its implications for nearby businesses need closer scrutiny.",
+          "The proposal would widen the main road without changing the square.",
+          "The proposal would close all nearby businesses permanently."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 1,
+        "en": "I support the principle, although residents have raised concerns about deliveries and accessibility.",
+        "ar": "أؤيد المبدأ، رغم أن السكان أثاروا مخاوف بشأن عمليات التوصيل وإمكانية الوصول.",
+        "options": [
+          "I oppose the principle because residents have requested more parking only.",
+          "I support the principle, although residents have raised concerns about deliveries and accessibility.",
+          "I support the principle because nobody has raised any concerns."
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 0,
+        "en": "A trial period could help us assess those concerns without committing to a permanent redesign.",
+        "ar": "قد تساعدنا فترة تجريبية على تقييم هذه المخاوف دون الالتزام بإعادة تصميم دائمة.",
+        "options": [
+          "A permanent redesign would remove the need to assess those concerns.",
+          "An immediate closure would allow us to disregard those concerns.",
+          "A trial period could help us assess those concerns without committing to a permanent redesign."
+        ],
+        "answer": 2
+      },
+      {
+        "speaker": 1,
+        "en": "The evaluation should distinguish between temporary disruption and lasting effects on trade.",
+        "ar": "ينبغي أن يميز التقييم بين الاضطراب المؤقت والآثار المستمرة على التجارة.",
+        "options": [
+          "The evaluation should distinguish between temporary disruption and lasting effects on trade.",
+          "The evaluation should focus exclusively on the first day's sales.",
+          "The evaluation should treat all disruption as permanent."
+        ],
+        "answer": 0
+      },
+      {
+        "speaker": 0,
+        "en": "We should also collect feedback from people with limited mobility, not merely from frequent visitors.",
+        "ar": "ينبغي أيضاً جمع آراء الأشخاص محدودي القدرة على الحركة، لا الزوار المتكررين فحسب.",
+        "options": [
+          "We should collect feedback exclusively from frequent visitors.",
+          "We should also collect feedback from people with limited mobility, not merely from frequent visitors.",
+          "We should exclude people with limited mobility from the consultation."
+        ],
+        "answer": 1
+      },
+      {
+        "speaker": 1,
+        "en": "That would give us a more representative basis for deciding whether to retain or revise the scheme.",
+        "ar": "سيوفر ذلك أساساً أكثر تمثيلاً لاتخاذ قرار بشأن الإبقاء على الخطة أو تعديلها.",
+        "options": [
+          "That would guarantee unanimous support for retaining the scheme.",
+          "That would eliminate the need to consider any other evidence.",
+          "That would give us a more representative basis for deciding whether to retain or revise the scheme."
+        ],
+        "answer": 2
+      }
+    ],
+    "vocabulary": [
+      {
+        "en": "pedestrianise",
+        "ar": "يحوّل إلى منطقة للمشاة"
+      },
+      {
+        "en": "scrutiny",
+        "ar": "فحص دقيق"
+      },
+      {
+        "en": "limited mobility",
+        "ar": "قدرة محدودة على الحركة"
+      }
+    ],
+    "questions": [
+      {
+        "kind": "choice",
+        "prompt": "What distinction should the evaluation make?",
+        "options": [
+          "Frequent visitors versus shop owners only",
+          "Temporary disruption versus lasting trade effects",
+          "Permanent redesign versus extra parking"
+        ],
+        "answer": 1,
+        "explanation": {
+          "en": "The representative distinguishes short-term disruption from lasting effects on trade.",
+          "ar": "يميز ممثل المجتمع بين الاضطراب المؤقت والآثار المستمرة على التجارة."
+        }
+      },
+      {
+        "kind": "blank",
+        "prompt": "The evaluation should distinguish ___ temporary disruption and lasting effects.",
+        "options": [
+          "amongst of",
+          "through",
+          "between"
+        ],
+        "answer": 2,
+        "explanation": {
+          "en": "Distinguish between X and Y is the standard construction.",
+          "ar": "distinguish between X and Y هي الصيغة المعتادة للتمييز بين شيئين."
+        }
+      }
+    ]
   }
 ];
