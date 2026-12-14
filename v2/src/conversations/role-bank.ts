@@ -1,5 +1,7 @@
 // Editorial edition 2: each pair belongs to the exact dialogue and turn.
 // Original questions, positions and text in content.ts remain immutable.
+import {generalConversations} from './general-dialogues.ts';
+const generalIds=new Set(generalConversations.map(c=>c.id));
 import {conversationById,type ConversationLine} from './content.ts';
 export type ConversationBank=1|2;
 export const roleDistractorsV2:Readonly<Record<string,readonly (readonly [string,string])[]>>={
@@ -267,7 +269,7 @@ export const roleDistractorsV2:Readonly<Record<string,readonly (readonly [string
 export function dialogueLines(id:string,bank:ConversationBank=2):ConversationLine[]{
  const conversation=conversationById.get(id);if(!conversation)return [];
  const lines=conversation.lines;
- if(bank===1)return lines;
+ if(bank===1||generalIds.has(id))return lines;
  const pairs=roleDistractorsV2[id];
  if(!pairs||pairs.length!==lines.length)throw Error('Missing dialogue edition: '+id);
  return lines.map((l,i)=>{let n=0;return {...l,options:l.options.map((_,j)=>j===l.answer?l.en:pairs[i][n++])};});

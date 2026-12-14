@@ -1,3 +1,4 @@
+import {generalUnits} from './general-expansion.ts';
 import {practicalUnits} from './practical-expansion.ts';
 import {qualityUnits} from './quality-expansion.ts';
 import {expansionUnits} from './expansion.ts';
@@ -1084,7 +1085,7 @@ export const units:Unit[]=[
       }
     ]
   }
-,...expansionUnits,...qualityUnits,...practicalUnits];
+,...expansionUnits,...qualityUnits,...practicalUnits,...generalUnits];
 export const levels:CEFR[]=['A1','A2','B1','B2','C1'];
 export function unitsFor(category:string,level?:CEFR){return units.filter(u=>u.category===category&&(!level||u.level===level)).sort((a,b)=>levels.indexOf(a.level)-levels.indexOf(b.level));}
 export function coverage(ids:number[],reviewed:ReadonlySet<number>){return ids.length?Math.round(ids.filter(id=>reviewed.has(id)).length/ids.length*100):0;}

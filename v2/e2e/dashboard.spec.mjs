@@ -3,7 +3,7 @@ import {installKokoroFixture} from './kokoro-fixture.mjs';
 test.beforeEach(async({context})=>installKokoroFixture(context));
 test('redesigned dashboard uses actual data, routes and inline dialogue with settings-only voice selection',async({page})=>{
  await page.goto('/#/home');await expect(page.locator('.welcome-hero')).toBeVisible();await expect(page.locator('.dashboard-feature')).toHaveCount(0);await expect(page.getByRole('button',{name:'Next lesson',exact:true})).toBeVisible();
- await expect(page.locator('.home-lesson-count')).toHaveText('0/99');await expect(page.locator('.lx-progress-link')).toContainText('0 XP');
+ await expect(page.locator('.home-lesson-count')).toHaveText('0/123');await expect(page.locator('.lx-progress-link')).toContainText('0 XP');
  await expect(page.locator('.dashboard-voices,.dashboard-voice-select')).toHaveCount(0);
  await expect(page.getByRole('heading',{name:'Pronunciation voices',exact:true})).toHaveCount(0);
  await page.goto('/#/settings');
@@ -37,7 +37,9 @@ test('home next lesson opens real curriculum and grouped learning hub keeps five
  await page.goto('/#/home');await expect(page.locator('.welcome-cta')).toHaveText('Next lesson');
  await page.locator('.welcome-cta').click();await expect(page).toHaveURL(/#\/lesson\?.*lesson=/);await expect(page.locator('#page-title')).toHaveText('Study lesson');
  await expect(page.locator('.app-nav button')).toHaveCount(5);
- await page.goto('/#/learn');await expect(page.locator('.lx-collection')).toHaveCount(4);await expect(page.locator('.path-card')).toHaveCount(13);await page.getByRole('group',{name:'Learning hub view'}).getByRole('button',{name:'Skills',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(11);
+ await page.goto('/#/learn');await expect(page.locator('.lx-collection')).toHaveCount(4);await expect(page.locator('.path-card')).toHaveCount(13);await page.getByRole('group',{name:'Learning hub view'}).getByRole('button',{name:'Skills',exact:true}).click();await expect(page.locator('.lx-skill-grid .ui-feature')).toHaveCount(12);await expect(page.locator('.lx-skill-grid').getByRole('button',{name:/Independent practice/})).toBeVisible();
+ await page.locator('.lx-skill-grid').getByRole('button',{name:/Independent practice/}).click();await expect(page).toHaveURL(/skills-practice/);
+ await page.goto('/#/learn');await page.getByRole('group',{name:'Learning hub view'}).getByRole('button',{name:'Skills',exact:true}).click();
  await page.getByRole('button',{name:/Listening practice/}).click();await expect(page).toHaveURL(/mode=listening/);await expect(page.getByRole('button',{name:'Listening',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('.app-nav button[aria-current=page]')).toHaveText('Learn');
 });

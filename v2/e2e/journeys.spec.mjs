@@ -133,3 +133,13 @@ test('backup UI restores rich mistake details and adaptive plan without dropping
  await open(page,'home','Learn English the smart, engaging way');await expect(page.locator('.lx-task-list')).toContainText('Targeted word practice');await expect(page.locator('.lx-task-list')).toContainText('Check');
  await open(page,'review','Smart review');await page.getByRole('button',{name:/Mistake center/}).click();await page.getByText('Last captured mistake details',{exact:true}).click();await expect(page.getByText('wrong imported answer',{exact:true})).toBeVisible();
 });
+
+test('independent skills provide local reading feedback, hidden listening transcript and self-assessed writing',async({page})=>{
+ await open(page,'assistant?lesson=skills-practice','Learning assistant');await writer(page);
+ const studio=page.locator('.lx-independent');await expect(studio.getByRole('heading',{name:'Independent practice'})).toBeVisible();
+ await studio.getByRole('button',{name:'In the kitchen',exact:true}).click();await expect(studio.getByRole('status')).toContainText('Correct');
+ await studio.getByRole('button',{name:'Show transcript and translation',exact:true}).click();await expect(studio.locator('p[lang=ar]')).toContainText('مها');
+ await studio.getByRole('button',{name:'Listening',exact:true}).click();await expect(studio.getByText('The shop opens at eight in the morning and closes at five in the afternoon.',{exact:true})).toHaveCount(0);
+ await studio.getByRole('button',{name:'At five',exact:true}).click();await expect(studio.getByRole('status')).toContainText('Correct');await studio.getByRole('button',{name:'Show transcript and translation',exact:true}).click();await expect(studio.getByText('The shop opens at eight in the morning and closes at five in the afternoon.',{exact:true})).toBeVisible();
+ await studio.getByRole('button',{name:'Writing',exact:true}).click();await studio.getByRole('textbox',{name:'Write in English'}).fill('I study English every day.');await expect(studio.getByText('5 words',{exact:true})).toBeVisible();await studio.getByRole('checkbox').first().check();await studio.getByRole('button',{name:'Show model for comparison'}).click();await expect(studio.locator('.lx-studio-model')).toContainText('I am Sam.');await expect(studio.getByText(/not automatically graded/)).toBeVisible();await page.reload();await expect(studio.getByRole('button',{name:'Reading',exact:true})).toHaveAttribute('aria-pressed','true');
+});

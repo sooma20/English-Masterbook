@@ -1,3 +1,4 @@
+import {independentFromRoute} from '../skills/catalog.ts';
 import {modes,type Mode} from '../exercises/engine.ts';
 import {templateIdFromRoute} from '../assistant/templates.ts';
 import {conversationById} from '../conversations/content.ts';
@@ -21,7 +22,7 @@ export function normalizeRoute(tab:unknown,scope:unknown='',lessonId:unknown='',
   if(dest!=='exercise'||!Number.isSafeInteger(id)||id<0||!u||(scope&&scope!==u.category)||!modes.some(m=>m===mode)||reviewDay)return {...home};
   return {tab:'exercise',scope:u.category,lessonId:lessonId as string,mode:mode as Mode,entryId:id};
  }
- if(dest==='review'&&typeof reviewDay==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(reviewDay)&&Number.isFinite(Date.parse(reviewDay))&&new Date(reviewDay).toISOString().slice(0,10)===reviewDay)return {tab:'review',scope:'',lessonId:'',reviewDay};if(dest==='assistant')return {tab:dest,scope:'',lessonId:templateIdFromRoute(lessonId)?lessonId as string:''};
+ if(dest==='review'&&typeof reviewDay==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(reviewDay)&&Number.isFinite(Date.parse(reviewDay))&&new Date(reviewDay).toISOString().slice(0,10)===reviewDay)return {tab:'review',scope:'',lessonId:'',reviewDay};if(dest==='assistant')return {tab:dest,scope:'',lessonId:lessonId==='skills-practice'||independentFromRoute(lessonId)||templateIdFromRoute(lessonId)?lessonId as string:''};
  if(dest==='speaking'||dest==='conversations'||dest==='reading')return {tab:dest,scope:'',lessonId:typeof lessonId==='string'&&conversationById.has(lessonId)?lessonId:''};
  if(dest==='grammar')return {tab:dest,scope:'',lessonId:typeof lessonId==='string'&&grammarById.has(lessonId)?lessonId:''};
  const category=typeof scope==='string'&&scopes.has(scope)?scope:'';

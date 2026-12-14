@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {conversations} from '../src/conversations/content.ts';
+import {conversationsV1 as conversations} from '../src/conversations/content.ts';
 import {dialogueLines,roleDistractorsV2} from '../src/conversations/role-bank.ts';
 import {attemptBank,questionsFor,changeConversation,validConversations,conversationStats} from '../src/conversations/progress.ts';
 import {optionKey} from '../src/exercises/distractors.ts';

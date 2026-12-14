@@ -3,7 +3,22 @@
 User-facing release notes, not a copy of CI logs.  
 ملخص التغييرات التي تؤثر على المستخدم، وليس سجلاً لعمليات CI.
 
-## [3.0.1] — Approved final release build (publication pending)
+## [3.2.0-alpha.2] — General curriculum and independent practice foundation (candidate)
+
+- Add 60 new general English entries across A1–C1 with 180 bilingual examples and ten lessons. Cumulative candidate totals: 598 active entries, 678 overall, 1,280 examples and 113 lessons.
+- Add five grammar topics (40 questions), five dialogues (30 turns, 10 comprehension/blank questions), preserving all prior topic IDs and answer positions.
+- Add independent practice under Learning hub > Skills > Practice & assessment, and Assistant > Independent practice: five standalone reading passages, five listening activities using local inline synthesis, five free-writing prompts with model texts and self-check criteria. The direct activities are session-only and do not claim persistent progress or automatic writing grading.
+- Extend current assistant quiz by 94 frozen additions (84 vocabulary, five reading, five listening), retaining V1–V4 IDs, metadata and scores. New quiz records use existing validated backup schema.
+- Verify all seven exercise modes and history compatibility, then extend persistent independent skill integration and corpus size in later batches. Exact CI pending.
+
+## [3.2.0-alpha.1] — General English foundation (candidate)
+
+- Add 24 A1 vocabulary entries and 72 original bilingual examples in four daily-conversation lessons: home, family, meals and feelings.
+- Extend lazy example validation for three examples on new entries while retaining exactly two per released entry and a fingerprint of the full V3.0.1 example bank.
+- Preserve historical IDs, assessment editions, scoring and existing lesson positions. Test all seven exercise modes with new IDs and mixed old/new backup records.
+- Candidate totals: 538 active entries, 618 overall, 1,100 examples and 103 lessons. Existing assistant assessment bank remains unchanged in this batch. Exact CI pending.
+
+## [3.0.1] — Official release (published 2026-12-11 Saudi time)
 
 - Mistake Center with period and latest-answer filters, recent captured answer details, and targeted practice of the selected word and exercise mode.
 - Independent practice evidence for all seven exercise modes; daily plans prioritize repeated recorded mistakes and preserve existing assignments.

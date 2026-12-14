@@ -4,11 +4,13 @@ A mobile-first, bilingual, offline-capable English-learning PWA.
 تطبيق تفاعلي ثنائي اللغة لتعلّم الإنجليزية، مصمم للجوال وقابل للاستخدام دون اتصال.
 
 **Production / التطبيق المنشور:** [English Masterbook](https://sooma20.github.io/English-Masterbook/)  
-**Design preview / معاينة التصميم:** V3.0.1 final build prepared following user approval; exact final CI and official publication pending. [RC 1](https://english-masterbook-v3-preview.onrender.com/) is verified live on the isolated preview; production remains V3.0.0 ([run 312](https://github.com/sooma20/English-Masterbook/actions/runs/47923312250)) until release gates pass.
+**Design preview / معاينة التصميم:** V3.2.0-alpha.2 — general curriculum and independent skill foundation, exact CI pending. Production V3.0.1 verified live ([run 324](https://github.com/sooma20/English-Masterbook/actions/runs/48657136307)); the existing isolated Render preview still serves RC 1 of V3.0.1.
 
 [English](#english) · [العربية](#العربية) · [Screenshots / لقطات الشاشة](#screenshots--لقطات-الشاشة) · [Changelog](CHANGELOG.md) · [V3 release checklist](docs/RELEASE-3.0.0.md) · [Development roadmap](docs/V3-DEVELOPMENT-ROADMAP.md) · [V3.0.1 acceptance checklist](docs/RELEASE-3.0.1.md)
 
 ## English
+
+**Curriculum expansion candidate:** 678 total entries (598 active), 113 lessons, 13 paths, 1,280 bilingual example pairs, 25 grammar topics/200 questions and 15 dialogues. Adds 84 general entries across A1–C1, five independent reading passages, five listening items and five free-writing tasks. The independent practice studio is session-only; new vocabulary and reading/listening questions also enter the persistent personalized quiz through additive IDs. Historical assessment editions remain unchanged. [Expansion plan](docs/V3.2-CURRICULUM-PLAN.md).
 
 Learn vocabulary and expressions in context, build confidence through reading, listening and speaking practice, and schedule reviews using the FSRS algorithm.
 
@@ -44,7 +46,7 @@ npm ci
 npm run dev
 ```
 
-For the maintenance candidate before merge, check out `feature/v3-0-1-quality` before entering `v2`. For the production-equivalent build:
+For the curriculum expansion candidate before merge, check out `feature/v3-2-curriculum` before entering `v2`. For the production-equivalent build:
 
 ```bash
 npm run test

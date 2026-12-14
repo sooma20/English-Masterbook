@@ -1,3 +1,5 @@
+import {independentCatalog,independentById,independentRouteId} from '../skills/catalog.ts';
+import {independentCorrect,type IndependentAttempt} from '../skills/progress.ts';
 import {MAX_STORED_TIME} from '../calendar.ts';
 import {units,levels,type CEFR} from '../curriculum/catalog.ts';
 import {dayKey,lessonStats,type StudyEvent} from '../curriculum/progress.ts';
@@ -16,11 +18,11 @@ export const durations=[10,15,20,25,30,45] as const;
 export const frequencies=[3,5,7] as const;
 export const focuses=['balanced','daily','work'] as const;
 export type Preferences={minutes:number;days:number;focus:typeof focuses[number];level:CEFR|'auto'};
-export type Kind='review'|'vocabulary'|'grammar'|'conversation'|'practice'|'reading';
+export type Kind='review'|'vocabulary'|'grammar'|'conversation'|'practice'|'reading'|'independent';
 export type Task={kind:Kind;id:string;target:number;minutes:number;ids:number[];mode?:Mode};
 export type DailyPlan={day:string;from:number;until:number;preferences:Preferences;level:CEFR;weak:Skill|null;tasks:Task[]};
 export type LearningPlanState={preferences:Preferences;enabled:boolean;days:DailyPlan[]};
-export type Evidence={study:StudyEvent[];reviews:ReviewEvent[];attempts:Attempt[];grammar:GrammarProgress;conversations:ConversationProgress;placement:PlacementState;due:number[];skillPractice?:SkillEvidence[];reading?:ReadingAttempt[]};
+export type Evidence={study:StudyEvent[];reviews:ReviewEvent[];attempts:Attempt[];grammar:GrammarProgress;conversations:ConversationProgress;placement:PlacementState;due:number[];skillPractice?:SkillEvidence[];reading?:ReadingAttempt[];independent?:IndependentAttempt[]};
 export const emptyLearningPlan=():LearningPlanState=>({preferences:{minutes:25,days:5,focus:'balanced',level:'auto'},enabled:false,days:[]});
 const lessons=units.flatMap(u=>u.lessons.map(l=>({unit:u,lesson:l})));
 const lessonById=new Map(lessons.map(x=>[x.lesson.id,x]));
@@ -36,6 +38,7 @@ function validTask(x:unknown):x is Task{
  if(!object(x)||typeof x.id!=='string'||!int(x.minutes,5,45)||!int(x.target,1,20)||!Array.isArray(x.ids)||!x.ids.every(id=>active.has(id))||new Set(x.ids).size!==x.ids.length)return false;
  if(x.mode!==undefined&&(x.kind!=='practice'||!modes.some(m=>m===x.mode)))return false;
  if(x.kind==='review')return x.id==='review'&&x.ids.length===x.target;
+ if(x.kind==='independent'){const q=independentById.get(x.id);return !!q&&q.skill!=='writing'&&x.target===1&&!x.ids.length;}
  if(x.kind==='reading')return conversationById.has(x.id)&&x.target===1&&!x.ids.length;
  if(x.kind==='grammar')return grammarById.has(x.id)&&x.target===1&&!x.ids.length;
  if(x.kind==='conversation')return conversationById.has(x.id)&&x.target===1&&!x.ids.length;
@@ -92,8 +95,10 @@ export function createDailyPlan(p:Preferences,e:Evidence,now:number):DailyPlan{
  const target=pr.weak==='reading'?null:dailyPracticeTarget(e.attempts,now,w.from,pr.weak,pr.skillLevel(practiceSkill));
  const exercise=task('practice',target?.lesson??practice.lesson.id,1,target?[target.id]:practice.lesson.entryIds);
  exercise.mode=target?.mode??(pr.weak==='listening'?'listening':pr.weak==='communication'?'situation':pr.weak==='grammar'?'blank':'choice');
- candidates.push(pr.weak==='reading'?task('reading',reading.id,1):exercise);
- const priorities:Record<Kind,number>={review:0,vocabulary:3,grammar:4,conversation:5,practice:6,reading:6};
+ const independentSkill=pr.weak==='reading'||pr.weak==='listening'?pr.weak:null;
+ const direct=independentSkill&&(e.independent??[]).some(a=>a.at<=now&&independentById.get(a.id)?.skill===independentSkill)?independentCatalog.filter(q=>q.skill===independentSkill).slice().sort((a,b)=>Number((e.independent??[]).some(x=>x.id===a.id&&x.at<=now&&independentCorrect(x)))-Number((e.independent??[]).some(x=>x.id===b.id&&x.at<=now&&independentCorrect(x)))||distance(a.level,pr.skillLevel(independentSkill))-distance(b.level,pr.skillLevel(independentSkill)))[0]:undefined;
+ candidates.push(direct?task('independent',direct.id,1):pr.weak==='reading'?task('reading',reading.id,1):exercise);
+ const priorities:Record<Kind,number>={review:0,vocabulary:3,grammar:4,conversation:5,practice:6,reading:6,independent:1};
  // Rotate secondary activities when the time budget cannot fit all of them.
  const rotation=Math.floor(Date.parse(w.day+'T00:00:00Z')/86400000)%4;
  const secondary:Kind[]=['vocabulary','grammar','conversation','practice'];
@@ -121,6 +126,7 @@ export function taskProgress(t:Task,d:DailyPlan,e:Evidence,now:number){
  if(t.kind==='review')count=new Set(e.reviews.filter(x=>inside(x.at)&&t.ids.includes(x.id)).map(x=>x.id)).size;
  if(t.kind==='vocabulary')count=new Set(e.study.filter(x=>inside(x.at)&&t.ids.includes(x.id)).map(x=>x.id)).size;
  if(t.kind==='practice')count=Number(e.attempts.some(x=>inside(x.at)&&x.correct&&x.lessonId===t.id&&t.ids.includes(x.id)&&(!t.mode||x.mode===t.mode)));
+ if(t.kind==='independent')count=Number((e.independent??[]).some(a=>a.id===t.id&&inside(a.at)&&independentCorrect(a)));
  if(t.kind==='reading')count=Number((e.reading??[]).some(a=>a.id===t.id&&inside(a.at)&&readingCorrect(a)));
  if(t.kind==='grammar'){const at=e.grammar[t.id]?.completedAt;count=Number(at!==undefined&&inside(at));}
  if(t.kind==='conversation'){const at=e.conversations[t.id]?.completedAt;count=Number(at!==undefined&&inside(at));}
@@ -133,9 +139,10 @@ export function weeklyReport(s:LearningPlanState,e:Evidence,now:number){
  return {days,...totals};
 }
 export function nextWeek(p:Preferences,now:number){return Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);return {day:dayKey(d),scheduled:scheduled(d,p),minutes:scheduled(d,p)?p.minutes:0};});}
-export function taskRoute(t:Task,day?:string):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading';scope:string;id:string;ar:string;en:string;mode?:Task['mode'];reviewDay?:string;entryId?:number}{
+export function taskRoute(t:Task,day?:string):{tab:'review'|'lesson'|'exercise'|'grammar'|'conversations'|'reading'|'assistant';scope:string;id:string;ar:string;en:string;mode?:Task['mode'];reviewDay?:string;entryId?:number}{
  if(t.kind==='review')return {tab:'review',scope:'',id:'',ar:'المراجعة الذكية',en:'Smart review',...(day?{reviewDay:day}:{})};
  if(t.kind==='grammar'){const g=grammarById.get(t.id)!;return {tab:'grammar',scope:'',id:t.id,ar:g.ar,en:g.en};}
+ if(t.kind==='independent'){const q=independentById.get(t.id)!;return {tab:'assistant',scope:'',id:independentRouteId(q.id),ar:q.ar,en:q.en};}
  if(t.kind==='reading'){const c=conversationById.get(t.id)!;return {tab:'reading',scope:'',id:t.id,ar:c.ar,en:c.en};}
  if(t.kind==='conversation'){const c=conversationById.get(t.id)!;return {tab:'conversations',scope:'',id:t.id,ar:c.ar,en:c.en};}
  const l=lessonById.get(t.id)!;return {tab:t.kind==='practice'?'exercise':'lesson',scope:l.unit.category,id:t.id,ar:l.unit.ar,en:l.unit.en,...(t.kind==='practice'&&t.mode?{mode:t.mode,...(t.ids.length===1?{entryId:t.ids[0]}:{})}:{})};

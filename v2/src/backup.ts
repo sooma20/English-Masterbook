@@ -1,3 +1,4 @@
+import {independentKey,validIndependent} from './skills/progress.ts';
 import {calendarKey,validZone,MAX_STORED_TIME} from './calendar.ts';
 import {grammarStats,type GrammarProgress} from './grammar/progress.ts';
 import {conversationStats,type ConversationProgress} from './conversations/progress.ts';
@@ -14,7 +15,7 @@ import {units} from './curriculum/catalog.ts';
 import {validReviews,cardsFrom} from './review.ts';
 import {validAttempts} from './exercises/engine.ts';
 import {validStudy,validGoals} from './curriculum/progress.ts';
-export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey,conversationKey,placementKey,learningPlanKey,assistantKey,activityKey,calendarKey] as const;
+export const keys=['masterbook-known','em-events-v2','em-reviews-v1','em-exercises-v1','em-study-v1','em-goals-v1','em-lesson-positions-v1','em-language','em-accent','em-rate','em-theme-v1','em-last-lesson-v1',grammarKey,conversationKey,placementKey,learningPlanKey,assistantKey,activityKey,calendarKey,independentKey] as const;
 type Key=typeof keys[number];
 type Store=Pick<Storage,'getItem'|'setItem'|'removeItem'>;
 export type Backup={format:'english-masterbook';schema:1;createdAt:string;data:Partial<Record<Key,unknown>>};
@@ -24,6 +25,7 @@ const timestamp=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=M
 function day(v:unknown){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v;}
 export function validValue(k:Key,v:unknown):boolean{
  switch(k){
+ case 'em-independent-skills-v1':return validIndependent(v);
  case 'em-calendar-zone-v1':return validZone(v);
  case 'masterbook-known':return object(v)&&Object.entries(v).every(([id,b])=>String(Number(id))===id&&ids.has(Number(id))&&typeof b==='boolean');
  case 'em-events-v2':return Array.isArray(v)&&v.every(e=>object(e)&&ids.has(e.id as number)&&day(e.day)&&typeof e.correct==='boolean'&&(e.kind==='card'||e.kind==='quiz'));
