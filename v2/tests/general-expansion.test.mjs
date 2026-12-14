@@ -11,7 +11,7 @@ import {normalizeRoute,routeHash,parseRoute} from '../src/design/navigation.ts';
 import {entryLevel,filterEntries,searchCurriculum} from '../src/design/library.ts';
 test('all V3.0.1 examples are immutable and general English adds three curated examples per entry',()=>{
  const original=Object.fromEntries(Object.entries(examples).filter(([id])=>Number(id)<594));let h=2166136261;for(const c of JSON.stringify(original))h=Math.imul(h^c.charCodeAt(0),16777619);assert.equal((h>>>0).toString(16),'6c0d6e40');
- assert.equal(generalEntries.length,84);assert.equal(generalUnits.length,14);assert.deepEqual(generalEntries.map(e=>e.id),Array.from({length:84},(_,i)=>594+i));const seen=new Set(entries.filter(e=>e.id<594).map(e=>optionKey(e.english)));
+ assert.equal(generalEntries.length,114);assert.equal(generalUnits.length,19);assert.deepEqual(generalEntries.map(e=>e.id),Array.from({length:114},(_,i)=>594+i));const seen=new Set(entries.filter(e=>e.id<594).map(e=>optionKey(e.english)));
  for(const e of generalEntries){assert.ok(!seen.has(optionKey(e.english)),e.english);seen.add(optionKey(e.english));const w=studyEntry(e.id);assert.equal(w.wordType,e.wordType);assert.equal(w.examples.length,3);assert.equal(new Set(w.examples.map(ex=>ex.en)).size,3);for(const ex of w.examples){assert.ok(ex.en.toLowerCase().includes(e.english.toLowerCase()));assert.ok(ex.ar.trim());}}
 });
 test('all new IDs work across every exercise mode, search, navigation and legacy-compatible backup validation',()=>{
@@ -20,3 +20,5 @@ test('all new IDs work across every exercise mode, search, navigation and legacy
  const at=Date.now(),attempt={id,at,mode:'choice',correct:true,lessonId:l.id,version:3};assert.deepEqual(validAttempts([attempt]),[attempt]);assert.deepEqual(validStudy([{id,at}]),[{id,at}]);const data={'masterbook-known':{0:true,[id]:true},'em-exercises-v1':[{id:0,at,mode:'choice',correct:true,lessonId:'verbs-0-1'},attempt],'em-study-v1':[{id:0,at},{id,at}],'em-last-lesson-v1':l.id};assert.deepEqual(parseBackup({format:'english-masterbook',schema:1,createdAt:new Date(at).toISOString(),data}).data,data);
  }}
 });
+
+ test('batch 9 preserves every previous general example and adds 90 distinct bilingual examples',()=>{const previous=Object.fromEntries(Object.entries(examples).filter(([id])=>Number(id)<678));let h=2166136261;for(const c of JSON.stringify(previous))h=Math.imul(h^c.charCodeAt(0),16777619);assert.equal((h>>>0).toString(16),'de2eea46');const newRows=generalEntries.filter(x=>x.id>=678);assert.equal(newRows.length,30);const bodies=newRows.flatMap(x=>studyEntry(x.id).examples.map(ex=>optionKey(ex.en)));assert.equal(bodies.length,90);assert.equal(new Set(bodies).size,90);for(const level of ['A1','A2','B1','B2','C1'])assert.equal(newRows.filter(e=>entryLevel(e.id)===level).length,6);});

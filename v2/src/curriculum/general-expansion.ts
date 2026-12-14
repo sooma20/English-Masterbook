@@ -588,6 +588,216 @@ export const generalEntries=[
     "english": "Reassess",
     "arabic": "يعيد تقييم",
     "wordType": "Verb"
+  },
+  {
+    "id": 678,
+    "category": "المحادثة اليومية",
+    "english": "Spoon",
+    "arabic": "ملعقة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 679,
+    "category": "المحادثة اليومية",
+    "english": "Fork",
+    "arabic": "شوكة طعام",
+    "wordType": "Noun"
+  },
+  {
+    "id": 680,
+    "category": "المحادثة اليومية",
+    "english": "Plate",
+    "arabic": "طبق",
+    "wordType": "Noun"
+  },
+  {
+    "id": 681,
+    "category": "المحادثة اليومية",
+    "english": "Cup",
+    "arabic": "كوب",
+    "wordType": "Noun"
+  },
+  {
+    "id": 682,
+    "category": "المحادثة اليومية",
+    "english": "Bowl",
+    "arabic": "وعاء عميق",
+    "wordType": "Noun"
+  },
+  {
+    "id": 683,
+    "category": "المحادثة اليومية",
+    "english": "Knife",
+    "arabic": "سكين",
+    "wordType": "Noun"
+  },
+  {
+    "id": 684,
+    "category": "المحادثة اليومية",
+    "english": "Cloudy",
+    "arabic": "غائم",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 685,
+    "category": "المحادثة اليومية",
+    "english": "Sunny",
+    "arabic": "مشمس",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 686,
+    "category": "المحادثة اليومية",
+    "english": "Windy",
+    "arabic": "عاصف بالرياح",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 687,
+    "category": "المحادثة اليومية",
+    "english": "Foggy",
+    "arabic": "ضبابي",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 688,
+    "category": "المحادثة اليومية",
+    "english": "Storm",
+    "arabic": "عاصفة",
+    "wordType": "Noun"
+  },
+  {
+    "id": 689,
+    "category": "المحادثة اليومية",
+    "english": "Rainbow",
+    "arabic": "قوس قزح",
+    "wordType": "Noun"
+  },
+  {
+    "id": 690,
+    "category": "المحادثة اليومية",
+    "english": "Borrow",
+    "arabic": "يستعير",
+    "wordType": "Verb"
+  },
+  {
+    "id": 691,
+    "category": "المحادثة اليومية",
+    "english": "Lend",
+    "arabic": "يعير",
+    "wordType": "Verb"
+  },
+  {
+    "id": 692,
+    "category": "المحادثة اليومية",
+    "english": "Save",
+    "arabic": "يدّخر أو يوفّر",
+    "wordType": "Verb"
+  },
+  {
+    "id": 693,
+    "category": "المحادثة اليومية",
+    "english": "Waste",
+    "arabic": "يهدر",
+    "wordType": "Verb"
+  },
+  {
+    "id": 694,
+    "category": "المحادثة اليومية",
+    "english": "Manage",
+    "arabic": "يدير",
+    "wordType": "Verb"
+  },
+  {
+    "id": 695,
+    "category": "المحادثة اليومية",
+    "english": "Improve",
+    "arabic": "يحسّن",
+    "wordType": "Verb"
+  },
+  {
+    "id": 696,
+    "category": "المحادثة اليومية",
+    "english": "Drought",
+    "arabic": "جفاف",
+    "wordType": "Noun"
+  },
+  {
+    "id": 697,
+    "category": "المحادثة اليومية",
+    "english": "Flood",
+    "arabic": "فيضان",
+    "wordType": "Noun"
+  },
+  {
+    "id": 698,
+    "category": "المحادثة اليومية",
+    "english": "Habitat",
+    "arabic": "موطن طبيعي",
+    "wordType": "Noun"
+  },
+  {
+    "id": 699,
+    "category": "المحادثة اليومية",
+    "english": "Emissions",
+    "arabic": "انبعاثات",
+    "wordType": "Noun"
+  },
+  {
+    "id": 700,
+    "category": "المحادثة اليومية",
+    "english": "Conservation",
+    "arabic": "حماية الموارد الطبيعية",
+    "wordType": "Noun"
+  },
+  {
+    "id": 701,
+    "category": "المحادثة اليومية",
+    "english": "Landfill",
+    "arabic": "مكب نفايات",
+    "wordType": "Noun"
+  },
+  {
+    "id": 702,
+    "category": "المحادثة اليومية",
+    "english": "Subtle",
+    "arabic": "دقيق يصعب ملاحظته",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 703,
+    "category": "المحادثة اليومية",
+    "english": "Coherent",
+    "arabic": "متماسك",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 704,
+    "category": "المحادثة اليومية",
+    "english": "Arbitrary",
+    "arabic": "اعتباطي",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 705,
+    "category": "المحادثة اليومية",
+    "english": "Negligible",
+    "arabic": "ضئيل لا يُعتد به",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 706,
+    "category": "المحادثة اليومية",
+    "english": "Compelling",
+    "arabic": "مقنع للغاية",
+    "wordType": "Adjective"
+  },
+  {
+    "id": 707,
+    "category": "المحادثة اليومية",
+    "english": "Resilient",
+    "arabic": "قادر على التعافي والصمود",
+    "wordType": "Adjective"
   }
 ];
 export const generalUnits:Unit[]=[
@@ -867,6 +1077,106 @@ export const generalUnits:Unit[]=[
           675,
           676,
           677
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a1-tableware",
+    "category": "المحادثة اليومية",
+    "level": "A1",
+    "en": "At the dining table",
+    "ar": "أدوات المائدة",
+    "lessons": [
+      {
+        "id": "general-a1-tableware-1",
+        "entryIds": [
+          678,
+          679,
+          680,
+          681,
+          682,
+          683
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-a2-weather",
+    "category": "المحادثة اليومية",
+    "level": "A2",
+    "en": "Weather and the sky",
+    "ar": "الطقس والسماء",
+    "lessons": [
+      {
+        "id": "general-a2-weather-1",
+        "entryIds": [
+          684,
+          685,
+          686,
+          687,
+          688,
+          689
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b1-resources",
+    "category": "المحادثة اليومية",
+    "level": "B1",
+    "en": "Managing everyday resources",
+    "ar": "إدارة الموارد اليومية",
+    "lessons": [
+      {
+        "id": "general-b1-resources-1",
+        "entryIds": [
+          690,
+          691,
+          692,
+          693,
+          694,
+          695
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-b2-environment",
+    "category": "المحادثة اليومية",
+    "level": "B2",
+    "en": "Environmental challenges",
+    "ar": "التحديات البيئية",
+    "lessons": [
+      {
+        "id": "general-b2-environment-1",
+        "entryIds": [
+          696,
+          697,
+          698,
+          699,
+          700,
+          701
+        ]
+      }
+    ]
+  },
+  {
+    "id": "general-c1-evaluation",
+    "category": "المحادثة اليومية",
+    "level": "C1",
+    "en": "Precision in evaluation",
+    "ar": "الدقة في التقييم",
+    "lessons": [
+      {
+        "id": "general-c1-evaluation-1",
+        "entryIds": [
+          702,
+          703,
+          704,
+          705,
+          706,
+          707
         ]
       }
     ]
