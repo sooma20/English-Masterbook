@@ -422,6 +422,76 @@ export const independentCatalog:readonly IndependentMeta[]=[
     "en": "When performance measures distort behaviour",
     "ar": "عندما تشوّه مؤشرات الأداء السلوك",
     "skill": "writing"
+  },
+  {
+    "id": "writing-a1-favourite-person",
+    "level": "A1",
+    "en": "A person I admire",
+    "ar": "شخص أقدّره",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-a2-lost-item",
+    "level": "A2",
+    "en": "Reporting a lost item",
+    "ar": "الإبلاغ عن غرض مفقود",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-b1-book-recommendation",
+    "level": "B1",
+    "en": "Recommend a book",
+    "ar": "التوصية بكتاب",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-b2-community-cycling",
+    "level": "B2",
+    "en": "Making cycling easier",
+    "ar": "تسهيل ركوب الدراجات",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-c1-remote-work-fairness",
+    "level": "C1",
+    "en": "Fairness in hybrid work",
+    "ar": "الإنصاف في العمل الهجين",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-a1-weather-day",
+    "level": "A1",
+    "en": "A rainy day",
+    "ar": "يوم ممطر",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-a2-course-enquiry",
+    "level": "A2",
+    "en": "Ask about a course",
+    "ar": "الاستفسار عن دورة",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-b1-travel-change",
+    "level": "B1",
+    "en": "A change of travel plans",
+    "ar": "تغيير خطط السفر",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-b2-food-waste-home",
+    "level": "B2",
+    "en": "Reducing household food waste",
+    "ar": "تقليل هدر الطعام في المنزل",
+    "skill": "writing"
+  },
+  {
+    "id": "writing-c1-cultural-funding",
+    "level": "C1",
+    "en": "Funding local cultural activities",
+    "ar": "تمويل الأنشطة الثقافية المحلية",
+    "skill": "writing"
   }
 ];
 export const independentById=new Map(independentCatalog.map(x=>[x.id,x]));

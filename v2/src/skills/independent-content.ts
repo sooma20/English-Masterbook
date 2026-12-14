@@ -1085,5 +1085,145 @@ export const independentWriting:WritingTask[]=[
       "Analyse unintended incentives",
       "Propose safeguards and a qualified conclusion"
     ]
+  },
+  {
+    "id": "writing-a1-favourite-person",
+    "level": "A1",
+    "en": "A person I admire",
+    "ar": "شخص أقدّره",
+    "prompt": "Write 30–50 words. Describe a person you admire. Say who the person is, what they do and why you like them.",
+    "instruction": "اكتب 30–50 كلمة. صِف شخصاً تقدّره. اذكر من هو وماذا يفعل ولماذا تحبه.",
+    "model": "My aunt is a teacher. She lives near our house. She is kind and funny. We often cook together on Fridays. I like her because she listens to me and helps me when I have a problem.",
+    "criteria": [
+      "Identify the person",
+      "Describe their life or character",
+      "Give a reason for admiring them"
+    ]
+  },
+  {
+    "id": "writing-a2-lost-item",
+    "level": "A2",
+    "en": "Reporting a lost item",
+    "ar": "الإبلاغ عن غرض مفقود",
+    "prompt": "Write 50–70 words. Write a message to a lost property office. Describe the missing item, say where you last saw it and explain how staff can contact you.",
+    "instruction": "اكتب 50–70 كلمة. اكتب رسالة إلى مكتب المفقودات. صِف الغرض المفقود، واذكر أين رأيته آخر مرة، ووضّح كيف يمكن للموظفين التواصل معك.",
+    "model": "Hello, I think I left my small black backpack on the number twelve bus yesterday afternoon. I was sitting near the back of the bus. The bag contains a blue notebook and a bottle of water. Could you please check whether anyone has found it? You can contact me by replying to this email. Thank you for your help.",
+    "criteria": [
+      "Describe the missing object",
+      "Give the last known location",
+      "Request help and provide a contact method"
+    ]
+  },
+  {
+    "id": "writing-b1-book-recommendation",
+    "level": "B1",
+    "en": "Recommend a book",
+    "ar": "التوصية بكتاب",
+    "prompt": "Write 80–120 words. Recommend a book you have read, or invent one. Describe its main idea without revealing the ending, explain what you liked and identify a suitable reader.",
+    "instruction": "اكتب 80–120 كلمة. أوصِ بكتاب قرأته أو ابتكر كتاباً خيالياً. صِف فكرته الرئيسية دون كشف النهاية، واشرح ما أعجبك فيه وحدد القارئ المناسب له.",
+    "model": "I would recommend a novel called The Quiet Island. It follows a young woman who moves to a small island to look after her grandfather. At first, she feels lonely, but she gradually discovers the stories of the people who live there. What I enjoyed most was the way the author described ordinary conversations and small acts of kindness. The story is easy to follow, although some chapters are quite emotional. I think it would suit readers who enjoy realistic characters and a gentle pace. It is also a good choice for learners who want to practise everyday English.",
+    "criteria": [
+      "Introduce the book without spoilers",
+      "Support your recommendation with details",
+      "Identify the intended audience"
+    ]
+  },
+  {
+    "id": "writing-b2-community-cycling",
+    "level": "B2",
+    "en": "Making cycling easier",
+    "ar": "تسهيل ركوب الدراجات",
+    "prompt": "Write 120–160 words. Write a proposal to encourage cycling in a town. Explain two barriers, recommend practical measures and suggest how to evaluate their success.",
+    "instruction": "اكتب 120–160 كلمة. اكتب مقترحاً لتشجيع ركوب الدراجات في بلدة. اشرح عائقين، وأوصِ بإجراءات عملية واقترح طريقة لتقييم نجاحها.",
+    "model": "Many residents would cycle more often if they felt that their journeys were safe and convenient. At present, two major barriers are busy roads and the lack of secure bicycle parking near shops and public buildings. The town could address the first problem by creating protected routes along streets that connect residential areas with schools and shopping districts. It should also install covered bicycle racks at popular destinations. These improvements would require funding, so I would recommend beginning with a small network rather than attempting to redesign every road immediately. After six months, the council could count bicycle journeys along the new routes and survey both existing cyclists and residents who previously avoided cycling. It should also monitor reported collisions. Combining these measures would help determine whether the scheme is attracting new users and improving safety, rather than simply moving existing cyclists to different streets.",
+    "criteria": [
+      "Explain two concrete barriers",
+      "Recommend realistic interventions",
+      "Propose meaningful evaluation measures"
+    ]
+  },
+  {
+    "id": "writing-c1-remote-work-fairness",
+    "level": "C1",
+    "en": "Fairness in hybrid work",
+    "ar": "الإنصاف في العمل الهجين",
+    "prompt": "Write 150–200 words. Evaluate whether hybrid working arrangements can be fair to employees whose roles require them to work on site. Consider different needs, trade-offs and a defensible policy.",
+    "instruction": "اكتب 150–200 كلمة. قيّم مدى إنصاف ترتيبات العمل الهجين للموظفين الذين تتطلب وظائفهم الحضور إلى مقر العمل. ناقش الاحتياجات المختلفة والمفاضلات واقترح سياسة يمكن تبريرها.",
+    "model": "Hybrid working is often presented as a universal benefit, yet the ability to work remotely varies considerably between occupations. Employees whose responsibilities require physical presence may reasonably feel disadvantaged if flexibility is offered only to office-based colleagues. Nevertheless, imposing identical working arrangements on everyone would not necessarily produce a fair outcome. A policy that prevented remote work for administrative staff, for example, would remove a benefit without improving conditions for those who must remain on site. A more equitable approach would begin by recognising the underlying needs that flexibility addresses, such as commuting difficulties, caring responsibilities and control over personal time. On-site employees might benefit from more predictable schedules, opportunities to exchange shifts or greater discretion over start and finish times. Such measures would need to be balanced against staffing requirements and service continuity. Employers should explain the criteria used to allocate flexibility and provide a transparent process for reviewing individual requests. Ultimately, fairness should be assessed in terms of meaningful opportunities and constraints rather than identical privileges. Regular consultation with different occupational groups would help reveal whether the policy is reducing disparities or merely creating new ones.",
+    "criteria": [
+      "Distinguish equality from equity",
+      "Evaluate competing operational and personal needs",
+      "Propose transparent safeguards"
+    ]
+  },
+  {
+    "id": "writing-a1-weather-day",
+    "level": "A1",
+    "en": "A rainy day",
+    "ar": "يوم ممطر",
+    "prompt": "Write 30–50 words. Describe a rainy day. Say what the weather is like, what you wear and what you do indoors.",
+    "instruction": "اكتب 30–50 كلمة. صِف يوماً ممطراً. اذكر كيف يكون الطقس وما ترتديه وما تفعله في الداخل.",
+    "model": "It is raining today, and the sky is grey. I wear a warm coat when I go outside. In the afternoon, I stay at home, read a book and drink tea with my brother.",
+    "criteria": [
+      "Describe the weather",
+      "Mention appropriate clothing",
+      "Describe an indoor activity"
+    ]
+  },
+  {
+    "id": "writing-a2-course-enquiry",
+    "level": "A2",
+    "en": "Ask about a course",
+    "ar": "الاستفسار عن دورة",
+    "prompt": "Write 50–70 words. Write an email asking about a weekend cooking course. Explain why you are interested and ask about the schedule, cost and equipment.",
+    "instruction": "اكتب 50–70 كلمة. اكتب بريداً إلكترونياً للاستفسار عن دورة طبخ في نهاية الأسبوع. اشرح سبب اهتمامك واسأل عن الجدول والتكلفة والأدوات.",
+    "model": "Dear course organiser, I saw your advertisement for a weekend cooking course. I would like to learn how to prepare simple meals for my family. Could you tell me when the next course starts and how much it costs? I would also like to know whether I need to bring my own cooking equipment. Thank you. I look forward to your reply.",
+    "criteria": [
+      "Explain the purpose of the message",
+      "Ask all three practical questions",
+      "Use a polite opening and closing"
+    ]
+  },
+  {
+    "id": "writing-b1-travel-change",
+    "level": "B1",
+    "en": "A change of travel plans",
+    "ar": "تغيير خطط السفر",
+    "prompt": "Write 80–120 words. Describe a journey that did not go as planned. Explain the original plan, the unexpected event and how you adapted.",
+    "instruction": "اكتب 80–120 كلمة. صِف رحلة لم تسر كما كان مخططاً لها. اشرح الخطة الأصلية والحدث غير المتوقع وكيف تكيفت معه.",
+    "model": "Last summer, my cousin and I planned to spend a day in a coastal town. We had bought train tickets and arranged to meet a friend at the beach. When we reached the station, we discovered that our train had been cancelled because of a technical problem. Instead of giving up, we checked the bus timetable and found a service to a different town nearby. We told our friend about the change, and she agreed to meet us there. Although we arrived later than expected, we enjoyed the trip. I learned that having an alternative plan can make travelling less stressful.",
+    "criteria": [
+      "Establish the original plan",
+      "Describe the disruption clearly",
+      "Explain the response and lesson learned"
+    ]
+  },
+  {
+    "id": "writing-b2-food-waste-home",
+    "level": "B2",
+    "en": "Reducing household food waste",
+    "ar": "تقليل هدر الطعام في المنزل",
+    "prompt": "Write 120–160 words. Write an article suggesting how households can reduce food waste. Explain two causes, offer practical solutions and consider one limitation.",
+    "instruction": "اكتب 120–160 كلمة. اكتب مقالاً يقترح طرقاً لتقليل هدر الطعام في المنازل. اشرح سببين للهدر وقدّم حلولاً عملية وناقش أحد القيود.",
+    "model": "Household food waste often results from buying more than we need and forgetting about ingredients that are already in the fridge. Special offers can make large quantities appear economical, even when a family cannot consume them before they spoil. One practical solution is to check cupboards and plan a few meals before shopping. This makes it easier to buy suitable quantities and use ingredients in several dishes. Another useful habit is to store leftovers safely and decide when to eat them rather than leaving them indefinitely. However, meal planning can be difficult for people with unpredictable schedules or limited storage space. Flexible recipes and smaller shopping trips may be more appropriate for these households. The aim should not be to follow a perfect plan every week, but to develop habits that suit everyday routines. Small, consistent changes can reduce waste while saving money.",
+    "criteria": [
+      "Explain two causes of waste",
+      "Offer specific practical measures",
+      "Recognise a limitation and adapt the advice"
+    ]
+  },
+  {
+    "id": "writing-c1-cultural-funding",
+    "level": "C1",
+    "en": "Funding local cultural activities",
+    "ar": "تمويل الأنشطة الثقافية المحلية",
+    "prompt": "Write 150–200 words. Evaluate whether a local authority should prioritise funding for widely attended cultural events or smaller community-led projects. Discuss competing criteria and recommend a balanced approach.",
+    "instruction": "اكتب 150–200 كلمة. قيّم ما إذا كان ينبغي لسلطة محلية إعطاء أولوية التمويل للفعاليات الثقافية ذات الحضور الكبير أم للمشاريع الصغيرة التي يقودها المجتمع. ناقش معايير متنافسة وأوصِ بنهج متوازن.",
+    "model": "Allocating public funding to cultural activities requires more than identifying the events that attract the largest audiences. Large festivals can generate substantial economic activity, raise the profile of a town and offer experiences that smaller organisations may struggle to provide. Their popularity, however, does not necessarily mean that they serve every section of the population. Community-led projects can engage people whose interests or circumstances are poorly represented in mainstream programmes. They may also foster sustained relationships between participants rather than offering a brief annual attraction. Conversely, small initiatives can face difficulties demonstrating their impact, particularly when they lack administrative resources. A balanced funding system should therefore assess proposals against several criteria, including accessibility, artistic quality, financial viability and the benefits expected for participants. A proportion of the budget could support major events, while smaller grants could be reserved for projects with strong local involvement. Application requirements should be proportionate to the amount requested, so that inexperienced groups are not excluded by excessive bureaucracy. Evaluating the programme through attendance figures, participant feedback and evidence of continued engagement would provide a fuller picture of its value than any single measure.",
+    "criteria": [
+      "Compare both funding priorities",
+      "Identify multiple evaluation criteria",
+      "Recommend an inclusive funding mechanism"
+    ]
   }
 ];
