@@ -6,8 +6,8 @@ import {grammarAttemptBank,grammarBestTotal,grammarStats,validGrammar,changeGram
 import {parseBackup} from '../src/backup.ts';
 import {optionKey} from '../src/exercises/distractors.ts';
 const now=Date.now(),id='be';
-test('200 total questions, 100 prior added, immutable prefix, unique prompts and normalized answer options',()=>{
- assert.equal(grammarTopics.reduce((n,t)=>n+t.questions.length,0),200);
+test('240 total questions, 100 prior added, immutable prefix, unique prompts and normalized answer options',()=>{
+ assert.equal(grammarTopics.reduce((n,t)=>n+t.questions.length,0),240);
  assert.equal(Object.values(grammarExtraQuestions).flat().length,100);
  for(const t of grammarTopics){
   const old=grammarTopicsV1.find(x=>x.id===t.id);
@@ -40,3 +40,5 @@ test('new records require all eight answers and reject unknown editions',()=>{
  p=finish(p,2);assert.equal(p[id].best,8);assert.equal(grammarStats(p).completed,1);assert.ok(validGrammar(p));
  assert.ok(!validGrammar({[id]:{...p[id],bank:99}}));assert.ok(!validGrammar({[id]:{...p[id],bestBank:99}}));
 });
+
+test('batch 10 preserves all preceding general grammar question bodies and answer indices',()=>{const original=grammarTopics.filter(t=>['general-there-is','general-quantifiers','general-gerunds','general-past-habits','general-concessive'].includes(t.id));let h=2166136261;for(const c of JSON.stringify(original))h=Math.imul(h^c.charCodeAt(0),16777619);assert.equal((h>>>0).toString(16),'28dc4997');});

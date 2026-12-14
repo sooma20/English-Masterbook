@@ -495,5 +495,500 @@ export const generalGrammarTopics:GrammarTopic[]=[
         "answer": 1
       }
     ]
+  },
+  {
+    "id": "general-demonstratives",
+    "level": "A1",
+    "en": "This, that, these and those",
+    "ar": "أسماء الإشارة",
+    "explainEn": "Use this and that with singular nouns, and these and those with plural nouns. This and these normally point to things near the speaker; that and those normally point to things farther away.",
+    "explainAr": "نستخدم this وthat مع المفرد، وthese وthose مع الجمع. تشير this وthese عادة إلى القريب من المتكلم، وthat وthose إلى الأبعد.",
+    "formula": "this/that + singular; these/those + plural",
+    "examples": [
+      {
+        "en": "This cup is in my hand.",
+        "ar": "هذا الكوب في يدي."
+      },
+      {
+        "en": "Those houses across the river are old.",
+        "ar": "تلك المنازل على الجانب الآخر من النهر قديمة."
+      }
+    ],
+    "mistake": {
+      "wrong": "These book is new.",
+      "right": "This book is new.",
+      "en": "Use this with a singular noun.",
+      "ar": "نستخدم this مع الاسم المفرد."
+    },
+    "questions": [
+      {
+        "prompt": "___ book here in my hand is mine.",
+        "options": [
+          "This",
+          "These",
+          "Those"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "___ shoes here beside me are new.",
+        "options": [
+          "This",
+          "These",
+          "That"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "___ house over there is our school.",
+        "options": [
+          "Those",
+          "These",
+          "That"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "___ trees on the distant hill are tall.",
+        "options": [
+          "Those",
+          "That",
+          "This"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Is ___ pen here on my desk yours?",
+        "options": [
+          "these",
+          "this",
+          "those"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Are ___ flowers here in my basket fresh?",
+        "options": [
+          "this",
+          "that",
+          "these"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Look at ___ bird far away in the sky.",
+        "options": [
+          "that",
+          "those",
+          "these"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Who owns ___ bicycles over there across the street?",
+        "options": [
+          "that",
+          "those",
+          "this"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "general-indefinite-compounds",
+    "level": "A2",
+    "en": "Someone, anyone, no one and everyone",
+    "ar": "الضمائر غير المحددة",
+    "explainEn": "Compounds ending in -one refer to people. Someone usually refers to an unspecified person, anyone is common in questions and negatives, no one means nobody, and everyone means all people in the group. These pronouns take singular verb agreement. Anyone can also mean any person in affirmative sentences.",
+    "explainAr": "تشير المركبات المنتهية بـ one إلى الأشخاص. تشير someone عادة إلى شخص غير محدد، وتشيع anyone في الأسئلة والنفي، وتعني no one لا أحد، وeveryone جميع أفراد المجموعة. تعامل هذه الضمائر نحوياً معاملة المفرد. وقد تعني anyone أي شخص في الجمل المثبتة أيضاً.",
+    "formula": "someone/anyone/no one/everyone + singular verb",
+    "examples": [
+      {
+        "en": "Someone is waiting outside.",
+        "ar": "هناك شخص ينتظر في الخارج."
+      },
+      {
+        "en": "We did not see anyone.",
+        "ar": "لم نرَ أحداً."
+      }
+    ],
+    "mistake": {
+      "wrong": "Everyone are ready.",
+      "right": "Everyone is ready.",
+      "en": "Use singular agreement with everyone.",
+      "ar": "نستخدم الفعل المفرد مع everyone."
+    },
+    "questions": [
+      {
+        "prompt": "Everyone in the group ___ a ticket.",
+        "options": [
+          "has",
+          "have",
+          "having"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "I did not speak to ___ at the empty station.",
+        "options": [
+          "everyone are",
+          "anyone",
+          "no one is"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "___ knows the answer; we all need help.",
+        "options": [
+          "Everyone",
+          "Someone",
+          "No one"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "There is ___ at the door, but I don't know who it is.",
+        "options": [
+          "someone",
+          "everyone are",
+          "anyone are"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "No one ___ absent today.",
+        "options": [
+          "are",
+          "is",
+          "be"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Everyone ___ invited to the celebration.",
+        "options": [
+          "were",
+          "be",
+          "was"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Someone ___ left a bag on the seat.",
+        "options": [
+          "has",
+          "have",
+          "having"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Did you see ___ in the empty garden?",
+        "options": [
+          "someone are",
+          "anyone",
+          "no one is"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "general-reflexives",
+    "level": "B1",
+    "en": "Reflexive pronouns and emphasis",
+    "ar": "الضمائر الانعكاسية والتوكيد",
+    "explainEn": "Use a reflexive pronoun when a verb's object refers back to its subject. Reflexive forms can also emphasize who performed an action. Do not use them instead of ordinary subject pronouns.",
+    "explainAr": "نستخدم الضمير الانعكاسي عندما يعود مفعول الفعل إلى فاعله نفسه. ويمكن استخدامه أيضاً لتوكيد من قام بالفعل. ولا يحل محل ضمير الفاعل العادي.",
+    "formula": "subject + verb + myself/yourself/himself/herself/itself/ourselves/yourselves/themselves",
+    "examples": [
+      {
+        "en": "She taught herself to play the guitar.",
+        "ar": "علّمت نفسها العزف على الغيتار."
+      },
+      {
+        "en": "We painted the room ourselves.",
+        "ar": "طلينا الغرفة بأنفسنا."
+      }
+    ],
+    "mistake": {
+      "wrong": "Myself wrote the letter.",
+      "right": "I wrote the letter.",
+      "en": "Use I as the subject; myself can add emphasis after it.",
+      "ar": "نستخدم I فاعلاً، ويمكن إضافة myself للتوكيد بعده."
+    },
+    "questions": [
+      {
+        "prompt": "I made this cake by ___.",
+        "options": [
+          "myself",
+          "me self",
+          "himself"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "The children dressed ___ without help.",
+        "options": [
+          "ourselves",
+          "themselves",
+          "itself"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Nora blamed ___ for the mistake she had made.",
+        "options": [
+          "himself",
+          "yourself",
+          "herself"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "We introduced ___ to the new neighbours.",
+        "options": [
+          "ourselves",
+          "themselves",
+          "myself"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Please help ___ to some fruit, Omar.",
+        "options": [
+          "herself",
+          "yourself",
+          "yourselves"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "The machine switches ___ off automatically.",
+        "options": [
+          "himself",
+          "themselves",
+          "itself"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "You two can decide for ___.",
+        "options": [
+          "yourselves",
+          "yourself",
+          "ourselves"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "___ repaired the bicycle myself.",
+        "options": [
+          "Me",
+          "I",
+          "Myself"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "general-causative",
+    "level": "B2",
+    "en": "Causative have and get",
+    "ar": "التعبير عن التسبب في تنفيذ عمل",
+    "explainEn": "Have or get + object + past participle describes arranging for something to be done, often by someone else. Have + person + base verb and get + person + to-infinitive describe arranging for or persuading someone to act.",
+    "explainAr": "تصف have أو get متبوعة بالمفعول والتصريف الثالث ترتيب تنفيذ عمل، غالباً بواسطة شخص آخر. ونستخدم have مع الشخص والفعل الأساسي، وget مع الشخص وto والمصدر، لترتيب قيام شخص بعمل أو إقناعه به.",
+    "formula": "have/get + object + past participle; have + person + base verb; get + person + to-infinitive",
+    "examples": [
+      {
+        "en": "I had my bicycle repaired yesterday.",
+        "ar": "رتبت لإصلاح دراجتي أمس."
+      },
+      {
+        "en": "She got her brother to carry the boxes.",
+        "ar": "أقنعت أخاها بحمل الصناديق."
+      }
+    ],
+    "mistake": {
+      "wrong": "I had my hair cutted.",
+      "right": "I had my hair cut.",
+      "en": "Use the past participle cut.",
+      "ar": "نستخدم التصريف الثالث cut."
+    },
+    "questions": [
+      {
+        "prompt": "We had the windows ___ last week.",
+        "options": [
+          "cleaned",
+          "clean",
+          "to clean"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "She got her friend ___ her with the move.",
+        "options": [
+          "help",
+          "to help",
+          "helped"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "I will have the tailor ___ my trousers.",
+        "options": [
+          "to shorten",
+          "shortening",
+          "shorten"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "He got his watch ___ at a local shop.",
+        "options": [
+          "repaired",
+          "repair",
+          "to repair"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "They had the invitations ___ by a printer.",
+        "options": [
+          "print",
+          "printed",
+          "to print"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Can you get someone ___ the heavy table?",
+        "options": [
+          "move",
+          "moved",
+          "to move"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "We had a guide ___ us around the museum.",
+        "options": [
+          "show",
+          "to show",
+          "showed"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "She is getting her portrait ___ by an artist.",
+        "options": [
+          "paint",
+          "painted",
+          "to paint"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "general-mandative-subjunctive",
+    "level": "C1",
+    "en": "Mandative subjunctive",
+    "ar": "صيغة الطلب والتوصية الرسمية",
+    "explainEn": "In formal mandative that-clauses after demands, recommendations or requirements, the base form of the verb may be used for every subject. Be remains be, and negation uses not + base verb. British English also often uses should + base verb. This construction expresses a desired action, not a report of fact.",
+    "explainAr": "في جمل that الرسمية التي تعبّر عن طلب أو توصية أو اشتراط، يمكن استخدام الفعل الأساسي مع جميع الفواعل. يبقى be كما هو، ويكون النفي بـ not ثم الفعل الأساسي. ويشيع أيضاً should مع المصدر في الإنجليزية البريطانية. تعبّر الصيغة عن إجراء مطلوب لا عن تقرير حقيقة.",
+    "formula": "recommend/require/insist + that + subject + base verb",
+    "examples": [
+      {
+        "en": "The panel recommended that the proposal be revised.",
+        "ar": "أوصت اللجنة بمراجعة المقترح."
+      },
+      {
+        "en": "It is essential that each applicant submit the form on time.",
+        "ar": "من الضروري أن يقدّم كل متقدم النموذج في موعده."
+      }
+    ],
+    "mistake": {
+      "wrong": "In the mandative subjunctive: They insisted that he attends.",
+      "right": "In the mandative subjunctive: They insisted that he attend.",
+      "en": "Use the base verb in this formal construction.",
+      "ar": "نستخدم الفعل الأساسي في هذه الصيغة الرسمية."
+    },
+    "questions": [
+      {
+        "prompt": "Use the mandative subjunctive: The board recommended that she ___ the report.",
+        "options": [
+          "revise",
+          "revising",
+          "to revise"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Use the mandative subjunctive: It is vital that every participant ___ informed.",
+        "options": [
+          "being",
+          "be",
+          "to be"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Use the mandative subjunctive: They requested that the documents ___ confidential.",
+        "options": [
+          "remaining",
+          "to remain",
+          "remain"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Use the mandative subjunctive: The judge ordered that the witness ___ present.",
+        "options": [
+          "be",
+          "being",
+          "to be"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Use the mandative subjunctive: The committee proposed that the fee ___ reduced.",
+        "options": [
+          "being",
+          "be",
+          "to be"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Use the mandative subjunctive: I suggest that he not ___ the decision.",
+        "options": [
+          "delays",
+          "delaying",
+          "delay"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Use the mandative subjunctive: It is essential that each member ___ a vote.",
+        "options": [
+          "cast",
+          "casting",
+          "to cast"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Use the mandative subjunctive: The rules require that the information ___ accurate.",
+        "options": [
+          "being",
+          "be",
+          "to be"
+        ],
+        "answer": 1
+      }
+    ]
   }
 ];
